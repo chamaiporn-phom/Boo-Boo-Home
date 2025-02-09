@@ -1,10 +1,11 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import styles from './styles/homeStyles';
 
 const HomeScreen = () => {
   return (
-    <View>
-      <Text>HomePage</Text>
+    <View style={styles.container}>
+      <Text style={styles.text}>Home Page</Text>
     </View>
   );
 };

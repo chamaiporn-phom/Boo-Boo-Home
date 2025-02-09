@@ -1,12 +1,13 @@
 import React from 'react';
 import { View, Text } from 'react-native';
+import styles from './styles/profileStyles';
 
-const HomeScreen = () => {
+const ProfileScreen = () => {
   return (
-    <View>
-      <Text>Profile</Text>
+    <View style={styles.container}>
+      <Text style={styles.text}>Profile Page</Text>
     </View>
   );
 };
 
-export default HomeScreen;
+export default ProfileScreen;

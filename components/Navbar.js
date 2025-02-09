@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/navbarStyles';
 
@@ -19,14 +19,16 @@ const BottomNavbar = () => {
       <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={require('./../assets/mypet.png')} 
+          source={require('./../assets/mypet.png')}
+          onTouchEnd={() => navigation.navigate('MyPet')}
         />
       </View>
 
       <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={require('./../assets/notification.png')} 
+          source={require('./../assets/notification.png')}
+          onTouchEnd={() => navigation.navigate('Notification')}
         />
       </View>
 
