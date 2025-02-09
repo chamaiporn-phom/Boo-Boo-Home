@@ -3,8 +3,8 @@ import { View, Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Navbar from './components/Navbar';
-import Home from './components/Home';
-import Profile from './components/Profile';
+import Home from './Home';
+import Profile from './Profile';
 
 const Tab = createBottomTabNavigator();
 

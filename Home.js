@@ -4,7 +4,7 @@ import { View, Text } from 'react-native';
 const HomeScreen = () => {
   return (
     <View>
-      <Text>หน้าแรก</Text>
+      <Text>HomePage</Text>
     </View>
   );
 };
