@@ -10,29 +10,25 @@ const Header = ({ state }) => {
 
   return (
     <View style={styles.navbarContainer}>
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('Home')}
-      >
+
+      <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={currentRoute === 'Home' 
-            ? require('./../assets/home_active.png') 
-            : require('./../assets/back.png')}
+          source={require('./../assets/back.png')} 
+          onTouchEnd={() => navigation.navigate('Home')}
         />
-      </TouchableOpacity>
+      </View>
 
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('MyPet')}
-      >
-        <Image 
-          style={styles.iconImage_logo} 
-          source={currentRoute === 'MyPet' 
-            ? require('./../assets/mypet_active.png') 
-            : require('./../assets/booboo_logo.png')}
+      <View style={styles.banner}></View>
+
+      <View style={styles.iconContainer}>
+        <Image
+          style={styles.iconImage_logo}
+          source={require('./../assets/booboo_logo.png')}
         />
-      </TouchableOpacity>
+      </View>
+
+      
     </View>
   );
 };

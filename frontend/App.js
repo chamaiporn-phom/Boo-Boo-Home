@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import BottomNavbar from './components/Navbar';
+import Header from './components/Header';
 import HomeScreen from './Home';
 import MypetScreen from './Mypet';
 import NotificationScreen from './Notification';
