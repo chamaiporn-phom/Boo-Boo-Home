@@ -1,20 +1,3 @@
-<<<<<<< HEAD
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-
-export default function App() {
-  return (
-    <View
-      style={{
-        flex : 1,
-        justifyContent : 'center',
-        alignItems : 'center',
-      }}
-    >
-      <Text style={{fontSize : 40, fontWeight : 'bold'}}> BOO BOO HOME! </Text>
-
-    </View>
-=======
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -29,12 +12,6 @@ const Tab = createBottomTabNavigator();
 
 export default function App() {
   return (
-<<<<<<< HEAD
-    <NavigationContainer>
-      <TabNavigator />
-    </NavigationContainer>
->>>>>>> frontend
-=======
     <SafeAreaProvider>
       <NavigationContainer>
         <Tab.Navigator
@@ -59,6 +36,5 @@ export default function App() {
         </Tab.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>
->>>>>>> frontend
   );
 }
