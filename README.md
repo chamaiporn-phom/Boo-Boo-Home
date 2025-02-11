@@ -21,6 +21,7 @@
 10. npm install react-native-gesture-handler
 11. npm install @react-navigation/stack
 12. npm install -g react-native-cli
+13. npm install react-native-snap-carousel
 
 4. npm start
 

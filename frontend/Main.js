@@ -8,7 +8,7 @@ import MypetScreen from './Mypet';
 import NotificationScreen from './Notification';
 import ProfileScreen from './Profile';
 import Header from './components/Header';
-import { styles } from './styles/appStyles';
+import { styles } from './styles/mainStyles';
 
 const Tab = createBottomTabNavigator();
 

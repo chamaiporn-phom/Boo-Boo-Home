@@ -7,6 +7,19 @@ const BottomNavbar = ({ navigation }) => {
   const route = useRoute();
   const currentRoute = route.name;
 
+  if (route.name === 'Home') {
+    return (
+      <View style={styles.navbarContainer}>
+        <View style={styles.iconContainer}>
+          <Image
+            style={styles.iconImage_logo}
+            source={require('./../assets/booboo_logo.png')}
+          />
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View style={styles.navbarContainer}>
       <TouchableOpacity 

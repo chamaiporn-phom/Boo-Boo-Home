@@ -1,14 +1,14 @@
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
-  navbarContainer: {
+  headerContainer: {
+    position: 'absolute',
     height:100,
     flexDirection: 'row',
     justifyContent: 'space-between',
     backgroundColor: '#B8DFF8',
     paddingVertical: 0,
     elevation: 5,
-    position: 'absolute',
     paddingTop: 35,
     padding:15,
     left: 0,
