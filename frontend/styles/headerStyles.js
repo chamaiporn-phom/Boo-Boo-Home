@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   },
   banner: {
     top:30,
-    width:250,
+    width: 'auto',
     height:50,
     backgroundColor:"#F875AA",
     alignSelf:"center",

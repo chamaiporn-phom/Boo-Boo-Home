@@ -14,7 +14,7 @@ export default function Header() {
   const titles = {
     Profile: 'โปรไฟล์ของฉัน',
     History: 'ประวัติการจอง',
-    MyPet: 'สุนัชของฉัน',
+    MyPet: 'สุนัขของฉัน',
     MyPet_Detail: 'ข้อมูลสุนัข',
     Notification: 'การแจ้งเตือน',
     Reservation: 'การจองบริการ',

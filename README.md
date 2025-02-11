@@ -13,10 +13,15 @@
 2. npm install
 3. npm install @react-navigation/bottom-tabs
 4. npm install @react-navigation/native
-5. npm install react-native-screens react-native-safe-area-context react-native-gesture-handler react-native-reanimated react-native-vector-icons
-6. npm install react-native-linear-gradient
-7. npm install react-native-gesture-handler
-8. npm install @react-navigation/stack
+5. npm install react-native-screens 
+6. npm react-native-safe-area-context 
+7. npm react-native-gesture-handler react-native-reanimated 
+8. npm react-native-vector-icons
+9. npm install react-native-linear-gradient
+10. npm install react-native-gesture-handler
+11. npm install @react-navigation/stack
+12. npm install -g react-native-cli
+
 4. npm start
 
 2) เคย Run Project แล้ว
