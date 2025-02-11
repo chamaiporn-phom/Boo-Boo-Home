@@ -194,3 +194,125 @@ paths:
           description: User not found
         500:
           description: Internal Server Error
+
+  /api/getPetProfiles:
+    get:
+      summary: Get all pet profiles of current user
+      operationId: getPetProfiles
+      responses:
+        '200':
+          description: Successfully retrieved pet profiles of current user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pet_id:
+                      type: integer
+                      description: ID of the pet profile
+                    pet_name:
+                      type: string
+                      description: Name of the pet
+                    pet_sex:
+                      type: string
+                      description: Sex of the pet (e.g., Male, Female)
+                    pet_age:
+                      type: integer
+                      description: Age of the pet
+                    pet_weight:
+                      type: number
+                      format: float
+                      description: Weight of the pet
+                    pet_img:
+                      type: string
+                      description: Image of the pet (Base64 or URL)
+        '500':
+          description: Internal server error
+
+  /api/getPets:
+    get:
+      summary: Get a list of all pets
+      operationId: getPets
+      responses:
+        '200':
+          description: Successfully retrieved list of pets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pet_id:
+                      type: integer
+                      description: ID of the pet
+                    pet_name:
+                      type: string
+                      description: Name of the pet
+        '500':
+          description: Internal server error
+
+  /api/createPetProfile:
+    post:
+      summary: Create a new pet profile
+      operationId: createPetProfile
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                pet_name:
+                  type: string
+                  description: Name of the pet
+                  example: "Buddy"
+                pet_sex:
+                  type: string
+                  description: Sex of the pet (Male, Female, or Other)
+                  example: "Male"
+                pet_age:
+                  type: integer
+                  description: Age of the pet
+                  example: 3
+                pet_weight:
+                  type: number
+                  format: float
+                  description: Weight of the pet
+                  example: 10.5
+                pet_img:
+                  type: string
+                  format: binary
+                  description: Image of the pet (optional)
+      responses:
+        '201':
+          description: Pet profile created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Pet profile created successfully!"
+                  pet:
+                    type: object
+                    properties:
+                      pet_id:
+                        type: integer
+                      pet_name:
+                        type: string
+                      pet_sex:
+                        type: string
+                      pet_age:
+                        type: integer
+                      pet_weight:
+                        type: number
+                      pet_img:
+                        type: string
+        '400':
+          description: Bad request (missing required fields)
+        '500':
+          description: Internal server error

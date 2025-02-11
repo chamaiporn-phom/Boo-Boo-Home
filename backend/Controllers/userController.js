@@ -84,22 +84,6 @@ const getSession = (req, res) => {
         });
 };
 
-// UPLOAD IMAGE
-const uploadImage = async (req) => {
-    const user_img = req.file;
-
-    if (user_img) {
-        try {
-            const imgData = fs.readFileSync(path.join(__dirname, 'uploads', user_img.filename));
-            return imgData;
-        } catch (error) {
-            throw new Error("Error reading image file: " + error.message);
-        }
-    }
-
-    return null;
-};
-
 // UPDATE USER INFO
 const updateUserInfo = async (req, res) => {
     const { username, phone_number, sex } = req.body;
@@ -110,7 +94,11 @@ const updateUserInfo = async (req, res) => {
     }
 
     try {
-        const user_img = await uploadImage(req);
+        let user_img = null;
+        if (req.file) {
+            user_img = fs.readFileSync(path.join(__dirname, 'uploads', req.file.filename));
+        }
+        
         const updatedUser = await userModel.updateUser(user_id, {
             username,
             phone_number,
@@ -145,8 +133,7 @@ module.exports = {
     register, 
     login, 
     getUsers, 
-    getSession, 
-    uploadImage, 
+    getSession,
     updateUserInfo, 
     logout
 };

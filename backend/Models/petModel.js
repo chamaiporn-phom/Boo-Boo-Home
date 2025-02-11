@@ -1,20 +1,22 @@
 const db = require("../db");
 const userModel = require("../Models/userModel");
-const userController = require("../Controller/userController");
+const userController = require("../Controllers/userController");
 
-const createPetProfile = async (user_id, pet_name, pet_sex, pet_age, pet_weight, pet_img) => {
+// CREATE NEW PET
+const createPetProfile = async (user_id, name, sex, age, weight, pet_img) => {
     try {
         const query = `
-            INSERT INTO pets (user_id, pet_name, pet_sex, pet_age, pet_weight, pet_img)
+            INSERT INTO pets (name, sex, age, weight, pet_img, user_id)
             VALUES (?, ?, ?, ?, ?, ?)
         `;
-        const [result] = await db.execute(query, [user_id, pet_name, pet_sex, pet_age, pet_weight, pet_img]);
+        const [result] = await db.execute(query, [name, sex, age, weight, pet_img, user_id]);
         return result.insertId;
     } catch (error) {
         throw new Error("An error occurred while creating the pet profile.");
     }
 };
 
+// GET ALL PETs OF CURRENT USER
 const getPetProfiles = async (user_id) => {
     try {
         const query = `SELECT * FROM pets WHERE user_id = ?`;
@@ -25,7 +27,14 @@ const getPetProfiles = async (user_id) => {
     }
 };
 
+// GET ALL PETs
+const getAllPets = async () => {
+    const [pets] = await db.execute("SELECT pet_id, name, sex, age, weight, pet_img, user_id FROM pets");
+    return pets;
+};
+
 module.exports = {
     createPetProfile,
-    getPetProfiles
+    getPetProfiles,
+    getAllPets
 };

@@ -23,3 +23,7 @@ app.listen(PORT, () => {
 // USERs ROUTEs
 const userRoutes = require("./Routes/userRoutes");
 app.use("/api", userRoutes);
+
+// PETs ROUTEs
+const petRoutes = require('./Routes/petRoutes');
+app.use('/api', petRoutes);
