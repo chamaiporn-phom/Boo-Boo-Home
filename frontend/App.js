@@ -1,4 +1,5 @@
 import React from 'react';
+import { View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -8,8 +9,16 @@ import HomeScreen from './Home';
 import MypetScreen from './Mypet';
 import NotificationScreen from './Notification';
 import ProfileScreen from './Profile';
+import { styles } from './styles/appStyles';
 
 const Tab = createBottomTabNavigator();
+
+const screens = [
+  { name: 'Home', component: HomeScreen },
+  { name: 'MyPet', component: MypetScreen },
+  { name: 'Notification', component: NotificationScreen },
+  { name: 'Profile', component: ProfileScreen },
+];
 
 export default function App() {
   return (
@@ -18,22 +27,19 @@ export default function App() {
         <Tab.Navigator
           tabBar={(props) => <BottomNavbar {...props} />}
         >
-          <Tab.Screen name="Home"
-            component={HomeScreen} 
-            options={{ headerShown: false }}
+          {screens.map((screen) => (
+            <Tab.Screen
+              key={screen.name}
+              name={screen.name}
+              component={() => (
+                <View style={styles.container}>
+                  <Header />
+                  <screen.component />
+                </View>
+              )}
+              options={{ headerShown: false }}
             />
-          <Tab.Screen name="MyPet"
-            component={MypetScreen} 
-            options={{ headerShown: false }}
-            />
-          <Tab.Screen name="Notification"
-            component={NotificationScreen}
-            options={{ headerShown: false }}
-            />
-          <Tab.Screen name="Profile"
-            component={ProfileScreen}
-            options={{ headerShown: false }}
-            />
+          ))}
         </Tab.Navigator>
       </NavigationContainer>
     </SafeAreaProvider>

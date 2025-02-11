@@ -1,12 +1,10 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { useNavigation, getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/navbarStyles';
 
-const BottomNavbar = ({ state }) => {
+const BottomNavbar = ({ state, currentRoute }) => {
   const navigation = useNavigation();
-  
-  const currentRoute = state.routes[state.index].name;
 
   return (
     <View style={styles.navbarContainer}>
