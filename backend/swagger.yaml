@@ -8,7 +8,7 @@ servers:
   - url: http://localhost:3000
 
 paths:
-  /register:
+  /api/register:
     post:
       summary: Register a new user
       description: Registers a user with a username, password, and phone number
@@ -36,7 +36,7 @@ paths:
         500:
           description: Server error
 
-  /login:
+  /api/login:
     post:
       summary: User login
       description: Logs in a user using their username and password
@@ -61,7 +61,7 @@ paths:
         500:
           description: Server error
 
-  /users:
+  /api/users:
     get:
       summary: Get all users
       description: Returns a list of users
@@ -96,3 +96,101 @@ paths:
         500:
           description: Server error
 
+  /api/logout:
+    post:
+      summary: Logout the user
+      description: Logs the user out by destroying their session
+      responses:
+        200:
+          description: Logout successful
+        500:
+          description: Server error
+
+  /api/profile:
+    put:
+      summary: Update current user information
+      description: Allows logged-in users to update info
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: newUsername
+                phone_number:
+                  type: string
+                  example: "0801234567"
+                sex:
+                  type: string
+                  example: Male
+                user_img:
+                  type: string
+                  example: "https://example.com/newImage.png"
+      responses:
+        200:
+          description: User information updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User information updated successfully"
+                  user:
+                    type: object
+                    properties:
+                      user_id:
+                        type: integer
+                        example: 1
+                      username:
+                        type: string
+                        example: newUsername
+                      phone_number:
+                        type: string
+                        example: "0801234567"
+                      sex:
+                        type: string
+                        example: Male
+                      user_img:
+                        type: string
+                        example: "https://example.com/newImage.png"
+        400:
+          description: No information to update or bad request
+        401:
+          description: Unauthorized - user not logged in
+        404:
+          description: User not found
+        500:
+          description: Server error
+
+  /api/session:
+    get:
+      summary: Get user profile based on session
+      responses:
+        200:
+          description: Successful response with user data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: integer
+                  username:
+                    type: string
+                  phone_number:
+                    type: string
+                  sex:
+                    type: string
+                  user_img:
+                    type: string
+        401:
+          description: Unauthorized - User must be logged in
+        404:
+          description: User not found
+        500:
+          description: Internal Server Error
