@@ -1,13 +1,8 @@
 import React from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
-import { useNavigation, getFocusedRouteNameFromRoute } from '@react-navigation/native';
+import { View, Image, Text} from 'react-native';
 import styles from '../styles/headerStyles';
 
-const Header = ({ state }) => {
-  const navigation = useNavigation();
-  
-  const currentRoute = state.routes[state.index].name;
-
+export default function Header(props){
   return (
     <View style={styles.navbarContainer}>
 
@@ -15,11 +10,12 @@ const Header = ({ state }) => {
         <Image 
           style={styles.iconImage} 
           source={require('./../assets/back.png')} 
-          onTouchEnd={() => navigation.navigate('Home')}
         />
       </View>
 
-      <View style={styles.banner}></View>
+      <View style={styles.banner}>
+        <Text style={styles.text}>{props.title}</Text>      
+      </View>
 
       <View style={styles.iconContainer}>
         <Image
@@ -31,6 +27,5 @@ const Header = ({ state }) => {
       
     </View>
   );
-};
+}
 
-export default Header;

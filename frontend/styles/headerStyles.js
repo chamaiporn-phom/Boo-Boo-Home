@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
     backgroundColor:"#F875AA",
     alignSelf:"center",
     alignItems:"center",
+    justifyContent: "center",
     elevation: 5,
     position: 'relative',
     borderRadius:10,
@@ -50,8 +51,7 @@ const styles = StyleSheet.create({
   text: {
     color: '#FAF9F6', 
     fontSize: 20,
-    fontWeight: 400,
-    wordWrap: 'break-word'
+    fontWeight: 'bold',
   },
 });
 
