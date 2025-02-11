@@ -12,8 +12,8 @@ const banners = [
 ];
 
 const buttons = [
-  { title: 'W[R]OOF TOP', color: '#F875AA', icon: require('./assets/calendar.png'), screen: 'Reservation' },
-  { title: 'DOg SWIMMING', color: '#98B9ED', icon: require('./assets/commu.png'), screen: 'Community' },
+  { title: 'จองบริการ', color: '#F875AA', icon: require('./assets/calendar.png'), screen: 'Reservation' },
+  { title: 'ชุมชนคนรักสัตว์', color: '#98B9ED', icon: require('./assets/commu.png'), screen: 'Community' },
   { title: 'ติดต่อเรา', color: '#B8DFF8', icon: require('./assets/chat.png'), screen: 'Chat' },
 ];
 
@@ -25,8 +25,8 @@ const service = [
 ];
 
 const image = [
-  { title: 'จองบริการ', color: '#F875AA', icon: require('./assets/image_1.jpg') },
-  { title: 'ชุมชนคนรักสัตว์', color: '#98B9ED', icon: require('./assets/image_2.jpg') },
+  { title: 'W[R]oof Top', color: '#F875AA', icon: require('./assets/image_1.jpg') },
+  { title: ' Dog Swimming', color: '#98B9ED', icon: require('./assets/image_2.jpg') },
   { title: 'Hair Salon', color: '#B8DFF8', icon: require('./assets/image_3.jpg') },
 ];
 
