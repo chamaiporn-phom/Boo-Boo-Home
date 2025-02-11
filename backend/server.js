@@ -1,6 +1,5 @@
 const express = require("express");
 const db = require("./db");
-const bcrypt = require("bcrypt");
 const swaggerUi = require("swagger-ui-express");
 const YAML = require("yamljs");
 const app = express();
