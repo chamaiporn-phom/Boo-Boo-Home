@@ -1,14 +1,18 @@
 const express = require("express");
 const db = require("./db");
 const bcrypt = require("bcrypt");
+const swaggerUi = require("swagger-ui-express");
+const YAML = require("yamljs");
 const app = express();
+const swaggerDocument = YAML.load("./swagger.yaml");
 
 app.use(express.json());
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // RUN SERVER
 const PORT = 3000;
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(`Server running at http://localhost:${PORT}/api-docs`);
 });
 
 
@@ -30,13 +34,10 @@ app.post("/register", async (req, res) => {
       return res.status(400).json({ error: "This username already exists!" });
     }
 
-    // encrypt password before saving
-    const hashedPassword = await bcrypt.hash(password, 10);
-
     // add user to dataabase
     await db.execute(
       "INSERT INTO users (username, password, phone_number) VALUES (?, ?, ?)",
-      [username, hashedPassword, phone_number]
+      [username, password, phone_number]
     );
 
     res.status(201).json({ message: "Registation Successful!" });
@@ -65,8 +66,7 @@ app.post("/login", async (req, res) => {
     }
 
     // check password
-    const validPassword = await bcrypt.compare(password, user[0].password);
-    if (!validPassword) {
+    if (password !== user[0].password) {
       return res.status(400).json({ error: "Password is incorrect!" });
     }
 
@@ -79,7 +79,7 @@ app.post("/login", async (req, res) => {
 // USERs INFO
 app.get("/users", async (req, res) => {
   try {
-    const [users] = await db.execute("SELECT user_id, username, sex, phone_number, user_img FROM users");
+    const [users] = await db.execute("SELECT user_id, username, password, sex, phone_number, user_img FROM users");
     res.json(users);
   } catch (error) {
     res.status(500).json({ error: error.message });
