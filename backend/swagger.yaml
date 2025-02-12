@@ -1,0 +1,628 @@
+openapi: 3.0.0
+info:
+  title: Boo-Boo-Home API
+  version: 1.0.0
+  description: API for Boo-Boo-Home
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+  /api/register:
+    post:
+      summary: Register a new user
+      description: Registers a user with a username, password, and phone number
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: levywangx
+                password:
+                  type: string
+                  example: 2603
+                phone_number:
+                  type: string
+                  example: "0800598855"
+      responses:
+        201:
+          description: Registration Successful
+        400:
+          description: Missing fields or duplicate username
+        500:
+          description: Server error
+
+  /api/login:
+    post:
+      summary: User login
+      description: Logs in a user using their username and password
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: levywangx
+                password:
+                  type: string
+                  example: 2603
+      responses:
+        200:
+          description: Login Successful
+        400:
+          description: Incorrect username or password
+        500:
+          description: Server error
+
+  /api/users:
+    get:
+      summary: Get all users
+      description: Returns a list of users
+      tags:
+        - User
+      responses:
+        200:
+          description: A list of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    user_id:
+                      type: integer
+                      example: 1
+                    username:
+                      type: string
+                      example: levywangx
+                    username:
+                      type: string
+                      example: "2603"
+                    sex:
+                      type: string
+                      example: Female
+                    phone_number:
+                      type: string
+                      example: "0800598855"
+                    user_img:
+                      type: string
+                      example: "https://example.com/levywangx.png"
+        500:
+          description: Server error
+
+  /api/logout:
+    post:
+      summary: Logout the user
+      description: Logs the user out by destroying their session
+      tags:
+        - User
+      responses:
+        200:
+          description: Logout successful
+        500:
+          description: Server error
+
+  /api/userProfile:
+    put:
+      summary: Update current user information
+      description: Allows logged-in users to update info
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  example: newUsername
+                phone_number:
+                  type: string
+                  example: "0801234567"
+                sex:
+                  type: string
+                  example: Male
+                user_img:
+                  type: string
+                  example: "https://example.com/newImage.png"
+      responses:
+        200:
+          description: User information updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "User information updated successfully"
+                  user:
+                    type: object
+                    properties:
+                      user_id:
+                        type: integer
+                        example: 1
+                      username:
+                        type: string
+                        example: newUsername
+                      phone_number:
+                        type: string
+                        example: "0801234567"
+                      sex:
+                        type: string
+                        example: Male
+                      user_img:
+                        type: string
+                        example: "https://example.com/newImage.png"
+        400:
+          description: No information to update or bad request
+        401:
+          description: Unauthorized - user not logged in
+        404:
+          description: User not found
+        500:
+          description: Server error
+
+  /api/session:
+    get:
+      summary: Get user profile based on session
+      tags:
+        - User
+      responses:
+        200:
+          description: Successful response with user data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: integer
+                  username:
+                    type: string
+                  phone_number:
+                    type: string
+                  sex:
+                    type: string
+                  user_img:
+                    type: string
+        401:
+          description: Unauthorized - User must be logged in
+        404:
+          description: User not found
+        500:
+          description: Internal Server Error
+
+  /api/getPetProfiles:
+    get:
+      summary: Get all pet profiles of current user
+      operationId: getPetProfiles
+      tags:
+        - Pet
+      responses:
+        '200':
+          description: Successfully retrieved pet profiles of current user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pet_id:
+                      type: integer
+                      description: ID of the pet profile
+                    pet_name:
+                      type: string
+                      description: Name of the pet
+                    pet_sex:
+                      type: string
+                      description: Sex of the pet (e.g., Male, Female)
+                    pet_age:
+                      type: integer
+                      description: Age of the pet
+                    pet_weight:
+                      type: number
+                      format: float
+                      description: Weight of the pet
+                    pet_img:
+                      type: string
+                      description: Image of the pet (Base64 or URL)
+        '500':
+          description: Internal server error
+
+  /api/getPets:
+    get:
+      summary: Get a list of all pets
+      operationId: getPets
+      tags:
+        - Pet
+      responses:
+        '200':
+          description: Successfully retrieved list of pets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    pet_id:
+                      type: integer
+                      description: ID of the pet
+                    pet_name:
+                      type: string
+                      description: Name of the pet
+        '500':
+          description: Internal server error
+
+  /api/createPetProfile:
+    post:
+      summary: Create a new pet profile
+      operationId: createPetProfile
+      tags:
+        - Pet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: Name of the pet
+                  example: "Buddy"
+                sex:
+                  type: string
+                  description: Sex of the pet (Male, Female, or Other)
+                  example: "Male"
+                age:
+                  type: integer
+                  description: Age of the pet
+                  example: 3
+                weight:
+                  type: number
+                  format: float
+                  description: Weight of the pet
+                  example: 10.5
+                pet_img:
+                  type: string
+                  format: binary
+                  description: Image of the pet (optional)
+      responses:
+        '201':
+          description: Pet profile created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Pet profile created successfully!"
+                  pet:
+                    type: object
+                    properties:
+                      pet_id:
+                        type: integer
+                      name:
+                        type: string
+                      sex:
+                        type: string
+                      age:
+                        type: integer
+                      weight:
+                        type: number
+                      pet_img:
+                        type: string
+        '400':
+          description: Bad request (missing required fields)
+        '500':
+          description: Internal server error
+
+  /api/petProfile/{pet_id}:
+    put:
+      summary: Update pet profile
+      description: Update pet profile information
+      operationId: updatePetInfo
+      tags:
+        - Pet
+      parameters:
+        - name: pet_id
+          in: path
+          required: true
+          description: The ID of the pet to be updated
+          schema:
+            type: string
+            example: '2'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: The name of the pet.
+                  example: "Buddy"
+                sex:
+                  type: string
+                  enum:
+                    - Male
+                    - Female
+                    - Other
+                  description: The sex of the pet.
+                  example: "Male"
+                age:
+                  type: integer
+                  description: The age of the pet in years.
+                  example: 3
+                weight:
+                  type: number
+                  format: float
+                  description: The weight of the pet in kilograms.
+                  example: 5.5
+                pet_img:
+                  type: string
+                  format: binary
+                  description: Optional image of the pet.
+      responses:
+        200:
+          description: Successfully updated pet profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Pet profile updated successfully"
+                  pet:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      sex:
+                        type: string
+                      age:
+                        type: integer
+                      weight:
+                        type: number
+                        format: float
+                      pet_img:
+                        type: string
+                        description: Image data of the pet (Base64).
+                        example: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA..."
+        400:
+          description: Bad request, invalid or missing data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "You need to provide valid pet information"
+        404:
+          description: Pet profile not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Pet profile not found"
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Error updating pet profile"
+
+  /api/posts:
+    get:
+      summary: Get posts of the current user
+      tags:
+        - Posts
+      responses:
+        '200':
+          description: A list of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    post_id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    content:
+                      type: string
+                    post_img:
+                      type: string
+                      nullable: true
+                    created_at:
+                      type: string
+                      format: date-time
+        '401':
+          description: Unauthorized (User not logged in)
+        '404':
+          description: No posts found
+        '500':
+          description: Internal server error
+
+  paths:
+  /api/comments/{post_id}:
+    get:
+      summary: Get comments of a specific post
+      tags:
+        - Comments
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of comments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    comment_id:
+                      type: integer
+                    post_id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    content:
+                      type: string
+                    created_at:
+                      type: string
+                      format: date-time
+        '400':
+          description: Bad request (missing post_id)
+        '404':
+          description: No comments found
+        '500':
+          description: Internal server error
+
+  /api/notifications:
+    get:
+      summary: Get notifications of the current user
+      tags:
+        - Notifications
+      responses:
+        '200':
+          description: A list of notifications
+        '401':
+          description: User not authenticated
+        '500':
+          description: Internal server error
+
+  /api/likes/{post_id}:
+    get:
+      summary: Get likes of a specific post
+      tags:
+        - Likes
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of likes
+        '404':
+          description: No likes found
+        '500':
+          description: Internal server error
+
+  /api/createPosts:
+    post:
+      summary: Create a new post
+      tags:
+        - Posts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+                post_img:
+                  type: string
+      responses:
+        '200':
+          description: Post created successfully
+        '400':
+          description: Content is required
+        '500':
+          description: Internal server error
+
+  /api/createComments/{post_id}:
+    post:
+      summary: Create a new comment
+      tags:
+        - Comments
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Comment added successfully
+        '400':
+          description: Post ID and comment content are required
+        '500':
+          description: Internal server error
+
+  /api/createLikes/{post_id}:
+    post:
+      summary: Like a post
+      tags:
+        - Likes
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Like added successfully
+        '400':
+          description: Post ID is required
+        '500':
+          description: Internal server error

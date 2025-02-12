@@ -1,0 +1,181 @@
+const communityModel = require("../Models/communityModel");
+const userModel = require("../Models/userModel");
+const notificationModel = require("../Models/notificationModel");
+const fs = require('fs');
+const path = require('path');
+
+// CREATE POST
+const createPost = async (req, res) => {
+    const { content, post_img } = req.body;
+    const user_id = req.session.userID;
+
+    if (!content) {
+        return res.status(400).json({ error: "Content is required to create a post!" });
+    }
+
+    try {
+        let post_image = null;
+        if (req.file) {
+            post_image = fs.readFileSync(path.join(__dirname, '..', 'uploads', req.file.filename));
+        }
+
+        const post = await communityModel.createPostByUser(user_id, content, post_img);
+        res.status(200).json({ message: "Post created successfully!", post });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// CREATE COMMENT
+const createComment = async (req, res) => {
+    const post_id = req.params.post_id;
+    const { content } = req.body;
+    const user_id = req.session.userID;
+    const user = await userModel.getUserById(user_id)
+
+    // console.log(post_id, content, user_id, user.username)
+
+    if (!post_id || isNaN(post_id) || !content) {
+        return res.status(400).json({ error: "Post ID and comment content are required!" });
+    }
+
+    try {
+        const comment = await communityModel.createCommentByUser(user_id, post_id, content);
+        const postOwner = await communityModel.getPostOwner(post_id);
+
+        console.log(postOwner, user_id)
+
+        if (postOwner) {
+            const message = `${user.username} comment on your post: ${content}`;
+            await notificationModel.createNotification(postOwner.user_id, message, user);
+        }
+
+        res.status(200).json({ message: "Comment added successfully!", comment });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// CREATE LIKE
+const createLike = async (req, res) => {
+    const post_id = req.params.post_id;
+    const user_id = req.session.userID;
+    const user = await userModel.getUserById(user_id)
+
+    // console.log(post_id, user_id, user.username)
+
+    if (!post_id) {
+        return res.status(400).json({ error: "Post ID is required to like!" });
+    }
+
+    try {
+        const existingLike = await communityModel.getLikeByUser(user_id, post_id);
+
+        if (existingLike) {
+            await communityModel.removeLikeByUser(user_id, post_id);
+            return res.status(200).json({ message: "Like removed successfully!" });
+        }
+
+        const like = await communityModel.createLikeByUser(user_id, post_id, user.username);
+        const postOwner = await communityModel.getPostOwner(post_id);
+
+        if (postOwner) {
+            const message = `${user.username} like on your post!`;
+            await notificationModel.createNotification(postOwner.user_id, message, user);
+        }
+
+        res.status(200).json({ message: "Like added successfully!", like });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// GET POSTs OF CURRENT USER
+const getUserPosts = async (req, res) => {
+    const user_id = req.session.userID;
+
+    try {
+        const posts = await communityModel.getPostsByUser(user_id);
+        // console.log(posts);
+        
+        if (posts.length === 0) {
+            return res.status(404).json({ message: "No posts found for this user!" });
+        }
+
+        res.status(200).json({ posts });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// GET COMMENTs OF CURRENT POST
+const getPostComments = async (req, res) => {
+    const { post_id } = req.params;
+
+    try {
+        // console.log(req.params);
+        const comments = await communityModel.getPostComments(post_id);
+        // console.log(comments);
+
+        if (comments.length === 0) {
+            return res.status(404).json({ message: "No comments found for this post!" });
+        }
+
+        res.status(200).json({ comments });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// GET NOTIs OF CURRENT USER
+const getUserNotifications = async (req, res) => {
+    const user_id = req.session.userID;
+    
+    if (!user_id) {
+        return res.status(401).json({ error: "User not authenticated!" });
+    }
+
+    try {
+        const notifications = await notificationModel.getNotificationsByUserId(user_id);
+        // console.log(notifications);
+
+        if (notifications.length === 0) {
+            return res.status(404).json({ message: "No notification for this user!" });
+        }
+
+        res.status(200).json({ notifications });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// GET LIKEs OF POST
+const getLikes = async (req, res) => {
+    const { post_id } = req.params;
+
+    try {
+        const likes = await communityModel.getLikeNotifications(post_id);
+        // console.log(likes);
+        
+        res.status(200).json({ likes });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+module.exports = {
+    createPost, 
+    createComment, 
+    createLike, 
+    getUserPosts, 
+    getPostComments,
+    getUserNotifications,
+    getLikes
+};
