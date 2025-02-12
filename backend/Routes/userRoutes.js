@@ -10,6 +10,6 @@ router.post("/register", userController.register);
 router.post("/login", userController.login);
 router.post('/logout', userController.logout);
 
-router.put('/profile', userController.updateUserInfo);
+router.put('/userProfile', userController.updateUserInfo);
 
 module.exports = router;

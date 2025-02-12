@@ -11,7 +11,7 @@ const getUserById = async (user_id) => {
 
         return result[0];
     } catch (error) {
-        throw new Error(`Error retrieving user: ${error.message}`);
+        throw new Error(`Error : ${error.message}`);
     }
 };
 
@@ -23,7 +23,7 @@ const checkUsernameExists = async (username) => {
         console.log('Result from DB:', result);
         return result[0].length > 0; 
     } catch (error) {
-        throw new Error(`Error checking username: ${error.message}`);
+        throw new Error(`Error : ${error.message}`);
     }
 };
 
@@ -84,7 +84,7 @@ const updateUser = async (user_id, updateData) => {
             user_img
         };
     } catch (error) {
-        throw new Error("Error updating user: " + error.message);
+        throw new Error(`Error : ${error.message}`);
     }
 };
 

@@ -8,4 +8,6 @@ router.get('/getPets', petController.getPets)
 
 router.post('/createPetProfile', petController.createPetProfile);
 
+router.put('/petProfile/:pet_id', petController.updatePetInfo);
+
 module.exports = router;

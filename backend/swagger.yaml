@@ -12,6 +12,8 @@ paths:
     post:
       summary: Register a new user
       description: Registers a user with a username, password, and phone number
+      tags:
+        - User
       requestBody:
         required: true
         content:
@@ -40,6 +42,8 @@ paths:
     post:
       summary: User login
       description: Logs in a user using their username and password
+      tags:
+        - User
       requestBody:
         required: true
         content:
@@ -65,6 +69,8 @@ paths:
     get:
       summary: Get all users
       description: Returns a list of users
+      tags:
+        - User
       responses:
         200:
           description: A list of users
@@ -100,16 +106,20 @@ paths:
     post:
       summary: Logout the user
       description: Logs the user out by destroying their session
+      tags:
+        - User
       responses:
         200:
           description: Logout successful
         500:
           description: Server error
 
-  /api/profile:
+  /api/userProfile:
     put:
       summary: Update current user information
       description: Allows logged-in users to update info
+      tags:
+        - User
       requestBody:
         required: true
         content:
@@ -170,6 +180,8 @@ paths:
   /api/session:
     get:
       summary: Get user profile based on session
+      tags:
+        - User
       responses:
         200:
           description: Successful response with user data
@@ -199,6 +211,8 @@ paths:
     get:
       summary: Get all pet profiles of current user
       operationId: getPetProfiles
+      tags:
+        - Pet
       responses:
         '200':
           description: Successfully retrieved pet profiles of current user
@@ -235,6 +249,8 @@ paths:
     get:
       summary: Get a list of all pets
       operationId: getPets
+      tags:
+        - Pet
       responses:
         '200':
           description: Successfully retrieved list of pets
@@ -258,26 +274,28 @@ paths:
     post:
       summary: Create a new pet profile
       operationId: createPetProfile
+      tags:
+        - Pet
       requestBody:
         required: true
         content:
-          multipart/form-data:
+          application/json:
             schema:
               type: object
               properties:
-                pet_name:
+                name:
                   type: string
                   description: Name of the pet
                   example: "Buddy"
-                pet_sex:
+                sex:
                   type: string
                   description: Sex of the pet (Male, Female, or Other)
                   example: "Male"
-                pet_age:
+                age:
                   type: integer
                   description: Age of the pet
                   example: 3
-                pet_weight:
+                weight:
                   type: number
                   format: float
                   description: Weight of the pet
@@ -302,13 +320,13 @@ paths:
                     properties:
                       pet_id:
                         type: integer
-                      pet_name:
+                      name:
                         type: string
-                      pet_sex:
+                      sex:
                         type: string
-                      pet_age:
+                      age:
                         type: integer
-                      pet_weight:
+                      weight:
                         type: number
                       pet_img:
                         type: string
@@ -316,3 +334,108 @@ paths:
           description: Bad request (missing required fields)
         '500':
           description: Internal server error
+
+  /api/petProfile/{pet_id}:
+    put:
+      summary: Update pet profile
+      description: Update pet profile information
+      operationId: updatePetInfo
+      tags:
+        - Pet
+      parameters:
+        - name: pet_id
+          in: path
+          required: true
+          description: The ID of the pet to be updated
+          schema:
+            type: string
+            example: '2'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: The name of the pet.
+                  example: "Buddy"
+                sex:
+                  type: string
+                  enum:
+                    - Male
+                    - Female
+                    - Other
+                  description: The sex of the pet.
+                  example: "Male"
+                age:
+                  type: integer
+                  description: The age of the pet in years.
+                  example: 3
+                weight:
+                  type: number
+                  format: float
+                  description: The weight of the pet in kilograms.
+                  example: 5.5
+                pet_img:
+                  type: string
+                  format: binary
+                  description: Optional image of the pet.
+      responses:
+        200:
+          description: Successfully updated pet profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Pet profile updated successfully"
+                  pet:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      sex:
+                        type: string
+                      age:
+                        type: integer
+                      weight:
+                        type: number
+                        format: float
+                      pet_img:
+                        type: string
+                        description: Image data of the pet (Base64).
+                        example: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA..."
+        400:
+          description: Bad request, invalid or missing data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "You need to provide valid pet information"
+        404:
+          description: Pet profile not found
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Pet profile not found"
+        500:
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: "Error updating pet profile"

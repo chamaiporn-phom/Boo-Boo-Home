@@ -12,7 +12,7 @@ const createPetProfile = async (user_id, name, sex, age, weight, pet_img) => {
         const [result] = await db.execute(query, [name, sex, age, weight, pet_img, user_id]);
         return result.insertId;
     } catch (error) {
-        throw new Error("An error occurred while creating the pet profile.");
+        throw new Error(`Error : ${error.message}`);
     }
 };
 
@@ -23,7 +23,7 @@ const getPetProfiles = async (user_id) => {
         const [rows] = await db.execute(query, [user_id]);
         return rows;
     } catch (error) {
-        throw new Error("An error occurred while fetching pet profiles.");
+        throw new Error(`Error : ${error.message}`);
     }
 };
 
@@ -33,8 +33,44 @@ const getAllPets = async () => {
     return pets;
 };
 
+// UPDATE PET INFO
+const updatePet = async (pet_id, updateData) => {
+    try {
+        const { name, sex, age, weight, pet_img } = updateData;
+
+        const query = `
+            UPDATE pets
+            SET 
+                name = IFNULL(?, name),
+                sex = IFNULL(?, sex),
+                age = IFNULL(?, age),
+                weight = IFNULL(?, weight),
+                pet_img = IFNULL(?, pet_img)
+            WHERE pet_id = ?
+        `;
+
+        const [rows] = await db.execute(query, [name, sex, age, weight, pet_img, pet_id]);
+
+        if (rows.affectedRows === 0) {
+            return null;
+        }
+
+        return {
+            pet_id,
+            name,
+            sex,
+            age,
+            weight,
+            pet_img
+        };
+    } catch (error) {
+        throw new Error(`Error : ${error.message}`);
+    }
+};
+
 module.exports = {
     createPetProfile,
     getPetProfiles,
-    getAllPets
+    getAllPets,
+    updatePet
 };
