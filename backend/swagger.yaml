@@ -439,3 +439,190 @@ paths:
                   error:
                     type: string
                     example: "Error updating pet profile"
+
+  /api/posts:
+    get:
+      summary: Get posts of the current user
+      tags:
+        - Posts
+      responses:
+        '200':
+          description: A list of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    post_id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    content:
+                      type: string
+                    post_img:
+                      type: string
+                      nullable: true
+                    created_at:
+                      type: string
+                      format: date-time
+        '401':
+          description: Unauthorized (User not logged in)
+        '404':
+          description: No posts found
+        '500':
+          description: Internal server error
+
+  paths:
+  /api/comments/{post_id}:
+    get:
+      summary: Get comments of a specific post
+      tags:
+        - Comments
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of comments
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    comment_id:
+                      type: integer
+                    post_id:
+                      type: integer
+                    user_id:
+                      type: integer
+                    content:
+                      type: string
+                    created_at:
+                      type: string
+                      format: date-time
+        '400':
+          description: Bad request (missing post_id)
+        '404':
+          description: No comments found
+        '500':
+          description: Internal server error
+
+  /api/notifications:
+    get:
+      summary: Get notifications of the current user
+      tags:
+        - Notifications
+      responses:
+        '200':
+          description: A list of notifications
+        '401':
+          description: User not authenticated
+        '500':
+          description: Internal server error
+
+  /api/likes/{post_id}:
+    get:
+      summary: Get likes of a specific post
+      tags:
+        - Likes
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A list of likes
+        '404':
+          description: No likes found
+        '500':
+          description: Internal server error
+
+  /api/createPosts:
+    post:
+      summary: Create a new post
+      tags:
+        - Posts
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+                post_img:
+                  type: string
+      responses:
+        '200':
+          description: Post created successfully
+        '400':
+          description: Content is required
+        '500':
+          description: Internal server error
+
+  /api/createComments/{post_id}:
+    post:
+      summary: Create a new comment
+      tags:
+        - Comments
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - content
+              properties:
+                content:
+                  type: string
+      responses:
+        '200':
+          description: Comment added successfully
+        '400':
+          description: Post ID and comment content are required
+        '500':
+          description: Internal server error
+
+  /api/createLikes/{post_id}:
+    post:
+      summary: Like a post
+      tags:
+        - Likes
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '200':
+          description: Like added successfully
+        '400':
+          description: Post ID is required
+        '500':
+          description: Internal server error

@@ -19,8 +19,8 @@ const getUserById = async (user_id) => {
 const checkUsernameExists = async (username) => {
     try {
         const result = await db.query('SELECT * FROM users WHERE username = ?', [username]);
-        console.log(`Checking if username exists: ${result.username}`);
-        console.log('Result from DB:', result);
+        // console.log(`Checking if username exists: ${result.username}`);
+        // console.log('Result from DB:', result);
         return result[0].length > 0; 
     } catch (error) {
         throw new Error(`Error : ${error.message}`);
@@ -55,7 +55,7 @@ const updateUser = async (user_id, updateData) => {
         if (username) {
             const usernameExists = await checkUsernameExists(username);
             if (usernameExists) {
-                console.log(`${username} ${usernameExists}`)
+                // console.log(`${username} ${usernameExists}`)
                 throw new Error("Username is already!");
             }
         }

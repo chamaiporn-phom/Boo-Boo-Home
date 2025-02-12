@@ -1,4 +1,6 @@
 const userModel = require("../Models/userModel");
+const fs = require('fs');
+const path = require('path');
 
 // REGISTER
 const register = async (req, res) => {
