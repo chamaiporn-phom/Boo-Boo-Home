@@ -1,0 +1,117 @@
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingBottom: 230,
+  },
+  text: {
+    fontSize: 20,
+    fontWeight: '400',
+    color: '#98B9ED',
+    textAlign: 'center',
+    marginVertical: 5,
+  },
+  editIconContainer: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+  },
+  editIcon: {
+    width: 30,
+    height: 30,
+  },
+  box: {
+    width: 382,
+    height: 243,
+    top: 30,
+    backgroundColor: '#FFF6F6',
+    borderRadius: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 5,
+    justifyContent: 'flex-end',
+    paddingBottom: 30,
+    alignItems: 'center',
+  },
+  profileImageContainer: {
+    position: 'absolute',
+    top: -70,
+    backgroundColor: '#fff',
+    borderRadius: 100,
+    padding: 5,
+    borderWidth: 3,
+    borderColor: '#E93B81',
+  },
+  profileImage: {
+    width: 125,
+    height: 125,
+    borderRadius: 50,
+  },
+
+  /** 🔹 แก้ไขตรงนี้ให้ช่องกรอกอยู่ชิด label **/
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: 226,
+    height: 31,
+    marginBottom: 20,
+    gap: 8,
+    alignSelf: 'flex-start',  // ชิดซ้าย
+    paddingLeft: 20,
+  },
+  label: {
+    color: '#98B9ED',
+    fontSize: 16,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+  },
+  input: {
+    flex: 1,
+    height: 40,
+    backgroundColor: '#E9F1FF',
+    borderRadius: 10,
+    paddingLeft: 13,
+    fontSize: 16,
+    color: '#A7989E',
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+  },
+
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '95%',
+    marginTop: 20,
+    top: 30,
+  },
+  button: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginHorizontal: 10,
+  },
+  primaryButton: {
+    backgroundColor: '#005792',
+  },
+  primaryButtonText: {
+    color: '#fff',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+  secondaryButton: {
+    backgroundColor: '#C0C0C0',
+  },
+  secondaryButtonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
+});
+
+export default styles;

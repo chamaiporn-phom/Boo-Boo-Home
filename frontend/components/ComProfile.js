@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
 import styles from '../styles/profileStyles';
 
+import { useNavigation } from '@react-navigation/native';
+
 const ComProfile = ({ username, gender, phone, isEditing, setIsEditing }) => {
     const [editUsername, setEditUsername] = useState(username);
     const [editGender, setEditGender] = useState(gender);
     const [editPhone, setEditPhone] = useState(phone);
+
+    const navigation = useNavigation();
 
     return (
         <View style={{ alignItems: 'center' }}>
@@ -13,7 +17,7 @@ const ComProfile = ({ username, gender, phone, isEditing, setIsEditing }) => {
                 {!isEditing && (
                     <TouchableOpacity 
                         style={styles.editIconContainer} 
-                        onPress={() => setIsEditing(true)}
+                        onPress={() => navigation.navigate('EditProfile')}
                     >
                         <Image 
                             source={{ uri: 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }} 
