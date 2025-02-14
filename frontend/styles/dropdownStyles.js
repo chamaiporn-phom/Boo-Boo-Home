@@ -1,0 +1,44 @@
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+
+  dropdown: {
+    width: 230,
+    height: 10,
+    alignSelf: 'center',
+    backgroundColor: "#E9F1FF",
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 5,
+    borderRadius: 5,
+    borderWidth: 0,
+  },
+
+  textStyle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: "#F875AA"
+  },
+
+  arrowIconStyle: {
+    width: 15,
+    height: 15,
+  },
+
+  dropDownContainer: {
+    alignSelf: 'center',
+    width: 230,
+    backgroundColor: "#E9F1FF", // สีเดียวกับกล่องข้อความ
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.25,
+    shadowRadius: 8,
+    elevation: 5,
+    borderRadius: 5,
+    borderWidth: 0,
+  }
+});
+
+export default styles;
