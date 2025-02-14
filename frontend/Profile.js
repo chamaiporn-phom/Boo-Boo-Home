@@ -1,35 +1,85 @@
-import React from 'react';
+// ProfileScreen.js
+import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { View, Text, TouchableOpacity } from 'react-native';
-import styles from './styles/homeStyles';
-import ComProfile from './components/ComProfile';
+import { View, TouchableOpacity, Image } from 'react-native';
+import styles from './styles/EditStyles';
+import ProfileButton from './components/ProfileButton';
+import ProfileImage from './components/ProfileImage';
+import ProfileInput from './components/ProfileInput';
+import ProfileText from './components/ProfileText';
 
-const buttons = [
-  { title: 'ประวัติการจอง', color: '#F875AA', screen: 'History' },
-  { title: 'EditProfile', color: '#98B9ED', screen: 'EditProfile' },
-  { title: 'LOGOUT', color: '#B8DFF8', screen: 'Register' },
-];
+const ProfileScreen = ({ username, gender, phone, isEditing, setIsEditing }) => {
+  const [editUsername, setEditUsername] = useState(username);
+  const [editGender, setEditGender] = useState(gender);
+  const [editPhone, setEditPhone] = useState(phone);
 
-const ProfileScreen = () => {
   const navigation = useNavigation();
+
   return (
     <View style={styles.container}>
-      {/* <View style={styles.boxMenu}>
-        {buttons.map((btn, index) => (
-          <View key={index} style={styles.button}>
-            <TouchableOpacity
-              style={[styles.reservation, { backgroundColor: btn.color }]}
-              onPress={() => navigation.navigate(btn.screen)}
-            >
-              <Text style={styles.Text}>{btn.title}</Text>
-            </TouchableOpacity>
-          </View>
-        ))}
-      </View>
-      <View>
-      
-      </View> */}
-      <ComProfile />
+        <View style={styles.box}>
+            {!isEditing && (
+                <TouchableOpacity 
+                    style={styles.editIconContainer} 
+                    onPress={() => navigation.navigate('EditProfile')}
+                >
+                    <Image 
+                        source={{ uri: 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }} 
+                        style={styles.editIcon} 
+                    />
+                </TouchableOpacity>
+            )}
+
+            <ProfileImage />
+
+            {isEditing ? (
+                <>
+                    <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername} />
+                    <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender} />
+                    <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" />
+                </>
+            ) : (
+                <>
+                    <ProfileText label="ชื่อผู้ใช้" value={editUsername} />
+                    <ProfileText label="เพศ" value={editGender} />
+                    <ProfileText label="เบอร์โทรศัพท์" value={editPhone} />
+                </>
+            )}
+        </View>
+
+        <View style={styles.buttonContainer}>
+            {isEditing ? (
+                <>
+                    <ProfileButton 
+                        title="บันทึก" 
+                        onPress={() => setIsEditing(false)} 
+                        style={styles.primaryButton} 
+                        textStyle={styles.primaryButtonText} 
+                    />
+                    <ProfileButton 
+                        title="ยกเลิก" 
+                        onPress={() => setIsEditing(false)} 
+                        style={styles.secondaryButton} 
+                        textStyle={styles.secondaryButtonText} 
+                    />
+                </>
+            ) : (
+                <>
+                    <ProfileButton 
+                        title="ประวัติการจอง" 
+                        onPress={() => navigation.navigate('History')} 
+                        style={styles.primaryButton} 
+                        textStyle={styles.primaryButtonText} 
+                    />
+                    <ProfileButton 
+                        title="LOG OUT" 
+                        onPress={() => navigation.navigate('Register')} 
+                        style={styles.secondaryButton} 
+                        textStyle={styles.secondaryButtonText} 
+                    />
+                </>
+            )}
+        </View>
     </View>
   );
 };

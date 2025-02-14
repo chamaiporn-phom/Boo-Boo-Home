@@ -14,19 +14,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 5,
   },
-  editIconContainer: {
-    position: 'absolute',
-    top: 10,
-    right: 10,
-  },
-  editIcon: {
-    width: 30,
-    height: 30,
-  },
   box: {
     width: 382,
     height: 243,
-    top: 30,
+    top: 250,
     backgroundColor: '#FFF6F6',
     borderRadius: 10,
     shadowColor: '#000',
@@ -87,7 +78,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: '95%',
     marginTop: 20,
-    top: 30,
+    top: 250,
   },
   button: {
     flex: 1,
@@ -111,6 +102,15 @@ const styles = StyleSheet.create({
     color: 'white',
     fontSize: 18,
     fontWeight: 'bold',
+  },
+  editIconContainer: {
+    position: 'absolute',
+    top: 50,  // เพิ่มค่าของ top เพื่อให้ปุ่มขยับลงมา
+    right: 20,
+  },
+  editIcon: {
+    width: 30,
+    height: 30,
   },
 });
 

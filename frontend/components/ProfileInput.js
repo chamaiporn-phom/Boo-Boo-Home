@@ -1,0 +1,19 @@
+import React from 'react';
+import { View, Text, TextInput } from 'react-native';
+import styles from '../styles/EditprofileStyles';
+
+const ProfileInput = ({ label, value, onChangeText, keyboardType = 'default' }) => {
+    return (
+        <View style={styles.inputContainer}>
+            <Text style={styles.label}>{label} :</Text>
+            <TextInput 
+                style={styles.input} 
+                value={value} 
+                onChangeText={onChangeText} 
+                keyboardType={keyboardType} 
+            />
+        </View>
+    );
+};
+
+export default ProfileInput;
