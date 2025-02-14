@@ -28,7 +28,9 @@ export default function Header() {
     Notification: 'การแจ้งเตือน',
     Reservation: 'การจองบริการ',
     Chat: 'ติดต่อเรา',
-    Community: 'ชุมชนคนรักสัตว์'
+    Community: 'ชุมชนคนรักสัตว์',
+    EditProfile: 'แก้ไขข้อมูล',
+    Register: 'ลงทะเบียน',
   };
 
   return (

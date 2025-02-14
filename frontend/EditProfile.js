@@ -1,0 +1,15 @@
+import React from 'react';
+import { View } from 'react-native';
+import styles from './styles/profileStyles';
+import Header from './components/Header';
+import Navbar from './components/Navbar';
+
+const EditProfileScreen = () => {
+  return (
+    <View style={styles.container}>
+        <Header />
+        <Navbar />
+    </View>
+  );
+};
+export default EditProfileScreen;
