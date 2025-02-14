@@ -1,8 +1,7 @@
-// ProfileScreen.js
 import React, { useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { View, TouchableOpacity, Image } from 'react-native';
-import styles from './styles/EditStyles';
+import styles from './styles/EditprofileStyles';
 import ProfileButton from './components/ProfileButton';
 import ProfileImage from './components/ProfileImage';
 import ProfileInput from './components/ProfileInput';
@@ -34,8 +33,8 @@ const ProfileScreen = ({ username, gender, phone, isEditing, setIsEditing }) => 
 
             {isEditing ? (
                 <>
-                    <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername} />
-                    <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender} />
+                    <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername}/>
+                    <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender}/>
                     <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" />
                 </>
             ) : (
@@ -73,7 +72,7 @@ const ProfileScreen = ({ username, gender, phone, isEditing, setIsEditing }) => 
                     />
                     <ProfileButton 
                         title="LOG OUT" 
-                        onPress={() => navigation.navigate('Register')} 
+                        onPress={() => navigation.navigate('LogoutScreen')} 
                         style={styles.secondaryButton} 
                         textStyle={styles.secondaryButtonText} 
                     />

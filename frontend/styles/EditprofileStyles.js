@@ -3,9 +3,8 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingBottom: 230,
   },
   text: {
     fontSize: 20,
@@ -25,9 +24,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 10,
     elevation: 5,
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-end',
     paddingBottom: 30,
     alignItems: 'center',
+    top : '215',
   },
   profileImageContainer: {
     position: 'absolute',
@@ -48,12 +48,11 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: 226,
-    height: 31,
     marginBottom: 20,
-    gap: 8,
+    gap: 10,
     alignSelf: 'flex-start',  // ชิดซ้าย
-    paddingLeft: 20,
+    paddingLeft: 25,
+    top : 35,
   },
   label: {
     color: '#98B9ED',
@@ -62,23 +61,22 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   input: {
-    flex: 1,
-    height: 40,
+    height: 31,
     backgroundColor: '#E9F1FF',
     borderRadius: 10,
     paddingLeft: 13,
-    fontSize: 16,
+    fontSize: 10,
     color: '#A7989E',
     fontFamily: 'Unica One',
     fontWeight: '400',
+    gap : 5 ,
   },
-
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     width: '95%',
     marginTop: 20,
-    top: 250,
+    top: 215,
   },
   button: {
     flex: 1,
@@ -105,12 +103,33 @@ const styles = StyleSheet.create({
   },
   editIconContainer: {
     position: 'absolute',
-    top: 50,  // เพิ่มค่าของ top เพื่อให้ปุ่มขยับลงมา
-    right: 20,
+    top: 5,  // เพิ่มค่าของ top เพื่อให้ปุ่มขยับลงมา
+    right: 5,
   },
   editIcon: {
-    width: 30,
-    height: 30,
+    width: 25,
+    height: 25,
+  },
+  buttonlogin: {
+    width: 357,
+    height: 48,
+    paddingVertical: 6,
+    paddingHorizontal: 29,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+    marginVertical: 10,
+    top : 170,
+  },
+  textlogin: {
+    fontSize: 20,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
   },
 });
 

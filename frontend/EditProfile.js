@@ -1,12 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState} from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import styles from './styles/EditprofileStyles';
 import Header from './components/Header';
-import Navbar from './components/Navbar';
+import Navbar from './components/Navbar'; // อย่าลืม import Navbar
 import ProfileImage from './components/ProfileImage';
 import ProfileInput from './components/ProfileInput';
 
-const EditProfileScreen = ({ route, navigation }) => {
+const EditProfileScreen = ({ route,navigation }) => {
   // รับค่าจาก ComProfile เมื่อกดแก้ไข
   const { username, gender, phone } = route.params || {};
   
@@ -18,15 +18,17 @@ const EditProfileScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-        <Header />
-        <Navbar />
+        {/* แสดง Header */}
+        <Header/>
+        
+        {/* แสดง Navbar */}
+        <Navbar/>
         <View style={styles.box}>
             <ProfileImage />
-
             {/* แสดง input fields เมื่ออยู่ในโหมดแก้ไข */}
-            <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername} />
-            <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender} />
-            <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" />
+            <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername} inputStyle={{ width: 301 }}/>
+            <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender} inputStyle={{ width: 60 }}/>
+            <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" inputStyle={{ width: 230 }}/>
         </View>
 
         <View style={styles.buttonContainer}>

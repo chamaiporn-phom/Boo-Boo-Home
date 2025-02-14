@@ -30,7 +30,7 @@ export default function Header() {
     Chat: 'ติดต่อเรา',
     Community: 'ชุมชนคนรักสัตว์',
     EditProfile: 'แก้ไขข้อมูล',
-    Register: 'ลงทะเบียน',
+    LogoutScreen : 'โปรไฟล์ของฉัน',
   };
 
   return (

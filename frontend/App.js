@@ -10,6 +10,9 @@ import EditProfileScreen from './EditProfile';
 import ProfileScreen from './Profile';
 import HistoryScreen from './History';
 import LogoutScreen from './LogoutScreen';
+import LoginScreen from './LoginScreen';
+import RegisterScreen from './RegisterScreen';
+
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -58,7 +61,17 @@ const App = () => {
         component={LogoutScreen}
         options={{ headerShown: false }}
         />
-        
+
+        <Stack.Screen name="LoginScreen" 
+        component={LoginScreen}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="RegisterScreen" 
+        component={RegisterScreen}
+        options={{ headerShown: false }}
+        />
+
       </Stack.Navigator>
     </NavigationContainer>
   );
