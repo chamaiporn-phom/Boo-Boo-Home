@@ -1,21 +1,78 @@
-import React, { useState } from 'react';
-import { View, Text, TouchableOpacity} from "react-native";
+import React, { useState, useEffect } from 'react';
+import { View, Text } from "react-native";
 import Header from './components/Header';
 import StepIndicator from './components/Reservation_Steps';
+import Dropdown from './components/Dropdown';
+import NextButton from './components/NextButton';
 import styles from './styles/ReservationStyles';
 
 const ReservationScreen = () => {
   const [step, setStep] = useState(1);
+  //const [reservationInfo, setInfo] = useState([]);
+  const [pet, setSelectedPet] = useState(null);
+  const [size, setSize] = useState(null);
+
+  useEffect(() => {
+    if (pet && pet.weight) {
+      if (pet.weight < 5) {
+        setSize("XS");
+      } else if (pet.weight >= 5.5 && pet.weight <= 12) {
+        setSize("S");
+      } else if (pet.weight >= 12 && pet.weight <= 18) {
+        setSize("M");
+      } else if (pet.weight > 18 && pet.weight <= 25) {
+        setSize("L");
+      } else if (pet.weight > 25 && pet.weight <= 41) {
+        setSize("XL");
+      } else {
+        setSize("2XL");
+      }
+    }
+  }, [pet]);
+
+  const handlePetSelect = (selectedPet) => {
+    setSelectedPet(selectedPet);  
+  };
+
   return (
     <View style={styles.container}>
       <Header title={"จองบริการ"} />
-      <StepIndicator currentStep={step}/>
+      <StepIndicator currentStep={step} />
 
       {step === 1 && (
-        <View>
-
+        <View style={styles.box}>
+          <Text style={styles.box_header}>ข้อมูลสัตว์เลี้ยง</Text>
+          
+          <Dropdown onSelect={handlePetSelect} />
+          
+          <View style={styles.size_box}>
+            {pet && (
+              <>
+                {size && <Text style={styles.size_info}>ขนาดของน้อง: {size}</Text>}
+              </>
+            )}
+          </View>
         </View>
       )}
+
+      {step === 2 && (
+        <View style={styles.box}>
+          <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
+        </View>
+    
+      )}
+
+      {step === 3 && (
+        <View style={styles.box}>
+          <Text style={styles.box_header}>เลือกเวลา</Text>
+        </View>
+    
+      )}
+      <View style={styles.button_container}>
+        <NextButton pet={"A"} setStep={setStep}/>
+        <NextButton pet={"A"} setStep={setStep}/>
+      </View>
+
     </View>
   );
 };
