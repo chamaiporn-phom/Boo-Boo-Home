@@ -25,7 +25,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 10,
     elevation: 5,
-    justifyContent: 'flex-end',
+    justifyContent: 'flex-start',
     paddingBottom: 30,
     alignItems: 'center',
   },
