@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: '95%',
     marginTop: 20,
+    top: 250,
   },
   button: {
     flex: 1,
