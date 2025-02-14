@@ -11,7 +11,7 @@ paths:
   /api/register:
     post:
       summary: Register a new user
-      description: Registers a user with a username, password, and phone number
+      description: Registers a user with info
       tags:
         - User
       requestBody:
@@ -27,6 +27,9 @@ paths:
                 password:
                   type: string
                   example: 2603
+                confirm_password:
+                  type: string
+                  example: 8585
                 phone_number:
                   type: string
                   example: "0800598855"
@@ -65,43 +68,6 @@ paths:
         500:
           description: Server error
 
-  /api/users:
-    get:
-      summary: Get all users
-      description: Returns a list of users
-      tags:
-        - User
-      responses:
-        200:
-          description: A list of users
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    user_id:
-                      type: integer
-                      example: 1
-                    username:
-                      type: string
-                      example: levywangx
-                    username:
-                      type: string
-                      example: "2603"
-                    sex:
-                      type: string
-                      example: Female
-                    phone_number:
-                      type: string
-                      example: "0800598855"
-                    user_img:
-                      type: string
-                      example: "https://example.com/levywangx.png"
-        500:
-          description: Server error
-
   /api/logout:
     post:
       summary: Logout the user
@@ -114,60 +80,34 @@ paths:
         500:
           description: Server error
 
-  /api/userProfile:
+  /api/updateUserInfo:
     put:
-      summary: Update current user information
+      summary: Update current user info
       description: Allows logged-in users to update info
       tags:
         - User
       requestBody:
         required: true
         content:
-          application/json:
+          multipart/form-data:
             schema:
               type: object
               properties:
                 username:
                   type: string
-                  example: newUsername
+                  example: levyluvsunwoo
                 phone_number:
                   type: string
                   example: "0801234567"
                 sex:
                   type: string
-                  example: Male
+                  example: Female
                 user_img:
-                  type: string
-                  example: "https://example.com/newImage.png"
+                  type: file
+                  example: binary
       responses:
         200:
           description: User information updated successfully
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: "User information updated successfully"
-                  user:
-                    type: object
-                    properties:
-                      user_id:
-                        type: integer
-                        example: 1
-                      username:
-                        type: string
-                        example: newUsername
-                      phone_number:
-                        type: string
-                        example: "0801234567"
-                      sex:
-                        type: string
-                        example: Male
-                      user_img:
-                        type: string
-                        example: "https://example.com/newImage.png"
         400:
           description: No information to update or bad request
         401:
@@ -177,9 +117,9 @@ paths:
         500:
           description: Server error
 
-  /api/session:
+  /api/getCurrentUser:
     get:
-      summary: Get user profile based on session
+      summary: Get current user profile based on session
       tags:
         - User
       responses:

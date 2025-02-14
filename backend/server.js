@@ -12,6 +12,7 @@ app.use(session({
 }));
 
 app.use(express.json());
+app.use('/uploads', express.static('uploads'));
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 // RUN SERVER

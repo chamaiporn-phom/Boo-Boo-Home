@@ -1,15 +1,25 @@
 const express = require("express");
 const router = express.Router();
 const userController = require("../Controllers/userController");
-const authMiddleware = require('../authMiddleware');
+const multer = require("multer");
 
-router.get("/users", userController.getUsers);
-router.get('/session', userController.getSession);
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, "uploads/");
+    },
+    filename: function (req, file, cb) {
+        cb(null, Date.now() + "-" + file.originalname);
+    }
+});
+
+const upload = multer({ storage });
+
+router.get('/getCurrentUser', userController.getCurrentUser);
 
 router.post("/register", userController.register);
 router.post("/login", userController.login);
 router.post('/logout', userController.logout);
 
-router.put('/userProfile', userController.updateUserInfo);
+router.put('/updateUserInfo', upload.single("user_img"), userController.updateUserInfo);
 
 module.exports = router;
