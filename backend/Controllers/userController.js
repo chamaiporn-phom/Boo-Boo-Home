@@ -1,18 +1,20 @@
 const userModel = require("../Models/userModel");
-const fs = require('fs');
-const path = require('path');
 
 // REGISTER
 const register = async (req, res) => {
-    const { username, password, phone_number } = req.body;
+    const { username, password, confirm_password, phone_number } = req.body;
 
-    if (!username || !password || !phone_number) {
+    if (!username || !password || !confirm_password || !phone_number) {
         return res.status(400).json({ error: "Please fill in all information!" });
+    }
+
+    if (password !== confirm_password) {
+        return res.status(400).json({ error: "Password do not match!"})
     }
 
     try {
         // check if username is duplicate
-        const isUsernameExist = await userModel.checkUsernameExists(username);
+        const isUsernameExist = await userModel.findUserByUsername(username);
         if (isUsernameExist) {
             return res.status(400).json({ error: "This username already exists!" });
         }
@@ -55,35 +57,33 @@ const login = async (req, res) => {
     }
 };
 
-// GET ALL USERs IN DB
-const getUsers = async (req, res) => {
-    try {
-        const users = await userModel.getAllUsers();
-        res.json(users);
-
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-};
-
-// GET SESSION
-const getSession = (req, res) => {
+// GET CURRENT USER
+const getCurrentUser = async (req, res) => {
     const user_id = req.session.userID;
 
     if (!user_id) {
         return res.status(401).json({ error: "You must be logged in to access this resource!" });
     }
 
-    userModel.getUserById(user_id)
-        .then(user => {
-            if (!user) {
-                return res.status(404).json({ error: "User not found!" });
-            }
-            res.json(user);
-        })
-        .catch(err => {
-            res.status(500).json({ error: "Internal server error!" });
-        });
+    try {
+        const user = await userModel.getUserById(user_id);
+        // console.log(user)
+
+        if(!user) {
+            return res.status(404).json({ error: "User not found!" });
+        }
+
+        delete user.password;
+
+        if (user.user_img && !user.user_img.startsWith("http")) {
+            user.user_img = `${req.protocol}://${req.get("host")}${user.user_img}`;
+        }
+        
+        res.status(200).json(user);
+
+    }catch(err) {
+        res.status(500).json({ error: "Internal server error!" });
+    }
 };
 
 // UPDATE USER INFO
@@ -96,21 +96,23 @@ const updateUserInfo = async (req, res) => {
     }
 
     try {
-        let user_img = null;
+        const user = await userModel.getUserById(user_id);
+
+        if (!user) {
+            return res.status(404).json({ error: "User not found!" });
+        }
+
+        let user_img = user.user_img;
         if (req.file) {
-            user_img = fs.readFileSync(path.join(__dirname, 'uploads', req.file.filename));
+            user_img = `/uploads/${req.file.filename}`;
         }
         
         const updatedUser = await userModel.updateUser(user_id, {
-            username,
-            phone_number,
-            sex,
+            username: username,
+            phone_number: phone_number,
+            sex: sex,
             user_img
         });
-
-        if (!updatedUser) {
-            return res.status(404).json({ error: "User not found!" });
-        }
 
         res.status(200).json({ message: "User information updated successfully!", user: updatedUser });
 
@@ -134,8 +136,7 @@ const logout = (req, res) => {
 module.exports = {
     register, 
     login, 
-    getUsers, 
-    getSession,
+    getCurrentUser,
     updateUserInfo, 
     logout
 };
