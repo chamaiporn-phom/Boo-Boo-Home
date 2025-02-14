@@ -12,14 +12,11 @@ const createPetProfile = async (req, res) => {
     }
 
     if (!name || !sex || !age || !weight) {
-        return res.status(400).json({ error: "Please fill in all information!" });
+        return res.status(401).json({ error: "Please fill in all information!" });
     }
 
     try {
-        let pet_img = null;
-        if (req.file) {
-            pet_img = fs.readFileSync(path.join(__dirname, '..', 'uploads', req.file.filename));
-        }
+        let pet_img = req.file ? `/uploads/${req.file.filename}` : null;
 
         const pet_id = await petModel.createPetProfile(user_id, name, sex, age, weight, pet_img);
         res.status(200).json({ message: "Pet profile created successfully!", pet_id });
@@ -31,8 +28,9 @@ const createPetProfile = async (req, res) => {
 };
 
 // GET PETs OF CURRENT USER
-const getPetProfiles = async (req, res) => {
+const getPetOfUser = async (req, res) => {
     const user_id = req.session.userID;
+    // console.log(user_id)
 
     if (!user_id) {
         return res.status(400).json({ error: "You need to be logged in to view your pet profile!" });
@@ -40,19 +38,27 @@ const getPetProfiles = async (req, res) => {
 
     try {
         const pets = await petModel.getPetProfiles(user_id);
+        // console.log(pets)
 
         if (pets.length === 0) {
-            return res.status(404).json({ error: "No pet profiles found!" });
+            return res.status(404).json({ error: "Pet profiles not found!" });
         }
 
-        const petProfiles = pets.map(pet => ({
-            pet_id: pet.pet_id,
-            name: pet.name,
-            sex: pet.sex,
-            age: pet.age,
-            weight: pet.weight,
-            pet_img: pet.pet_img
-        }));
+        const petProfiles = pets.map(pet => {
+            if (pet.pet_img && !pet.pet_img.startsWith("http")) {
+                pet.pet_img = `${req.protocol}://${req.get("host")}${pet.pet_img}`;
+            }
+
+            return {
+                pet_id: pet.pet_id,
+                name: pet.name,
+                sex: pet.sex,
+                age: pet.age,
+                weight: pet.weight,
+                pet_img: pet.pet_img
+            };
+        });
+
         res.status(200).json({ petProfiles });
 
     } catch (error) {
@@ -61,39 +67,64 @@ const getPetProfiles = async (req, res) => {
     }
 };
 
-// GET ALL PETs IN DB
-const getPets = async (req, res) => {
-    try {
-        const pets = await petModel.getAllPets();
-        res.json(pets);
+// GET PET INFO WHILE SELECTED
+const getPetInfo = async (req, res) => {
+    const pet_id = req.params.pet_id;
 
-    } catch (error) {
+    if (!pet_id) {
+        return res.status(400).json({ error: "Pet ID is required to get information!" });
+    }
+
+    try {
+        const pet = await petModel.getPetInfo(pet_id);
+
+        if (!pet) {
+            return res.status(404).json({ error: "Pet profile not found!" });
+        }
+
+        if (pet.pet_img && !pet.pet_img.startsWith("http")) {
+            pet.pet_img = `${req.protocol}://${req.get("host")}${pet.pet_img}`;
+        }
+
+        res.status(200).json(pet);
+
+    }catch(error) {
         res.status(500).json({ error: error.message });
     }
-};
+}
 
 // UPDATE PET INFO
 const updatePetInfo = async (req, res) => {
     const { name, sex, age, weight } = req.body;
     const pet_id = req.params.pet_id;
+    // console.log('body', req.body)
+    // console.log('file', req.file)
 
     if (!pet_id) {
         return res.status(400).json({ error: "Pet ID is required to update the information!" });
     }
 
     try {
-        let pet_img = null;
+        const pet = await petModel.getPetInfo(pet_id);
+        // console.log('pet', pet)
+
+        if (!pet) {
+            return res.status(404).json({ error: "Pet not found!" });
+        }
+
+        let pet_img = pet.pet_img;
         if (req.file) {
-            pet_img = fs.readFileSync(path.join(__dirname, '..', 'uploads', req.file.filename));
+            pet_img = `/uploads/${req.file.filename}`;
         }
 
         const updatedPet = await petModel.updatePet(pet_id, {
-            name,
-            sex,
-            age,
-            weight,
+            name: name,
+            sex: sex,  
+            age: age,    
+            weight: weight, 
             pet_img
         });
+        // console.log('update', updatedPet)
 
         if (!updatedPet) {
             return res.status(404).json({ error: "Pet not found!" });
@@ -108,7 +139,7 @@ const updatePetInfo = async (req, res) => {
 
 module.exports = {
     createPetProfile,
-    getPetProfiles,
-    getPets,
+    getPetOfUser,
+    getPetInfo,
     updatePetInfo
 };

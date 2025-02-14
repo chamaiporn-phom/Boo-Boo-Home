@@ -33,6 +33,7 @@ const updateUser = async (user_id, updateData) => {
     }
 
     const user = await getUserById(user_id);
+    // console.log(user)
     const newUsername = username || user.username;
     const newPhoneNumber = phone_number || user.phone_number;
     const newSex = sex || user.sex;
@@ -47,7 +48,7 @@ const updateUser = async (user_id, updateData) => {
             user_img = ?
         WHERE user_id = ?
     `;
-        
+    // console.log([newUsername, newPhoneNumber, newSex, newUserImg, user_id])
     const [user_info] = await db.execute(query, [newUsername, newPhoneNumber, newSex, newUserImg, user_id]);
 
     if (user_info.affectedRows === 0) {

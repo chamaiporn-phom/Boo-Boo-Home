@@ -1,13 +1,24 @@
 const express = require("express");
 const router = express.Router();
 const petController = require("../Controllers/petController");
-const authMiddleware = require('../authMiddleware');
+const multer = require("multer");
 
-router.get('/getPetProfiles', petController.getPetProfiles);
-router.get('/getPets', petController.getPets)
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, "uploads/");
+    },
+    filename: function (req, file, cb) {
+        cb(null, Date.now() + "-" + file.originalname);
+    }
+});
 
-router.post('/createPetProfile', petController.createPetProfile);
+const upload = multer({ storage });
 
-router.put('/petProfile/:pet_id', petController.updatePetInfo);
+router.get('/getPetOfUser', petController.getPetOfUser);
+router.get('/getPetInfo/:pet_id', petController.getPetInfo);
+
+router.post('/createPetProfile', upload.single("pet_img"), petController.createPetProfile);
+
+router.put('/updatePetInfo/:pet_id', upload.single("pet_img"), petController.updatePetInfo);
 
 module.exports = router;

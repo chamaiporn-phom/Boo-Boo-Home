@@ -79,7 +79,7 @@ const getCurrentUser = async (req, res) => {
             user.user_img = `${req.protocol}://${req.get("host")}${user.user_img}`;
         }
         
-        res.json(user);
+        res.status(200).json(user);
 
     }catch(err) {
         res.status(500).json({ error: "Internal server error!" });
