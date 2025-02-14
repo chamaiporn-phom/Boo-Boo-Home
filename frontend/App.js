@@ -6,6 +6,10 @@ import MainScreen from './Main';
 import ReservationScreen from './Reservation';
 import CommunityScreen from './Community';
 import ChatScreen from './Chat';
+import EditProfileScreen from './EditProfile';
+import ProfileScreen from './Profile';
+import HistoryScreen from './History';
+import LogoutScreen from './LogoutScreen';
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -34,6 +38,27 @@ const App = () => {
           component={ChatScreen}
           options={{ headerShown: false }}
           />
+
+        <Stack.Screen name="EditProfile" 
+        component={EditProfileScreen}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="Profile" 
+        component={ProfileScreen}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="History" 
+        component={HistoryScreen}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="LogoutScreen" 
+        component={LogoutScreen}
+        options={{ headerShown: false }}
+        />
+        
       </Stack.Navigator>
     </NavigationContainer>
   );
