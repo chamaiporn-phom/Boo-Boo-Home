@@ -6,7 +6,7 @@ const path = require('path');
 
 // CREATE POST
 const createPost = async (req, res) => {
-    const { content, post_img } = req.body;
+    const { content } = req.body;
     const user_id = req.session.userID;
 
     if (!content) {
@@ -14,10 +14,7 @@ const createPost = async (req, res) => {
     }
 
     try {
-        let post_image = null;
-        if (req.file) {
-            post_image = fs.readFileSync(path.join(__dirname, '..', 'uploads', req.file.filename));
-        }
+        let post_img = req.file ? `/uploads/${req.file.filename}` : null;
 
         const post = await communityModel.createPostByUser(user_id, content, post_img);
         res.status(200).json({ message: "Post created successfully!", post });
@@ -96,16 +93,74 @@ const createLike = async (req, res) => {
 // GET POSTs OF CURRENT USER
 const getUserPosts = async (req, res) => {
     const user_id = req.session.userID;
+    const user = await userModel.getUserById(user_id);
 
     try {
         const posts = await communityModel.getPostsByUser(user_id);
-        // console.log(posts);
         
         if (posts.length === 0) {
             return res.status(404).json({ message: "No posts found for this user!" });
         }
 
-        res.status(200).json({ posts });
+        const postByID = await Promise.all(posts.map(async (post) => {
+            if (post.image && !post.image.startsWith("http")) {
+                post.image = `${req.protocol}://${req.get("host")}${post.image}`;
+            }
+
+            return {
+                post_id: post.post_id,
+                user_id: user_id,
+                username: user.username,
+                user_img: user.user_img,
+                content: post.content,
+                post_img: post.post_img,
+                created_at: formatRelativeTime(post.created_at),
+                like_count: await communityModel.countLike(post.post_id),
+                comment_count: await communityModel.countComment(post.post_id),
+                status_like: await communityModel.likeStatus(user_id, post.post_id)
+            };
+        }));
+
+        res.status(200).json({ posts: postByID });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// GET ALL POSTs
+const getAllPosts = async (req, res) => {
+    const user_id = req.session.userID;
+
+    try {
+        const posts = await communityModel.getAllPosts(user_id);
+        
+        if (posts.length === 0) {
+            return res.status(404).json({ message: "No posts found for this user!" });
+        }
+
+        const allPosts = await Promise.all(posts.map(async (post) => {
+            if (post.image && !post.image.startsWith("http")) {
+                post.image = `${req.protocol}://${req.get("host")}${post.image}`;
+            }
+
+            const ownerPost = await userModel.getUserById(post.user_id);
+
+            return {
+                post_id: post.post_id,
+                ownerPost_id: ownerPost.user_id,
+                username_owner: ownerPost.username,
+                user_img_owner: ownerPost.user_img,
+                content: post.content,
+                post_img: post.post_img,
+                created_at: formatRelativeTime(post.created_at),
+                like_count: await communityModel.countLike(post.post_id),
+                comment_count: await communityModel.countComment(post.post_id),
+                status_like: await communityModel.likeStatus(user_id, post.post_id)
+            };
+        }));
+
+        res.status(200).json({ posts: allPosts });
 
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -217,5 +272,6 @@ module.exports = {
     getPostComments,
     getUserNotifications,
     getLikes,
-    formatRelativeTime
+    formatRelativeTime,
+    getAllPosts
 };
