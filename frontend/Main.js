@@ -4,7 +4,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Navbar from './components/Navbar';
 import HomeScreen from './Home';
-import MypetScreen from './Mypet';
+import Mypet from './Mypet';
 import NotificationScreen from './Notification';
 import ProfileScreen from './Profile';
 import Header from './components/Header';
@@ -14,7 +14,7 @@ const Tab = createBottomTabNavigator();
 
 const screens = [
   { name: 'Home', component: HomeScreen },
-  { name: 'MyPet', component: MypetScreen },
+  { name: 'MyPet', component: Mypet },
   { name: 'Notification', component: NotificationScreen },
   { name: 'Profile', component: ProfileScreen },
 ];

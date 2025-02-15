@@ -12,7 +12,8 @@ import HistoryScreen from './History';
 import LogoutScreen from './LogoutScreen';
 import LoginScreen from './LoginScreen';
 import RegisterScreen from './RegisterScreen';
-
+import Addpet from './Addpet';
+import Mypet from './Mypet'
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -69,6 +70,16 @@ const App = () => {
 
         <Stack.Screen name="RegisterScreen" 
         component={RegisterScreen}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="Addpet" 
+        component={Addpet}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="Mypet" 
+        component={Mypet}
         options={{ headerShown: false }}
         />
 
