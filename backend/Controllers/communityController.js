@@ -43,7 +43,7 @@ const createComment = async (req, res) => {
 
         // console.log(postOwner, user_id)
 
-        if (postOwner) {
+        if (postOwner && postOwner.user_id !== user_id) {
             const message = `${user.username} comment on your post: ${content}`;
             await notificationModel.createNotification(postOwner.user_id, message, user);
         }
@@ -69,6 +69,7 @@ const createLike = async (req, res) => {
 
     try {
         const existingLike = await communityModel.getLikeByUser(user_id, post_id);
+        const postOwner = await communityModel.getPostOwner(post_id);
 
         if (existingLike) {
             await communityModel.removeLikeByUser(user_id, post_id);
@@ -76,9 +77,8 @@ const createLike = async (req, res) => {
         }
 
         const like = await communityModel.createLikeByUser(user_id, post_id);
-        const postOwner = await communityModel.getPostOwner(post_id);
 
-        if (postOwner) {
+        if (postOwner && postOwner.user_id !== user_id) {
             const message = `${user.username} liked your post!`;
             await notificationModel.createNotification(postOwner.user_id, message, user.user_id);
         }
@@ -264,9 +264,11 @@ const getUserNotifications = async (req, res) => {
             return res.status(404).json({ message: "No notification for this user!" });
         }
 
-        notifications.forEach(notification => {
+        for (let notification of notifications) {
+            const user = await userModel.getUserById(notification.user_id); 
+            notification.user_img = user.user_img || null; 
             notification.created_at = formatRelativeTime(notification.created_at);
-        });
+        }
 
         res.status(200).json({ notifications });
 

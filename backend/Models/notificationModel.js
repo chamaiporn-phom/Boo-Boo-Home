@@ -15,7 +15,6 @@ const getNotificationsByUserId = async (user_id) => {
     return notis;
 };
 
-
 module.exports = {
     createNotification,
     getNotificationsByUserId
