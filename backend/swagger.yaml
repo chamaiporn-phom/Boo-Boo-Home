@@ -318,7 +318,28 @@ paths:
         500:
           description: Internal server error
 
-  /api/comments/{post_id}:
+  /api/getPostDetails/{post_id}:
+    get:
+      summary: Get post details
+      tags:
+        - Posts
+      parameters:
+        - name: post_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: A list of posts
+        401:
+          description: Unauthorized (User not logged in)
+        404:
+          description: No posts found
+        500:
+          description: Internal server error
+
+  /api/getCommentOfPost/{post_id}:
     get:
       summary: Get comments of a specific post
       tags:

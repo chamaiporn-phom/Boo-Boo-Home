@@ -16,7 +16,8 @@ const upload = multer({ storage });
 
 router.get('/getPostsByUser', communityController.getUserPosts);
 router.get('/getAllPosts', communityController.getAllPosts);
-router.get('/comments/:post_id', communityController.getPostComments);
+router.get('/getPostDetails/:post_id', communityController.getPostDetails);
+router.get('/getCommentOfPost/:post_id', communityController.getCommentOfPost);
 router.get('/notifications', communityController.getUserNotifications);
 router.get('/likes/:post_id', communityController.getLikes);
 

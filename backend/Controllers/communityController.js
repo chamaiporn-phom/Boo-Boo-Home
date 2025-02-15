@@ -41,7 +41,7 @@ const createComment = async (req, res) => {
         const comment = await communityModel.createCommentByUser(user_id, post_id, content);
         const postOwner = await communityModel.getPostOwner(post_id);
 
-        console.log(postOwner, user_id)
+        // console.log(postOwner, user_id)
 
         if (postOwner) {
             const message = `${user.username} comment on your post: ${content}`;
@@ -75,12 +75,12 @@ const createLike = async (req, res) => {
             return res.status(200).json({ message: "Like removed successfully!" });
         }
 
-        const like = await communityModel.createLikeByUser(user_id, post_id, user.username);
+        const like = await communityModel.createLikeByUser(user_id, post_id);
         const postOwner = await communityModel.getPostOwner(post_id);
 
         if (postOwner) {
-            const message = `${user.username} like on your post!`;
-            await notificationModel.createNotification(postOwner.user_id, message, user);
+            const message = `${user.username} liked your post!`;
+            await notificationModel.createNotification(postOwner.user_id, message, user.user_id);
         }
 
         res.status(200).json({ message: "Like added successfully!", like });
@@ -130,7 +130,10 @@ const getUserPosts = async (req, res) => {
 
 // GET ALL POSTs
 const getAllPosts = async (req, res) => {
-    const user_id = req.session.userID;
+    let user_id = req.session.userID;
+    if (!user_id) {
+        user_id = null;
+    }
 
     try {
         const posts = await communityModel.getAllPosts(user_id);
@@ -167,8 +170,52 @@ const getAllPosts = async (req, res) => {
     }
 };
 
+// GET POST BY ID
+const getPostDetails = async (req, res) => {
+    let user_id = req.session.userID;
+    const { post_id } = req.params;
+    
+    if (!user_id) {
+        user_id = null;
+    }
+
+    try {
+        const post_detail = await communityModel.getPostOwner(post_id);
+        // console.log(post_detail)
+        
+        if (post_detail.length === 0) {
+            return res.status(404).json({ message: "No posts found for this post_id!" });
+        }
+
+        if (post_detail.image && !post_detail.image.startsWith("http")) {
+            post_detail.image = `${req.protocol}://${req.get("host")}${post_detail.image}`;
+        }
+
+        const ownerPost = await userModel.getUserById(post_detail.user_id);
+        // console.log(ownerPost);
+
+        const postDetails = {
+            post_id: post_id,
+            ownerPost_id: ownerPost.user_id,
+            username_owner: ownerPost.username,
+            user_img_owner: ownerPost.user_img,
+            content: post_detail.content,
+            post_img: post_detail.post_img,
+            created_at: formatRelativeTime(post_detail.created_at),
+            like_count: await communityModel.countLike(post_detail.post_id),
+            comment_count: await communityModel.countComment(post_detail.post_id),
+            status_like: await communityModel.likeStatus(user_id, post_detail.post_id)
+        };
+
+        res.status(200).json({ post: postDetails });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
 // GET COMMENTs OF CURRENT POST
-const getPostComments = async (req, res) => {
+const getCommentOfPost = async (req, res) => {
     const { post_id } = req.params;
 
     try {
@@ -180,7 +227,21 @@ const getPostComments = async (req, res) => {
             return res.status(404).json({ message: "No comments found for this post!" });
         }
 
-        res.status(200).json({ comments });
+        const allComments = await Promise.all(comments.map(async (comment) => {
+            const commentOwner = await userModel.getUserById(comment.user_id);
+
+            return {
+                comment_id: comment.comment_id,
+                post_id: post_id,
+                user_id: comment.user_id,
+                username_owner: commentOwner.username,
+                user_img_owner: commentOwner.user_img,
+                content: comment.content,
+                created_at: formatRelativeTime(comment.created_at)
+            };
+        }));
+
+        res.status(200).json({ allComments });
 
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -219,8 +280,20 @@ const getLikes = async (req, res) => {
     const { post_id } = req.params;
 
     try {
-        const likes = await communityModel.getLikeNotifications(post_id);
-        // console.log(likes);
+        const likes_id = await communityModel.getLikeNotifications(post_id);
+        // console.log(likes_id);
+
+        if (likes_id.length === 0) {
+            return res.status(404).json({ message: "No likes found for this post." });
+        }
+
+        const likes = await Promise.all(likes_id.map(async (like) => {
+            const user = await userModel.getUserById(like.user_id);
+            return {
+                like_id: like.like_id,
+                username: user.username
+            };
+        }));
         
         res.status(200).json({ likes });
 
@@ -269,9 +342,10 @@ module.exports = {
     createComment, 
     createLike, 
     getUserPosts, 
-    getPostComments,
+    getCommentOfPost,
     getUserNotifications,
     getLikes,
     formatRelativeTime,
-    getAllPosts
+    getAllPosts,
+    getPostDetails
 };

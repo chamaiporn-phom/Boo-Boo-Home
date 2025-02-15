@@ -9,9 +9,9 @@ const createPostByUser = async (user_id, content, post_img) => {
 
 // GET POST OWNER
 const getPostOwner = async (post_id) => {
-    const query = `SELECT user_id FROM posts WHERE post_id = ?`;
-    const [rows] = await db.execute(query, [post_id]);
-    return rows[0];
+    const query = `SELECT * FROM posts WHERE post_id = ?`;
+    const [postOwner] = await db.execute(query, [post_id]);
+    return postOwner[0];
 };
 
 // CREATE NEW COMMENT
@@ -22,10 +22,10 @@ const createCommentByUser = async (user_id, post_id, content) => {
 };
 
 // CREATE NEW LIKE
-const createLikeByUser = async (user_id, post_id, username) => {
-    const query = `INSERT INTO likes (post_id, user_id, created_at, username) VALUES (?, ?, ?, ?)`;
-    const [result] = await db.execute(query, [post_id, user_id, new Date(), username]);
-    return result.insertId;
+const createLikeByUser = async (user_id, post_id) => {
+    const query = `INSERT INTO likes (post_id, user_id, created_at) VALUES (?, ?, ?)`;
+    const [like] = await db.execute(query, [post_id, user_id, new Date(), ]);
+    return like.insertId;
 };
 
 // GET POSTs OF CURRENT USER
@@ -42,25 +42,32 @@ const getAllPosts = async (user_id) => {
     return posts;
 };
 
+// GET POST BY ID
+const getPostById = async (user_id, post_id) => {
+    const query = `SELECT * FROM posts WHERE post_id = ? AND user_id = ? ORDER BY created_at DESC`;
+    const [posts] = await db.execute(query, [post_id, user_id]);
+    return posts;
+};
+
 // GET COMMENTs OF CURRENT POST
 const getPostComments = async (post_id) => {
     const query = `SELECT * FROM comments WHERE post_id = ?`;
-    const [rows] = await db.execute(query, [post_id]);
-    return rows;
+    const [comments] = await db.execute(query, [post_id]);
+    return comments;
 };
 
 // GET LIKEs OF POST
 const getLikeNotifications = async (post_id) => {
-    const query = `SELECT username FROM likes WHERE post_id = ?`;
-    const [rows] = await db.execute(query, [post_id]);
-    return rows;
+    const query = `SELECT user_id FROM likes WHERE post_id = ?`;
+    const [likes] = await db.execute(query, [post_id]);
+    return likes;
 };
 
 // CHECK LIKE TOGGLE
 const getLikeByUser = async (user_id, post_id) => {
     const query = `SELECT * FROM likes WHERE user_id = ? AND post_id = ?`;
-    const [rows] = await db.execute(query, [user_id, post_id]);
-    return rows.length > 0 ? rows[0] : null;
+    const [like] = await db.execute(query, [user_id, post_id]);
+    return like.length > 0 ? like[0] : null;
 };
 
 // DISLIKE
@@ -100,5 +107,6 @@ module.exports = {
     countLike,
     countComment,
     likeStatus,
-    getAllPosts
+    getAllPosts,
+    getPostById
 };
