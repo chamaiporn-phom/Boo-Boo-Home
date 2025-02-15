@@ -1,7 +1,6 @@
 const express = require("express");
 const router = express.Router();
 const communityController = require("../Controllers/communityController");
-const authMiddleware = require('../authMiddleware');
 
 router.get('/posts', communityController.getUserPosts);
 router.get('/comments/:post_id', communityController.getPostComments);
