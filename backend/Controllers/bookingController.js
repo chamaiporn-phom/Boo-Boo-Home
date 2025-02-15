@@ -1,0 +1,1 @@
+const bookingModel = require("../Models/bookingModel");
