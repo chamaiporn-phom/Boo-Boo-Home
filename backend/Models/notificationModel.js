@@ -9,11 +9,12 @@ const createNotification = async (postowner_id, message, user) => {
     return result.insertId;
 };
 
+
 // GET NOTIs OG CURRENT USER
 const getNotificationsByUserId = async (user_id) => {
     const query = `SELECT * FROM notifications WHERE postowner_id = ?`;
-    const [rows] = await db.execute(query, [user_id]);
-    return rows;
+    const [notis] = await db.execute(query, [user_id]);
+    return notis;
 };
 
 

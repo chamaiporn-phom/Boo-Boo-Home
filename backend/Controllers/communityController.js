@@ -148,6 +148,10 @@ const getUserNotifications = async (req, res) => {
             return res.status(404).json({ message: "No notification for this user!" });
         }
 
+        notifications.forEach(notification => {
+            notification.created_at = formatRelativeTime(notification.created_at);
+        });
+
         res.status(200).json({ notifications });
 
     } catch (error) {
@@ -170,6 +174,41 @@ const getLikes = async (req, res) => {
     }
 };
 
+// CALCULATE DATE
+const formatRelativeTime = (createdAt) => {
+    const now = new Date();
+    const createdDate = new Date(createdAt);
+
+    let diffInSeconds = Math.floor((now - createdDate) / 1000);
+    
+    if (diffInSeconds < 60) {
+        return `${diffInSeconds} วินาทีที่แล้ว`;
+    }
+
+    const diffInMinutes = Math.floor(diffInSeconds / 60);
+    if (diffInMinutes < 60) {
+        return `${diffInMinutes} นาทีที่แล้ว`;
+    }
+
+    const diffInHours = Math.floor(diffInMinutes / 60);
+    if (diffInHours < 24) {
+        return `${diffInHours} ชั่วโมงที่แล้ว`;
+    }
+
+    const diffInDays = Math.floor(diffInHours / 24);
+    if (diffInDays < 30) {
+        return `${diffInDays} วันที่แล้ว`;
+    }
+
+    const diffInMonths = Math.floor(diffInDays / 30);
+    if (diffInMonths < 12) {
+        return `${diffInMonths} เดือนที่แล้ว`;
+    }
+
+    const diffInYears = Math.floor(diffInMonths / 12);
+    return `${diffInYears} ปีที่แล้ว`;
+};
+
 module.exports = {
     createPost, 
     createComment, 
@@ -177,5 +216,6 @@ module.exports = {
     getUserPosts, 
     getPostComments,
     getUserNotifications,
-    getLikes
+    getLikes,
+    formatRelativeTime
 };
