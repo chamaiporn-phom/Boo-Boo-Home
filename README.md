@@ -22,6 +22,7 @@
 11. npm install @react-navigation/stack
 12. npm install -g react-native-cli
 13. npm install react-native-snap-carousel
+14. npx expo install expo-image-picker //ติดตั้งสำหรับการอัพโหลดรูปโปรไฟล์
 
 4. npm start
 

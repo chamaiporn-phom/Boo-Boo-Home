@@ -131,6 +131,22 @@ const styles = StyleSheet.create({
     fontFamily: 'Unica One',
     fontWeight: '400',
   },
+
+  editimageIconContainer: {
+    position: 'absolute',
+    bottom: 5,  // ปรับให้อยู่มุมขวาล่าง
+    right: 5,   // ปรับให้ชิดขอบขวา
+    backgroundColor: '#fff',
+    borderRadius: 15,
+    padding: 3, 
+    elevation: 3, // เพิ่มเงาให้ดูโดดเด่นขึ้น
+  },
+  editimageIcon: {
+    width: 25,  // ปรับขนาดไอคอน
+    height: 25,
+    borderRadius: 15, // ทำให้เป็นวงกลม
+  },
+
 });
 
 export default styles;
