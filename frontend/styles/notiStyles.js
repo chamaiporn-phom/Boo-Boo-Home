@@ -5,7 +5,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'flex-start',
     alignItems: 'center',
-    padding: 16,
+    padding: 0,
+    top:10,
   },
   text: {
     fontSize: 24,
