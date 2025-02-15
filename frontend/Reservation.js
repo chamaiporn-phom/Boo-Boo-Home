@@ -30,9 +30,12 @@ const ReservationScreen = () => {
     }
   }, [pet]);
 
-  const handlePetSelect = (selectedPet) => {
-    setSelectedPet(selectedPet);  
-  };
+
+
+  const insertValue=(newValue)=>{
+    setSelectedPet(newValue)
+    console.log(newValue)
+  }
 
   return (
     <View style={styles.container}>
@@ -43,7 +46,7 @@ const ReservationScreen = () => {
         <View style={styles.box}>
           <Text style={styles.box_header}>ข้อมูลสัตว์เลี้ยง</Text>
           
-          <Dropdown onSelect={handlePetSelect} />
+          <Dropdown insertValue={insertValue} />
           
           <View style={styles.size_box}>
             {pet && (
@@ -69,8 +72,7 @@ const ReservationScreen = () => {
     
       )}
       <View style={styles.button_container}>
-        <NextButton pet={"A"} setStep={setStep}/>
-        <NextButton pet={"A"} setStep={setStep}/>
+        <NextButton pet={pet} setStep={setStep}/>
       </View>
 
     </View>
