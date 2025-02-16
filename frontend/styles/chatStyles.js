@@ -82,6 +82,7 @@ const styles = StyleSheet.create({
     position: 'absolute', // ให้ช่องพิมพ์อยู่ที่ด้านล่าง
     bottom: 0, // กำหนดให้มันอยู่ที่ด้านล่าง
     width: 450,
+    gap: 10,
   },
   inputBox: {
     flex: 1,

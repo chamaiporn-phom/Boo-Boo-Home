@@ -7,11 +7,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   text: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '400',
     color: '#98B9ED',
     textAlign: 'center',
-    marginVertical: 5,
   },
   box: {
     width: 382,
@@ -25,7 +24,23 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 5,
     justifyContent: 'flex-end',
-    paddingBottom: 30,
+    paddingBottom: 70,
+    alignItems: 'center',
+    top : '215',
+  },
+  boxProfile: {
+    width: 382,
+    height: 243,
+    top: 250,
+    backgroundColor: '#FFF6F6',
+    borderRadius: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 5,
+    justifyContent: 'flex-end',
+    paddingBottom: 90,
     alignItems: 'center',
     top : '215',
   },
@@ -43,33 +58,32 @@ const styles = StyleSheet.create({
     height: 125,
     borderRadius: 50,
   },
-
   /** 🔹 แก้ไขตรงนี้ให้ช่องกรอกอยู่ชิด label **/
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 20,
-    gap: 10,
+    marginBottom: 10,
+    gap: 5,
     alignSelf: 'flex-start',  // ชิดซ้าย
     paddingLeft: 25,
-    top : 35,
+    top : 60,
   },
   label: {
     color: '#98B9ED',
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: 'Unica One',
     fontWeight: '400',
   },
   input: {
-    height: 31,
+    height: 33,
     backgroundColor: '#E9F1FF',
     borderRadius: 10,
     paddingLeft: 13,
-    fontSize: 10,
+    fontSize: 12,
     color: '#A7989E',
     fontFamily: 'Unica One',
     fontWeight: '400',
-    gap : 5 ,
+    gap : 0 ,
   },
   buttonContainer: {
     flexDirection: 'row',
@@ -131,7 +145,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Unica One',
     fontWeight: '400',
   },
-
   editimageIconContainer: {
     position: 'absolute',
     bottom: 5,  // ปรับให้อยู่มุมขวาล่าง
@@ -145,6 +158,10 @@ const styles = StyleSheet.create({
     width: 25,  // ปรับขนาดไอคอน
     height: 25,
     borderRadius: 15, // ทำให้เป็นวงกลม
+  },
+  ProfileText : {
+    fontSize: 18, // ปรับขนาดตัวอักษร
+    marginVertical: 5, // ลดระยะห่างระหว่างบรรทัด
   },
 
 });

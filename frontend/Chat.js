@@ -53,8 +53,10 @@ const ChatScreen = () => {
           value={message}
           onChangeText={setMessage}
         />
-        <TouchableOpacity onPress={handleSend} style={styles.sendButton}>
-          <Text style={styles.sendText}>ส่ง</Text>
+        <TouchableOpacity onPress={handleSend}>
+        <Image
+          source={require('./assets/send message.png')}
+        />
         </TouchableOpacity>
       </View>
     </View>

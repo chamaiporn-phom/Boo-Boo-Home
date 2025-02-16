@@ -1,84 +1,74 @@
-import React, { useState } from 'react';
-import { useNavigation } from '@react-navigation/native';
+import React, { useState, useEffect } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { View, TouchableOpacity, Image } from 'react-native';
 import styles from './styles/EditprofileStyles';
 import ProfileButton from './components/ProfileButton';
 import ProfileImage from './components/ProfileImage';
-import ProfileInput from './components/ProfileInput';
 import ProfileText from './components/ProfileText';
+import Header from './components/Header';
+import Navbar from './components/Navbar';
 
-const ProfileScreen = ({ username, gender, phone, isEditing, setIsEditing }) => {
-  const [editUsername, setEditUsername] = useState(username);
-  const [editGender, setEditGender] = useState(gender);
-  const [editPhone, setEditPhone] = useState(phone);
-
+const ProfileScreen = () => {
   const navigation = useNavigation();
+  const route = useRoute();
+
+  // เก็บข้อมูลผู้ใช้
+  const [userData, setUserData] = useState({
+    username: "John Doe",
+    gender: "Male",
+    phone: "1234567890",
+  });
+
+  // อัปเดตข้อมูลเมื่อกลับมาจากหน้าแก้ไข
+  useEffect(() => {
+    if (route.params?.updatedData) {
+      setUserData(route.params.updatedData);
+    }
+  }, [route.params?.updatedData]);
 
   return (
     <View style={styles.container}>
-        <View style={styles.box}>
-            {!isEditing && (
-                <TouchableOpacity 
-                    style={styles.editIconContainer} 
-                    onPress={() => navigation.navigate('EditProfile')}
-                >
-                    <Image 
-                        source={{ uri: 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }} 
-                        style={styles.editIcon} 
-                    />
-                </TouchableOpacity>
-            )}
+      <Header />
+      <View style={styles.boxProfile}>
+        <TouchableOpacity 
+          style={styles.editIconContainer} 
+          onPress={() => navigation.navigate('EditProfile', { userData })}
+        >
+          <Image 
+            source={{ uri: 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }} 
+            style={styles.editIcon} 
+          />
+        </TouchableOpacity>
 
-            <ProfileImage />
-
-            {isEditing ? (
-                <>
-                    <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername}/>
-                    <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender}/>
-                    <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" />
-                </>
-            ) : (
-                <>
-                    <ProfileText label="ชื่อผู้ใช้" value={editUsername} />
-                    <ProfileText label="เพศ" value={editGender} />
-                    <ProfileText label="เบอร์โทรศัพท์" value={editPhone} />
-                </>
-            )}
+        <ProfileImage />
+        <View style={{ alignItems: 'center'}}>
+            <ProfileText label="ชื่อผู้ใช้ " value={userData.username} />
         </View>
-
-        <View style={styles.buttonContainer}>
-            {isEditing ? (
-                <>
-                    <ProfileButton 
-                        title="บันทึก" 
-                        onPress={() => setIsEditing(false)} 
-                        style={styles.primaryButton} 
-                        textStyle={styles.primaryButtonText} 
-                    />
-                    <ProfileButton 
-                        title="ยกเลิก" 
-                        onPress={() => setIsEditing(false)} 
-                        style={styles.secondaryButton} 
-                        textStyle={styles.secondaryButtonText} 
-                    />
-                </>
-            ) : (
-                <>
-                    <ProfileButton 
-                        title="ประวัติการจอง" 
-                        onPress={() => navigation.navigate('History')} 
-                        style={styles.primaryButton} 
-                        textStyle={styles.primaryButtonText} 
-                    />
-                    <ProfileButton 
-                        title="LOG OUT" 
-                        onPress={() => navigation.navigate('LogoutScreen')} 
-                        style={styles.secondaryButton} 
-                        textStyle={styles.secondaryButtonText} 
-                    />
-                </>
-            )}
+        <View style={{ alignItems: 'center' }}>
+            <ProfileText label="เพศ " value={userData.gender} />
         </View>
+        <View style={{ alignItems: 'center' }}>
+            <ProfileText label="เบอร์โทรศัพท์ " value={userData.phone} />
+        </View>
+        
+    </View>
+
+      <View style={styles.buttonContainer}>
+        <ProfileButton 
+          title="ประวัติการจอง" 
+          onPress={() => navigation.navigate('History')} 
+          style={styles.primaryButton} 
+          textStyle={styles.primaryButtonText} 
+        />
+        <ProfileButton 
+          title="LOG OUT" 
+          onPress={() => navigation.navigate('LogoutScreen')} 
+          style={styles.secondaryButton} 
+          textStyle={styles.secondaryButtonText} 
+        />
+      </View>
+
+      <Navbar /> 
     </View>
   );
 };
