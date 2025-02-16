@@ -5,6 +5,7 @@ const app = express();
 const cors = require('cors');
 const swaggerDocument = YAML.load("./swagger.yaml");
 const session = require('express-session');
+const db = require('./db');
 
 app.use(cors());
 
