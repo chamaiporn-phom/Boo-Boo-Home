@@ -2,8 +2,11 @@ const express = require("express");
 const swaggerUi = require("swagger-ui-express");
 const YAML = require("yamljs");
 const app = express();
+const cors = require('cors');
 const swaggerDocument = YAML.load("./swagger.yaml");
 const session = require('express-session');
+
+app.use(cors());
 
 app.use(session({
   secret: '260345',
