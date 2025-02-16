@@ -29,8 +29,8 @@
     "nodemon": "^3.1.9"
   },
   "private": true,
-  "description": "",
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "description": ""
 }

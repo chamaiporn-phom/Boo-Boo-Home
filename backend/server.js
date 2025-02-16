@@ -32,3 +32,7 @@ app.use('/api', petRoutes);
 // COMMUNITY ROUTEs
 const communityRoutes = require('./Routes/communityRoutes');
 app.use('/api', communityRoutes)
+
+// BOOKING ROUTEs
+const bookingRoutes = require('./Routes/bookingRoutes');
+app.use('/api', bookingRoutes)

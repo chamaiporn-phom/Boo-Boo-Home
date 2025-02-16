@@ -3,12 +3,12 @@ const userModel = require("../Models/userModel");
 const userController = require("../Controllers/userController");
 
 // CREATE NEW PET
-const createPetProfile = async (user_id, name, sex, age, weight, pet_img) => {
+const createPetProfile = async (user_id, name, sex, age, weight, pet_img, size) => {
     const query = `
-        INSERT INTO pets (name, sex, age, weight, pet_img, user_id)
-        VALUES (?, ?, ?, ?, ?, ?)
+        INSERT INTO pets (name, sex, age, weight, pet_img, user_id, size)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
     `;
-    const [pet_info] = await db.execute(query, [name, sex, age, weight, pet_img, user_id]);
+    const [pet_info] = await db.execute(query, [name, sex, age, weight, pet_img, user_id, size]);
     return pet_info.insertId;
 };
 
@@ -26,7 +26,7 @@ const getPetInfo = async (pet_id) => {
 
 // UPDATE PET INFO
 const updatePet = async (pet_id, updateData) => {
-    const { name, sex, age, weight, pet_img } = updateData;
+    const { name, sex, age, weight, size, pet_img } = updateData;
 
     const pet = await getPetInfo(pet_id);
     // console.log(pet)
@@ -35,19 +35,12 @@ const updatePet = async (pet_id, updateData) => {
     const updatedAge = age || pet.age;
     const updatedWeight = weight || pet.weight;
     const updatedPetImg = pet_img || pet.pet_img;
+    const updatedSize = size || pet.size;
 
-    const query = `
-        UPDATE pets
-        SET 
-            name = ?,
-            sex = ?,
-            age = ?,
-            weight = ?,
-            pet_img = ?
-        WHERE pet_id = ?
-    `;
+    const query = `UPDATE pets SET name = ?, sex = ?, age = ?, weight = ?, size = ?, pet_img = ? 
+                   WHERE pet_id = ?`;
     // console.log([updatedName, updatedSex, updatedAge, updatedWeight, updatedPetImg, pet_id])
-    const [pet_info] = await db.execute(query, [updatedName, updatedSex, updatedAge, updatedWeight, updatedPetImg, pet_id]);
+    const [pet_info] = await db.execute(query, [updatedName, updatedSex, updatedAge, updatedWeight, updatedSize, updatedPetImg, pet_id]);
 
     if (pet_info.affectedRows === 0) {
         return null;
@@ -59,7 +52,8 @@ const updatePet = async (pet_id, updateData) => {
         sex: updatedSex,
         age: updatedAge,
         weight: updatedWeight,
-        pet_img: updatedPetImg
+        pet_img: updatedPetImg,
+        size: updatedSize
     };
 };
 

@@ -17,13 +17,33 @@ const createPetProfile = async (req, res) => {
 
     try {
         let pet_img = req.file ? `/uploads/${req.file.filename}` : null;
+        const size = determineSize(parseFloat(weight));
 
-        const pet_id = await petModel.createPetProfile(user_id, name, sex, age, weight, pet_img);
+        const pet_id = await petModel.createPetProfile(user_id, name, sex, age, weight, pet_img, size);
         res.status(200).json({ message: "Pet profile created successfully!", pet_id });
 
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: error.message });
+    }
+};
+
+// DETERMINE PET SIZE
+const determineSize = (weight) => {
+    if (weight >= 2 && weight <= 5) {
+        return 'XS';
+    } else if (weight > 5 && weight <= 10) {
+        return 'S';
+    } else if (weight > 10 && weight <= 20) {
+        return 'M';
+    } else if (weight > 20 && weight <= 40) {
+        return 'L';
+    } else if (weight > 40 && weight <= 60) {
+        return 'XL';
+    } else if (weight > 60) {
+        return 'XXL';
+    } else {
+        return null;
     }
 };
 
@@ -55,7 +75,8 @@ const getPetOfUser = async (req, res) => {
                 sex: pet.sex,
                 age: pet.age,
                 weight: pet.weight,
-                pet_img: pet.pet_img
+                pet_img: pet.pet_img,
+                size: pet.size
             };
         });
 
@@ -117,11 +138,15 @@ const updatePetInfo = async (req, res) => {
             pet_img = `/uploads/${req.file.filename}`;
         }
 
+        const size = determineSize(parseFloat(weight));
+        // console.log(size);
+
         const updatedPet = await petModel.updatePet(pet_id, {
             name: name,
             sex: sex,  
             age: age,    
-            weight: weight, 
+            weight: weight,
+            size: size,
             pet_img
         });
         // console.log('update', updatedPet)
@@ -141,5 +166,6 @@ module.exports = {
     createPetProfile,
     getPetOfUser,
     getPetInfo,
-    updatePetInfo
+    updatePetInfo,
+    determineSize
 };
