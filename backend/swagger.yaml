@@ -490,3 +490,73 @@ paths:
           description: Post ID is required
         '500':
           description: Internal server error
+
+  /api/createBooking:
+    post:
+      summary: Create new booking
+      tags:
+        - Booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pet_id:
+                  type: integer
+                service_name:
+                  type: string
+                pet_taxi:
+                  type: boolean
+                date:
+                  type: string
+                  format: date
+                time:
+                  type: string
+      responses:
+        200:
+          description: Booking Successful!
+        400:
+          description: Parameter missed!
+        500:
+          description: Internal server error
+
+  /api/getBooking/{booking_id}:
+    get:
+      summary: Get booking info
+      tags:
+        - Booking
+      parameters:
+        - name: booking_id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Get booking info succesful!
+        404:
+          description: Booking not found!
+        500:
+          description: Internal server error
+
+  /api/confirm:
+    post:
+      summary: Confirmed booking
+      tags:
+        - Booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                booking_id:
+                  type: integer
+      responses:
+        200:
+          description: Confirmed booking!
+        500:
+          description: Internal server error
