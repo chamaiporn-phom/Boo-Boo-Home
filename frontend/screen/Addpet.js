@@ -12,10 +12,10 @@ const Savedetail = () => {
   const navigation = useNavigation();
 
   const [petData, setPetData] = useState({
-    name: "ขนมต้ม",
-    gender: "ชาย",
-    age: "4.4",
-    weight: "5.6"
+    name: "",
+    gender: "",
+    age: "",
+    weight: ""
   });
 
   const handleInputChange = (field, value) => {
@@ -30,7 +30,7 @@ const Savedetail = () => {
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
-        <Text style={styles.headerText}>ข้อมูลสุนัข</Text>
+        
       </View>
 
       {/* ใช้ PetInfoBox */}

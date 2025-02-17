@@ -1,20 +1,20 @@
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import LoadScreen from './LoadScreen';
-import MainScreen from './Main';
-import ReservationScreen from './Reservation';
-import CommunityScreen from './Community';
-import ChatScreen from './Chat';
-import EditProfileScreen from './EditProfile';
-import ProfileScreen from './Profile';
-import HistoryScreen from './History';
-import LogoutScreen from './LogoutScreen';
-import LoginScreen from './LoginScreen';
-import RegisterScreen from './RegisterScreen';
-import Addpet from './Addpet';
-import Mypet from './Mypet'
-import DetialHistoryScreen from './DetialHistory';
+import LoadScreen from './screen/LoadScreen';
+import MainScreen from './screen/Main';
+import ReservationScreen from './screen/Reservation';
+import CommunityScreen from './screen/Community';
+import ChatScreen from './screen/Chat';
+import EditProfileScreen from './screen/EditProfile';
+import ProfileScreen from './screen/Profile';
+import HistoryScreen from './screen/History';
+import LogoutScreen from './screen/LogoutScreen';
+import LoginScreen from './screen/LoginScreen';
+import RegisterScreen from './screen/RegisterScreen';
+import Addpet from './screen/Addpet';
+import Mypet from './screen/Mypet'
+import DetialHistoryScreen from './screen/DetialHistory';
 const Stack = createStackNavigator();
 
 const App = () => {

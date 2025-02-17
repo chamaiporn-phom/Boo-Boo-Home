@@ -1,3 +1,4 @@
+SaveButton
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#005792",
-    width: 382,
+    width: 365,
     height: 36,
     borderRadius: 10,
     shadowColor: "black",
@@ -32,6 +33,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
+    top:140,
   },
   buttonText: {
     color: "white",

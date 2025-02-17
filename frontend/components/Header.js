@@ -31,6 +31,7 @@ export default function Header() {
     Community: 'ชุมชนคนรักสัตว์',
     EditProfile: 'แก้ไขข้อมูล',
     LogoutScreen : 'โปรไฟล์ของฉัน',
+    Addpet:'เพิ่มข้อมูลสัตว์เลี้ยง',
   };
 
   return (
