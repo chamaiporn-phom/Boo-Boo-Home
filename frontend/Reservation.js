@@ -4,15 +4,27 @@ import Header from './components/Header';
 import StepIndicator from './components/Reservation_Steps';
 import Dropdown from './components/Dropdown';
 import NextButton from './components/NextButton';
+import ReservationList from './components/ToDoList';
 import styles from './styles/ReservationStyles';
+import { FlatList } from 'react-native-gesture-handler';
 
 const ReservationScreen = () => {
   const [step, setStep] = useState(1);
   const [reservationInfo, setInfo] = useState([]);
   const [pet, setSelectedPet] = useState(null);
+  const [service, setSelectedService] = useState(null);
   const [size, setSize] = useState(null);
+  const [serviceList, setService] = useState([
+    {key:1, name: 'อาบน้ำ', price:27, status:0 },
+    {key:2, name: 'ตัดขน', price:27, status:0 },
+    {key:3, name: 'ฝากเลี้ยง', price:27, status:0 },
+    {key:4, name: 'ฝึกสุนัข', price:27, status:0 },
+    {key:5, name: 'ว่ายน้ำ', price:27, status:0 }
+  ]);
+  
 
   useEffect(() => {
+    console.log("Pet",pet)
     if (pet && pet.weight) {
       if (pet.weight < 5) {
         setSize("XS");
@@ -34,7 +46,6 @@ const ReservationScreen = () => {
 
   const insertValue=(newValue)=>{
     setSelectedPet(newValue)
-    console.log("Pet",newValue)
   }
 
   const updateState=()=>{
@@ -64,14 +75,24 @@ const ReservationScreen = () => {
       )}
 
       {step === 2 && (
-        <View style={styles.box}>
+        <View style={[styles.box, { height: 400 }]}>
           <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
+          <FlatList
+            data={serviceList}
+            renderItem={({item})=>(
+              <ReservationList item={item} setSelectedPet={setSelectedPet}/>
+            )}
+          />
+          <View>
+            <Text style={styles.box_header}>เลือกบริการ TAXI: </Text>
+          </View>
+          
         </View>
     
       )}
 
       {step === 3 && (
-        <View style={styles.box}>
+        <View style={[styles.box, { height: 400 }]}>
           <Text style={styles.box_header}>เลือกเวลา</Text>
         </View>
     
