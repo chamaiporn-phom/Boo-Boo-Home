@@ -7,8 +7,6 @@ import styles from '../styles/todolistStyles';
 const ReservationList = ({ item, selectedService, setService, isTaxiService}) => {
   const {pet, setSelectedPet} = useContext(PetContext);
 
-  console.log(selectedService)
-
   const handleSelectService = () => {
     if(isTaxiService){
       setService(item.name);

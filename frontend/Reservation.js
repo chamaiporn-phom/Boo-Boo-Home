@@ -35,8 +35,7 @@ const ReservationScreen = () => {
   ];
 
   //console.log("AllInfo",allInfo)
-  console.log("PetSelectedInfo",service)
-        console.log("PetSelectedInfo",taxiService)
+  
 
   const insertReservationInfo = (reservationInfo) => {
     if (reservationInfo) {
@@ -47,11 +46,18 @@ const ReservationScreen = () => {
           pet_id: reservationInfo.key,
         }));
       }
+      else if (reservationInfo.taxi !== null){
+        setAllInfo((prevInfo) => ({
+          ...prevInfo,
+          service_name: reservationInfo.service,
+          pet_taxi: reservationInfo.taxi
+        }));
+      }
     }
   };
 
   useEffect(() => {
-    console.log("Pet",pet)
+    //console.log("Pet",pet)
     if (pet && pet.weight) {
       if (pet.weight < 5) {
         setSize("XS");
@@ -70,13 +76,17 @@ const ReservationScreen = () => {
   }, [pet]);
 
   useEffect(() => {
-    
     if (service && taxiService) {
       {
-        
+        if (taxiService === 'เรียกรถมารับ'){
+          setSelectedPet({service: service, taxi:true})
+        }
+        else {
+          setSelectedPet({service: service, taxi:false})
+        }
       } 
     }
-  }, [pet]);
+  }, [service && taxiService]);
 
   return (
       <View style={styles.container}>
