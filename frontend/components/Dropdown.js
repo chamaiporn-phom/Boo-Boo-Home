@@ -17,11 +17,7 @@ const Dropdown = ({}) => {
         {key:5, name: 'น้องดำ', weight: 30 }
         ];
     
-        const items = remoteItems.map(pet => ({ label: pet.name, value: pet.key }));
-
-        //useEffect(()=>{
-        //    insertValue(remoteItems.find(pet => pet.key === value))
-        //},[value])
+    const items = remoteItems.map(pet => ({ label: pet.name, value: pet.key }));
 
     return(
         <View>

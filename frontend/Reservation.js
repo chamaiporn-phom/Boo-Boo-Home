@@ -13,25 +13,34 @@ export const PetContext = createContext();
 const ReservationScreen = () => {
   const [step, setStep] = useState(1);
   const [reservationInfo, setInfo] = useState();
-  const [allInfo, setAllInfo] = useState({pet_id:null,service_name:null,pet_taxi:null,date:null,time:null});
   const [pet, setSelectedPet] = useState(null);
-
   const [size, setSize] = useState(null);
-  const [serviceList, setService] = useState([
-    {key:1, name: 'อาบน้ำ', price:27, status:0 },
-    {key:2, name: 'ตัดขน', price:27, status:0 },
-    {key:3, name: 'ฝากเลี้ยง', price:27, status:0 },
-    {key:4, name: 'ฝึกสุนัข', price:27, status:0 },
-    {key:5, name: 'ว่ายน้ำ', price:27, status:0 }
-  ]);
+  const [service,setService] =useState(null);
+  const [taxiService,setTaxiService] =useState(null);
 
-  console.log("PetSelectedInfo",pet)
+  const [allInfo, setAllInfo] = useState(
+    {pet_id:null,service_name:null,pet_taxi:null,date:null,time:null});
   
-  console.log("AllInfo",allInfo)
+  const serviceList =[
+    {key:1, name: 'อาบน้ำ', price:27, status:'อาบน้ำ' },
+    {key:2, name: 'ตัดขน', price:27, status:'ตัดขน' },
+    {key:3, name: 'ฝากเลี้ยง', price:27, status:'ฝากเลี้ยง' },
+    {key:4, name: 'ฝึกสุนัข', price:27, status:'ฝึกสุนัข' },
+    {key:5, name: 'ว่ายน้ำ', price:27, status:'ว่ายน้ำ' }
+  ];
+
+  const serviceListTaxi = [
+    {key: 1, name: 'เรียกรถมารับ', price: 200, status: true },
+    {key: 2, name: 'ไปส่งเอง', price: 0, status: false }
+  ];
+
+  //console.log("AllInfo",allInfo)
+  console.log("PetSelectedInfo",service)
+        console.log("PetSelectedInfo",taxiService)
 
   const insertReservationInfo = (reservationInfo) => {
     if (reservationInfo) {
-      console.log("ReservationInfo", reservationInfo);
+      //console.log("ReservationInfo", reservationInfo);
       if (reservationInfo.key) {
         setAllInfo((prevInfo) => ({
           ...prevInfo,
@@ -40,10 +49,9 @@ const ReservationScreen = () => {
       }
     }
   };
-  
 
   useEffect(() => {
-    //console.log("Pet",pet)
+    console.log("Pet",pet)
     if (pet && pet.weight) {
       if (pet.weight < 5) {
         setSize("XS");
@@ -58,6 +66,15 @@ const ReservationScreen = () => {
       } else {
         setSize("2XL");
       }
+    }
+  }, [pet]);
+
+  useEffect(() => {
+    
+    if (service && taxiService) {
+      {
+        
+      } 
     }
   }, [pet]);
 
@@ -85,20 +102,36 @@ const ReservationScreen = () => {
         )}
 
         {step === 2 && (
-          <View style={[styles.box, { height: 400 }]}>
-            <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
-            <FlatList
-              data={serviceList}
-              renderItem={({item})=>(
-                <ReservationList item={item}/>
-              )}
-            />
-            <View>
+          <PetContext.Provider value={{pet, setSelectedPet}}>
+            <View style={[styles.box, { height: 350 }]}>
+              <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
+              <FlatList
+                data={serviceList}
+                renderItem={({item})=>(
+                  <ReservationList 
+                  item={item}
+                  selectedService={service}
+                  setService={setService}
+                  isTaxiService={false}
+                  />)}
+                keyExtractor={(item) => item.key.toString()}
+                />
               <Text style={styles.box_header}>เลือกบริการ TAXI: </Text>
+              <View>
+                <FlatList
+                  data={serviceListTaxi} 
+                  renderItem={({ item }) => (
+                    <ReservationList 
+                      item={item}
+                      selectedService={taxiService}
+                      setService={setTaxiService}
+                      isTaxiService={true} 
+                      />)}
+                  keyExtractor={(item) => item.key.toString()}
+                />
+              </View>
             </View>
-            
-          </View>
-      
+          </PetContext.Provider>
         )}
 
         {step === 3 && (
