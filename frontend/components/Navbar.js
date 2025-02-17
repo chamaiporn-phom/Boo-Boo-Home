@@ -1,10 +1,24 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useRoute, useNavigation } from '@react-navigation/native';
 import styles from '../styles/navbarStyles';
 
-const BottomNavbar = () => {
-  const navigation = useNavigation();
+const BottomNavbar = ({ navigation }) => {
+  const route = useRoute();
+  const currentRoute = route.name;
+
+  if (route.name === 'Home') {
+    return (
+      <View style={styles.navbarContainer}>
+        <View style={styles.iconContainer}>
+          <Image
+            style={styles.iconImage_logo}
+            source={require('./../assets/booboo_logo.png')}
+          />
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.navbarContainer}>
