@@ -45,7 +45,6 @@ const styles = StyleSheet.create({
 
     button_container: {
         marginTop: 10,
-        alignSelf:'flex-start',
         justifyContent:'space-between',
         flexDirection:'row',
         marginHorizontal:35

@@ -1,23 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity } from "react-native";
 import styles from '../styles/nextbuttonStyles';
 
-const NextButton = ({setInfo, pet, setStep }) => {  
+const NextButton = ({step, pet, title, setStep, updateState}) => {  
 
-    //console.log("B",pet)
-    const handleButtonPress = () => {
-        if(pet){
-            setStep(prevStep => prevStep + 1);  
-            //setInfo(pet);
-        }
     
-        
-    };
+    const handleButtonPress = () => {
+        if(title == "ถัดไป" && pet){
+            setStep(step+1)
+            updateState(1)
+        }
+        else if(title == "ย้อนกลับ" && step != 1){
+            console.log(step)
+            setStep(step-1)
+        }
+        }
 
     return (
         <View style={styles.button_container}>
-            <TouchableOpacity onPress={handleButtonPress} style={[styles.button, !pet ? styles.disabledButton : styles.enabledButton]} disabled={!pet}>
-                <Text style={styles.buttonText}>ถัดไป</Text>
+            <TouchableOpacity onPress={handleButtonPress} >
+                <Text style={styles.button_text}>{title}</Text>
             </TouchableOpacity>
         </View>
     );

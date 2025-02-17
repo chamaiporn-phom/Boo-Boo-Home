@@ -9,7 +9,13 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         backgroundColor: '#005792',
         borderRadius: 10
+    },
+    button_text: {
+        color: '#FAF9F6',
+        fontWeight:'bold',
+        fontSize: 20
     }
+
 });
 
 export default styles;

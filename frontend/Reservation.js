@@ -8,7 +8,7 @@ import styles from './styles/ReservationStyles';
 
 const ReservationScreen = () => {
   const [step, setStep] = useState(1);
-  //const [reservationInfo, setInfo] = useState([]);
+  const [reservationInfo, setInfo] = useState([]);
   const [pet, setSelectedPet] = useState(null);
   const [size, setSize] = useState(null);
 
@@ -34,7 +34,12 @@ const ReservationScreen = () => {
 
   const insertValue=(newValue)=>{
     setSelectedPet(newValue)
-    console.log(newValue)
+    console.log("Pet",newValue)
+  }
+
+  const updateState=()=>{
+    setInfo([pet]);
+    console.log("Res",reservationInfo)
   }
 
   return (
@@ -72,7 +77,8 @@ const ReservationScreen = () => {
     
       )}
       <View style={styles.button_container}>
-        <NextButton pet={pet} setStep={setStep}/>
+        <NextButton pet={pet} step={step} setStep={setStep} title="ย้อนกลับ" updateState={updateState}/>
+        <NextButton pet={pet} step={step} setStep={setStep} title="ถัดไป" updateState={updateState}/>
       </View>
 
     </View>
