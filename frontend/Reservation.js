@@ -76,6 +76,12 @@ const ReservationScreen = () => {
         </View>
     
       )}
+      {step === 4 && (
+        <View style={styles.box}>
+          <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
+        </View>
+    
+      )}
       <View style={styles.button_container}>
         <NextButton pet={pet} step={step} setStep={setStep} title="ย้อนกลับ" updateState={updateState}/>
         <NextButton pet={pet} step={step} setStep={setStep} title="ถัดไป" updateState={updateState}/>
