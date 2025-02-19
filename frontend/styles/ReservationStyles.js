@@ -12,7 +12,6 @@ const styles = StyleSheet.create({
         height: 250,
         alignSelf: 'center',
         marginTop: 60,
-        paddingBottom:20,
         backgroundColor: "#FFF6F6",
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 10 },
@@ -25,8 +24,7 @@ const styles = StyleSheet.create({
     box_header: {
         fontSize: 18,
         fontWeight: 'bold',
-        marginHorizontal: 10,
-        marginTop:10,
+        margin: 10,
         color: '#005792'
     },
 

@@ -35,7 +35,6 @@ const PetInfoBox = ({ petData, handleInputChange }) => {
           keyboardType="numeric"
           onChangeText={(text) => handleInputChange("age", text)}
         />
-        <Text style={styles.unit}>ขวบ</Text>
       </View>
 
       <View style={styles.inputContainer}>
@@ -64,6 +63,7 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     marginTop: 20,
     alignItems: 'center',
+    top:120,
   },
   inputContainer: {
     flexDirection: 'row',

@@ -22,53 +22,37 @@ const BottomNavbar = ({ navigation }) => {
 
   return (
     <View style={styles.navbarContainer}>
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('Home')}
-      >
+      <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={currentRoute === 'Home' 
-            ? require('./../assets/home_active.png') 
-            : require('./../assets/home.png')}
+          source={require('./../assets/home.png')} 
+          onTouchEnd={() => navigation.navigate('Home')}
         />
-      </TouchableOpacity>
+      </View>
 
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('MyPet')}
-      >
+      <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={currentRoute === 'MyPet' 
-            ? require('./../assets/mypet_active.png') 
-            : require('./../assets/mypet.png')}
+          source={require('./../assets/mypet.png')}
+          onTouchEnd={() => navigation.navigate('MyPet')}
         />
-      </TouchableOpacity>
+      </View>
 
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('Notification')}
-      >
+      <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={currentRoute === 'Notification' 
-            ? require('./../assets/notification_active.png') 
-            : require('./../assets/notification.png')}
+          source={require('./../assets/notification.png')}
+          onTouchEnd={() => navigation.navigate('Notification')}
         />
-      </TouchableOpacity>
+      </View>
 
-      <TouchableOpacity 
-        style={styles.iconContainer} 
-        onPress={() => navigation.navigate('Profile')}
-      >
+      <View style={styles.iconContainer}>
         <Image 
           style={styles.iconImage} 
-          source={currentRoute === 'Profile' 
-            ? require('./../assets/profile_active.png') 
-            : require('./../assets/profile.png')}
+          source={require('./../assets/profile.png')} 
+          onTouchEnd={() => navigation.navigate('Profile')}
         />
-      </TouchableOpacity>
+      </View>
     </View>
   );
 };

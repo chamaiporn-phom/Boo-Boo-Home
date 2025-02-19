@@ -1,14 +1,13 @@
-import React, { useState,useEffect, useContext } from 'react';
+import React, { useState,useEffect } from 'react';
 import {View} from "react-native";
-import { PetContext } from '../Reservation';
 import DropDownPicker from 'react-native-dropdown-picker';
 import styles from '../styles/dropdownStyles';
 
 
-const Dropdown = ({}) => {
+const Dropdown = ({ insertValue }) => {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState();
-    const {pet, setSelectedPet} = useContext(PetContext);
+    const [newvalue, setNewValue] = useState(null);
     const remoteItems =[
         {key:1, name: 'น้องน้ำขิง', weight:27 },
         {key:2, name: 'น้องโมจิ', weight: 50 },
@@ -17,7 +16,11 @@ const Dropdown = ({}) => {
         {key:5, name: 'น้องดำ', weight: 30 }
         ];
     
-    const items = remoteItems.map(pet => ({ label: pet.name, value: pet.key }));
+        const items = remoteItems.map(pet => ({ label: pet.name, value: pet.key }));
+
+        useEffect(()=>{
+            insertValue(remoteItems.find(pet => pet.key === value))
+        },[value])
 
     return(
         <View>
@@ -27,12 +30,7 @@ const Dropdown = ({}) => {
                 items={items}
                 setOpen={setOpen}
                 setValue={setValue}
-                onSelectItem={(val) => {
-                    const selectedPet = remoteItems.find(pet => pet.key === val.value);
-                    //console.log("selectedPet", selectedPet);
-                    setSelectedPet(selectedPet);  // หรือ setValue(val) ถ้าต้องการแค่ value
-                  }}
-                placeholder="กรุณาเลือกสัตว์เลี้ยง"
+                placeholder="กรุณาเลือกเลี้ยง"
                 style={styles.dropdown}
                 placeholderStyle={{color:"black", fontWeight: "normal"}}
                 dropDownContainerStyle= {styles.dropDownContainer}
