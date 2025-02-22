@@ -575,3 +575,18 @@ paths:
           description: No posts found
         500:
           description: Internal server error
+
+  /api/getAllBooking:
+    get:
+      summary: Get Booking History
+      tags:
+        - Booking
+      responses:
+        200:
+          description: A list of Booking
+        401:
+          description: Unauthorized (User not logged in)
+        404:
+          description: No posts found
+        500:
+          description: Internal server error

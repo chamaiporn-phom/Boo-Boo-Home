@@ -1,5 +1,12 @@
 const db = require("../db");
 
+// GET ALL BOOKING
+const getAllBooking = async () => {
+    const query = `SELECT * FROM booking`;
+    const [bookings] = await db.execute(query);
+    return bookings;
+}
+
 // CREATE BOOKING
 const createBooking = async (pet_id, service_id, pettaxi_id, date, time, totalPrice, status, user_id) => {
     const query = `
@@ -78,5 +85,6 @@ module.exports = {
     getPetTaxiInfo,
     createBooking,
     getBookingById,
-    getBookingByUserID
+    getBookingByUserID,
+    getAllBooking
 };

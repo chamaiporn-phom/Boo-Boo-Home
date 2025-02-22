@@ -36,9 +36,9 @@ const getPostsByUser = async (user_id) => {
 };
 
 // GET ALL POSTs
-const getAllPosts = async (user_id) => {
+const getAllPosts = async () => {
     const query = `SELECT * FROM posts ORDER BY created_at DESC`;
-    const [posts] = await db.execute(query, [user_id]);
+    const [posts] = await db.execute(query);
     return posts;
 };
 

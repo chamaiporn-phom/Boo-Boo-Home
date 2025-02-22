@@ -81,18 +81,20 @@ const getBookingSummary = async (req, res) => {
             pettaxi_name = '-';
         }
 
-        const pet_img = `${req.protocol}://${req.get("host")}${service_info.pet_img}`;
+        if (pet_info.pet_img && !pet_info.pet_img.startsWith("http")) {
+            pet_info.pet_img = `${req.protocol}://${req.get("host")}${pet_info.pet_img}`;
+        }
 
         res.status(200).json({
             booking_id: booking.booking_id,
             pet_name: service_info.name,
-            pet_img: pet_img,
+            pet_img: pet_info.pet_img,
             service_name: pettaxi_name,
             date: formatDate(booking.booking_date),
-            time: booking.booking_datetime,
+            time: booking.booking_time,
             pet_name: pet_info.name,
             status: booking.status,
-            total_price: booking.total_cost,
+            total_price: booking.total_cost
         });
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -153,9 +155,9 @@ const getBookingHistory = async (req, res) => {
                 service_name: service_info.name,
                 pettaxi_name: pettaxi_name,
                 date: formatDate(booking.booking_date),
-                time: booking.booking_datetime,
+                time: booking.booking_time,
                 status: booking.status,
-                total_price: booking.total_cost,
+                total_price: booking.total_cost
             };
         }));
 
@@ -165,6 +167,45 @@ const getBookingHistory = async (req, res) => {
         res.status(500).json({ error: error.message });
     }
 }
+
+// GET ALL BOOKING
+const getAllBooking = async (req, res) => {
+    try {
+        const bookings = await bookingModel.getAllBooking();
+        const bookingHistory = await Promise.all(bookings.map(async (booking) => {
+            const service_info = await bookingModel.getServiceInfo(booking.service_id);
+            const pet_info = await petModel.getPetInfo(booking.pet_id);
+
+            let pettaxi_name = '-';
+            if (booking.pettaxi_id) {
+                const pettaxi_info = await bookingModel.getPetTaxiInfo(booking.pettaxi_id);
+                pettaxi_name = pettaxi_info.name;
+            }
+
+            if (pet_info.pet_img && !pet_info.pet_img.startsWith("http")) {
+                pet_info.pet_img = `${req.protocol}://${req.get("host")}${pet_info.pet_img}`;
+            }
+
+            return {
+                booking_id: booking.booking_id,
+                pet_name: pet_info.name,
+                pet_img: pet_info.pet_img,
+                service_name: service_info.name,
+                pettaxi_name: pettaxi_name,
+                date: formatDate(booking.booking_date),
+                time: booking.booking_time,
+                status: booking.status,
+                total_price: booking.total_cost
+            };
+        }));
+
+        res.status(200).json(bookingHistory);
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
 
 // FORMAT DATE
 const formatDate = (date) => {
@@ -190,5 +231,6 @@ module.exports = {
     getBookingSummary,
     confirmBooking,
     getBookingHistory,
+    getAllBooking,
     formatDate
 };
