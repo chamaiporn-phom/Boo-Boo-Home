@@ -15,6 +15,11 @@ import RegisterScreen from './screen/RegisterScreen';
 import Addpet from './screen/Addpet';
 import Mypet from './screen/Mypet'
 import DetialHistoryScreen from './screen/DetialHistory';
+import Postscreen from './screen/Post';
+import NotificationScreen from './screen/Notification';
+import HomeScreen from './screen/Home';
+import CommentScreen from './screen/comment';
+
 const Stack = createStackNavigator();
 
 const App = () => {
@@ -79,7 +84,7 @@ const App = () => {
         options={{ headerShown: false }}
         />
 
-        <Stack.Screen name="Mypet" 
+        <Stack.Screen name="MyPet" 
         component={Mypet}
         options={{ headerShown: false }}
         />
@@ -88,6 +93,24 @@ const App = () => {
         component={DetialHistoryScreen} 
         options={{ headerShown: false }} 
         />
+
+        <Stack.Screen name="Post" 
+        component={Postscreen} 
+        options={{ headerShown: false }} 
+        />
+
+        <Stack.Screen name="Notification" 
+        component={NotificationScreen} 
+        options={{ headerShown: false }} />
+
+        <Stack.Screen name="Home" 
+        component={HomeScreen} 
+        options={{ headerShown: false }} />
+
+        <Stack.Screen name="Comment" 
+        component={CommentScreen} 
+        options={{ headerShown: false }} />
+      
 
       </Stack.Navigator>
     </NavigationContainer>

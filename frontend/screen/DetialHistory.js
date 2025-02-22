@@ -9,8 +9,8 @@ const DetailHistoryScreen = ({ route }) => {
 
   return (
     <View style={styles.container}>
-      <Header />
-      <Navbar />
+      <Header/>
+      <Navbar/> 
 
       {/* การ์ดรายละเอียด */}
       <View style={styles.cardContainer}>

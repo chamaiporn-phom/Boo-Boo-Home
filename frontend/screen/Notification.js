@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, Image } from 'react-native';
 import styles from '../styles/notiStyles';
+import Header from '../components/Header';
+import Navbar from '../components/Navbar';
 
 const NotificationScreen = () => {
   // ข้อมูลสำหรับการแสดงผลการแจ้งเตือน
@@ -13,6 +15,8 @@ const NotificationScreen = () => {
 
   return (
     <View style={styles.container}>
+      <Header/>
+      <Navbar/>
       {/* สร้างหลายกล่องของการแจ้งเตือน */}
       {notifications.map((notification, index) => (
         <View

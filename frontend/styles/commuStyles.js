@@ -110,7 +110,8 @@ const styles = StyleSheet.create({
     color: '#7D7276',
     fontSize: 12,
     fontFamily: 'Unica One',
-  }, 
+  },
+   
 });
 
 export default styles;
