@@ -1,5 +1,7 @@
 const bookingModel = require("../Models/bookingModel");
 const petModel = require("../Models/petModel");
+const userModel = require("../Models/userModel");
+const notificationModel = require("../Models/notificationModel");
 
 // CREATE BOOKING
 const createBooking = async (req, res) => {
@@ -101,6 +103,16 @@ const confirmBooking = async (req, res) => {
 
     try {
         const updatedBooking = await bookingModel.updateBookingStatus(booking_id, 1);
+        const bookDetail = await bookingModel.getBookingById(booking_id)
+        const petDetail = await petModel.getPetInfo(bookDetail.pet_id)
+
+        if (!updatedBooking) {
+            return res.status(404).json({ error: "Booking not found!" });
+        }
+
+        const message = `Your booking for ${petDetail.name} has been confirmed.`;
+        await notificationModel.createNotification(bookDetail.user_id, message, bookDetail.user_id)
+
         res.status(200).json({ message: "Booking confirmed successfully!", updatedBooking });
 
     } catch (error) {
