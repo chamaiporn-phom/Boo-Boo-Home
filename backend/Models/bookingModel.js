@@ -17,7 +17,13 @@ const getBookingById = async (booking_id) => {
     const [booking] = await db.execute(query, [booking_id]);
     return booking[0];
 }
-  
+
+// GET BOOKING HISTORY BY USER ID
+const getBookingByUserID = async (user_id) => {
+    const query = `SELECT * FROM booking WHERE user_id = ?`;
+    const [bookingHistory] = await db.execute(query, [user_id]);
+    return bookingHistory;
+}
 
 // CALCULATE SERVICE PRICE
 const calculateServicePrice = async (service_name, size) => {
@@ -71,5 +77,6 @@ module.exports = {
     getServiceInfo,
     getPetTaxiInfo,
     createBooking,
-    getBookingById
+    getBookingById,
+    getBookingByUserID
 };

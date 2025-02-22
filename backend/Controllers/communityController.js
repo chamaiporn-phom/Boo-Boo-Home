@@ -143,11 +143,15 @@ const getAllPosts = async (req, res) => {
         }
 
         const allPosts = await Promise.all(posts.map(async (post) => {
-            if (post.image && !post.image.startsWith("http")) {
-                post.image = `${req.protocol}://${req.get("host")}${post.image}`;
+            if (post.post_img && !post.post_img.startsWith("http")) {
+                post.post_img = `${req.protocol}://${req.get("host")}${post.post_img}`;
             }
 
             const ownerPost = await userModel.getUserById(post.user_id);
+
+            if (ownerPost.user_img && !ownerPost.user_img.startsWith("http")) {
+                ownerPost.user_img = `${req.protocol}://${req.get("host")}${ownerPost.user_img}`;
+            }
 
             return {
                 post_id: post.post_id,
@@ -230,6 +234,10 @@ const getCommentOfPost = async (req, res) => {
         const allComments = await Promise.all(comments.map(async (comment) => {
             const commentOwner = await userModel.getUserById(comment.user_id);
 
+            if (commentOwner.user_img && !commentOwner.user_img.startsWith("http")) {
+                commentOwner.user_img = `${req.protocol}://${req.get("host")}${commentOwner.user_img}`;
+            }
+
             return {
                 comment_id: comment.comment_id,
                 post_id: post_id,
@@ -265,8 +273,13 @@ const getUserNotifications = async (req, res) => {
         }
 
         for (let notification of notifications) {
-            const user = await userModel.getUserById(notification.user_id); 
-            notification.user_img = user.user_img || null; 
+            const user = await userModel.getUserById(notification.user_id);
+
+            if (user.user_img && !user.user_img.startsWith("http")) {
+                user.user_img = `${req.protocol}://${req.get("host")}${user.user_img}`;
+            }
+
+            notification.user_img = user.user_img; 
             notification.created_at = formatRelativeTime(notification.created_at);
         }
 
