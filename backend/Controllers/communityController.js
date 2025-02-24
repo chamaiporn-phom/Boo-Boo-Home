@@ -31,6 +31,7 @@ const createComment = async (req, res) => {
     const user_id = req.session.userID;
     const user = await userModel.getUserById(user_id)
 
+    // console.log(typeof user_id)
     // console.log(post_id, content, user_id, user.username)
 
     if (!post_id || isNaN(post_id) || !content) {
@@ -45,7 +46,7 @@ const createComment = async (req, res) => {
 
         if (postOwner && postOwner.user_id !== user_id) {
             const message = `${user.username} comment on your post: ${content}`;
-            await notificationModel.createNotification(postOwner.user_id, message, user);
+            await notificationModel.createNotification(postOwner.user_id, message, user_id);
         }
 
         res.status(200).json({ message: "Comment added successfully!", comment });

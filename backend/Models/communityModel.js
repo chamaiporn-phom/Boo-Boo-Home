@@ -16,6 +16,7 @@ const getPostOwner = async (post_id) => {
 
 // CREATE NEW COMMENT
 const createCommentByUser = async (user_id, post_id, content) => {
+    // console.log(user_id, post_id, content);
     const query = `INSERT INTO comments (post_id, user_id, content, created_at) VALUES (?, ?, ?, ?)`;
     const [comment] = await db.execute(query, [post_id, user_id, content, new Date()]);
     return comment.insertId;
