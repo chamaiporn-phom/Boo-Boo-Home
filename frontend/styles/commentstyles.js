@@ -6,27 +6,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   commentContainer: {
-    position: 'absolute', // ทำให้ View ติดอยู่ที่ตำแหน่งที่กำหนด
-    bottom: 0, // ให้อยู่ล่างสุดของหน้าจอ
-    width: '100%', // ทำให้กว้างเต็มจอ
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
     height: 54,
-    paddingLeft: 9,
-    paddingRight: 9,
-    paddingTop: 10,
-    paddingBottom: 10,
+    paddingHorizontal: 9,
+    paddingVertical: 10,
     backgroundColor: 'rgba(96.69, 96.69, 96.69, 0.44)',
-    borderTopWidth: 1, // ใช้ borderTop แทน borderBottom
+    borderTopWidth: 1,
     borderTopColor: '#A7989E',
-    flexDirection: 'column',
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-    gap: 10,
-  },
-  commentHeader: {
-    justifyContent: 'flex-start',
+    flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+    zIndex: 10,
+  },
+  commentHeader: {
     flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
   },
   profileImage: {
     width: 34,
@@ -34,36 +31,27 @@ const styles = StyleSheet.create({
     borderRadius: 100,
   },
   textInputWrapper: {
-    width: 340,
+    flex: 1,
     height: 37,
     backgroundColor: '#D9D9D9',
     borderRadius: 20,
-    borderBottomWidth: 0,
-    borderBottomColor: '#A7989E',
+    paddingHorizontal: 16,
   },
-  commentText: {
-    position: 'absolute',
-    left: 58,
-    top: 10,
-    color: '#807477',
-    fontSize: 13,
-    fontFamily: 'Unica One',
-    fontWeight: '400',
-    wordWrap: 'break-word',
-  },
-  sendImage :{
+  sendImage: {
     width: 28,
     height: 28,
   },
-  textcom : {
-    width: 132, 
-    color: '#005792', 
-    fontSize: 18, 
-    fontFamily: 'Unica One', 
+  textcom: {
+    color: '#005792',
+    fontSize: 18,
+    fontFamily: 'Unica One',
     fontWeight: '400',
-    top : 120,
-    left : 10,
-  }
+    paddingVertical: 10,
+    paddingLeft: 10,
+    backgroundColor: '#fff',
+    top: 130,
+    bottom : 10,
+  },
 });
 
 export default styles;

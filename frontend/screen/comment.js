@@ -1,18 +1,28 @@
-import React, { useState } from 'react';
-import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
+import React, { useState } from 'react'; 
+import { View, Text, Image, TouchableOpacity, TextInput, FlatList } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import styles from '../styles/commentstyles';
 import Header from '../components/Header';
 import Blogcommu from '../components/BlogCommu';
+import CommentCom from '../components/commentcom'; // ใช้ชื่อที่ถูกต้อง
 
 const CommentScreen = () => {
   const route = useRoute();
   const { post } = route.params || {};
-  const [commentText, setCommentText] = useState(''); // ใช้เก็บข้อความคอมเมนต์
+  const [commentText, setCommentText] = useState('');
+  const [comments, setComments] = useState(post?.comments || []);
 
   const handleSendPress = () => {
-    console.log("ส่งคอมเมนต์:", commentText);
-    setCommentText(''); // ล้างช่องพิมพ์หลังจากกดส่ง
+    if (commentText.trim() === '') return;
+
+    const newComment = {
+      username: "Admin",
+      profileImage: require('../assets/Admin profile.png'),
+      postText: commentText,
+    };
+
+    setComments([...comments, newComment]);
+    setCommentText('');
   };
 
   return (
@@ -20,9 +30,9 @@ const CommentScreen = () => {
       {/* Header */}
       <Header />
 
-      {/* โพสต์ที่ถูกส่งมา */}
+      {/* โพสต์ต้นฉบับ */}
       {post && (
-        <View style={{ top : 30 }}>
+        <View style={{ marginTop: 20 }}>
           <Blogcommu 
             username={post.username} 
             profileImage={post.profileImage}
@@ -30,11 +40,26 @@ const CommentScreen = () => {
             comments={post.comments}
             likes={post.likes}
           />
-          <Text style={styles.textcom}>
-            comment :
-          </Text>
         </View>
       )}
+
+      {/* รายการคอมเมนต์ */}
+      <FlatList
+        data={comments}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <CommentCom 
+            username={item.username} 
+            profileImage={item.profileImage}
+            postText={item.postText}
+          />
+        )}
+        contentContainerStyle={{ paddingBottom: 70 }}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={() => (
+          <Text style={styles.textcom}>Comment :</Text>
+        )}
+      />
 
       {/* ช่องป้อนคอมเมนต์ */}
       <View style={styles.commentContainer}>

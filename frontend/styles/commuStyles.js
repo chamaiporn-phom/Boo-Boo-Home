@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#A7989E',
     top : 110,
+    
   },
   backgroundBox: {
     width: '100%',
