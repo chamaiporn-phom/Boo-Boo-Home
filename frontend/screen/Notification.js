@@ -1,41 +1,62 @@
-import React from 'react';
-import { View, Text, Image } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, Image, FlatList, ActivityIndicator } from 'react-native';
+import axios from 'axios';
 import styles from '../styles/notiStyles';
 
 const NotificationScreen = () => {
-  // ข้อมูลสำหรับการแสดงผลการแจ้งเตือน
-  const notifications = [
-    { id: 1, text: "Jaydon Saris ได้กดถูกใจต่อโพสต์ของคุณ", time: "3 ชั่วโมงที่ผ่านมา" },
-    { id: 2, text: "Alice Lee ได้แสดงความคิดเห็นต่อโพสต์ของคุณ", time: "5 ชั่วโมงที่ผ่านมา" },
-    { id: 3, text: "John Doe ได้แชร์โพสต์ของคุณ", time: "10 ชั่วโมงที่ผ่านมา" },
-    // เพิ่มข้อมูลการแจ้งเตือนที่ต้องการ
-  ];
+
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const handleNotification = async () => {
+    try {
+      const response = await axios.get('http://10.0.2.2:3000/api/notifications');
+      console.log('Response Data:', response.data);
+      setNotifications(response.data.notifications);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    handleNotification();
+  }, []);
+
+  const renderItem = ({ item, index }) => (
+    <View
+      key={item.notification_id}
+      style={[
+        styles.notificationBox,
+        { backgroundColor: index % 2 === 0 ? 'rgba(182, 201, 240, 0.15)' : 'rgba(240, 182, 201, 0.15)' },
+      ]}
+    >
+      <View style={styles.messageContainer}>
+        <Image
+          source={{ uri: item.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }}
+          style={styles.profileImage}
+        />
+        <Text style={styles.username}>{item.message}</Text>
+      </View>
+
+      <Text style={styles.time}>{item.created_at}</Text>
+    </View>
+  );
 
   return (
     <View style={styles.container}>
-      {/* สร้างหลายกล่องของการแจ้งเตือน */}
-      {notifications.map((notification, index) => (
-        <View
-          key={notification.id}
-          style={[
-            styles.notificationBox,
-            { backgroundColor: index % 2 === 0 ? 'rgba(182, 201, 240, 0.15)' : 'rgba(240, 182, 201, 0.15)' }, // สลับสีฟ้าและชมพู
-          ]}
-        >
-          <View style={styles.messageContainer}>
-            <Image
-              source={require('../assets/Ellipse 12.png')} // ใส่ที่อยู่รูปภาพที่ต้องการ
-              style={styles.profileImage}
-            />
-            <Text style={styles.username}>{notification.text}</Text>
-          </View>
-
-          <Text style={styles.time}>{notification.time}</Text>
-        </View>
-      ))}
+      {loading ? (
+        <ActivityIndicator size="large" color="#0000ff" style={{ marginTop: 20 }} />
+      ) : (
+        <FlatList
+          data={notifications}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.notification_id.toString()}
+        />
+      )}
     </View>
   );
 };
 
 export default NotificationScreen;
-

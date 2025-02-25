@@ -9,7 +9,6 @@ const LoginScreen = ({ navigation }) => {
   const handleLoginPress = async () => {
     try {
       const response = await axios.post('http://10.0.2.2:3000/api/login', { username, password });
-    
       if (response.status === 200 && response.data.message === "Login Successful!") {
         Alert.alert('✅ Success', response.data.message);
         
