@@ -2,43 +2,21 @@ import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
   container: {
-    width: 220,
+    marginTop: 150,
+    width: 'auto',
     height: 'auto',
-    position: 'relative',
-    justifyContent: 'center',
     alignSelf: 'center',
-    marginTop: 150
-    
-  },
-  stepTextContainer: {
-    width: 201,
-    //height: 12,
-    position: 'absolute',
-    top: 18,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
   },
   stepText: {
-    fontSize: 11,
+    marginTop:10,
+    fontSize: 15,
     fontFamily: 'Unica One',
     fontWeight: '400',
     color: '#A7989E',
-    
+    alignSelf: 'center',
   },
-  stepIndicatorContainer: {
-    width: 182,
-    height: 15,
-    position: 'absolute',
-    
-    left: 13,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  stepLine: {
-    height: 4,
-    backgroundColor: '#005792',
-    position: 'absolute',
+  stepcontainer:{
+    flexDirection:'row'
   },
   stepCircle: {
     width: 20,
@@ -49,8 +27,19 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   activeStepCircle: {
-    backgroundColor: '#005792', // Step ที่กำลังดำเนินการ
+    backgroundColor: '#005792',
   },
+  beforeActiveStepCircle: {
+    backgroundColor: '#F875AA',
+    borderColor: '#F875AA',
+  },
+  stepLine:{
+    height:3,
+    width:40,
+    backgroundColor:'#005792',
+    alignSelf:'center',
+  }
+
 });
 
 export default styles;

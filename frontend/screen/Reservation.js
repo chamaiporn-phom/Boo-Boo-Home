@@ -122,9 +122,6 @@ const ReservationScreen = () => {
 
   console.log("AllInfo",allInfo)
 
-//console.log(memory)
-  
-
   return (
     <View style={styles.container}>
     <Header title={"จองบริการ"} />
