@@ -8,7 +8,7 @@ import styles from '../styles/dropdownStyles';
 const Dropdown = ({}) => {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState();
-    const {pet, setSelectedPet} = useContext(PetContext);
+    const {setSelectedPet} = useContext(PetContext);
     const remoteItems =[
         {key:1, name: 'น้องน้ำขิง', weight:27 },
         {key:2, name: 'น้องโมจิ', weight: 50 },

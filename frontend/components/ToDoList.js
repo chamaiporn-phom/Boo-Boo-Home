@@ -4,8 +4,8 @@ import { PetContext } from '../screen/Reservation';
 import styles from '../styles/todolistStyles';
 
 
-const ReservationList = ({ item, selectedService, setService, isTaxiService}) => {
-  const {pet, setSelectedPet} = useContext(PetContext);
+const ReservationList = ({ item, selectedService, setService, isTaxiService, isTimeService}) => {
+  //const {pet, setSelectedPet} = useContext(PetContext);
 
   const handleSelectService = () => {
     if(isTaxiService){
@@ -16,9 +16,8 @@ const ReservationList = ({ item, selectedService, setService, isTaxiService}) =>
     }
   };
 
-
   return (
-    <View style={[styles.list_box, selectedService === item.name && styles.selected_box]}>
+    <View style={[styles.list_box, selectedService === item.name && styles.selected_box, isTimeService && styles.time_box]}>
         <TouchableOpacity onPress={handleSelectService}>
             <Text  style={[styles.list_text, selectedService === item.name && styles.selected_text]}>{item.name}</Text>
         </TouchableOpacity>

@@ -23,6 +23,7 @@
 12. npm install -g react-native-cli
 13. npm install react-native-snap-carousel
 14. npx expo install expo-image-picker //ติดตั้งสำหรับการอัพโหลดรูปโปรไฟล์
+15. npm install react-native-modern-datepicker --save //ติดตั้งปฏิทิน
 
 4. npm start
 

@@ -7,8 +7,18 @@ const styles = StyleSheet.create({
         height: 25,
         alignSelf:'center',
         justifyContent:'center',
-        marginTop: 10,
+        marginVertical: 5,
         backgroundColor:'#E9F1FF',
+        borderRadius:'5'
+    },
+
+    time_box: {
+        width: 100,
+        height: 25,
+        alignSelf:'center',
+        justifyContent:'center',
+        marginTop: 10,
+        marginHorizontal:10,
         borderRadius:'5'
     },
 
