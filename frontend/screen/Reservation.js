@@ -80,6 +80,7 @@ const ReservationScreen = () => {
         }));
       }
     }
+    setMemory(null);
   };
 
   useEffect(() => {
@@ -121,7 +122,7 @@ const ReservationScreen = () => {
   }, [time && date]);
 
   console.log("AllInfo",allInfo)
-
+  console.log(memory)
   return (
     <View style={styles.container}>
     <Header title={"จองบริการ"} />
@@ -206,18 +207,34 @@ const ReservationScreen = () => {
       {step === 4 && (
         <View style={styles.box}>
           <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
-          <Image 
-            style={styles.iconImage} 
-            source={require('./../assets/solar_calendar-bold.png')} 
-          />
-          <Image 
-            style={styles.iconImage} 
-            source={require('./../assets/tabler_clock-filled.png')} 
-          />
-          <Image 
-            style={styles.iconImage} 
-            source={require('./../assets/material-symbols_pets.png')} 
-          />
+          <View style={[styles.reservationDetail,{marginTop:10}]}>
+            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name}</Text>
+          </View>
+            <View style={[styles.reservationDetail,{marginTop:0}]}>
+              <Text style={[styles.size_info, {fontSize:16}]}>บริการ Taxi:
+                {allInfo.taxiService === true ? "รับ" : "ไม่รับ"}
+            </Text>
+          </View>
+          <View style={styles.reservationResult}>
+            <View style={styles.reservationDetail}>
+              <Image 
+                source={require('./../assets/solar_calendar-bold.png')} 
+              />
+              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.date}</Text>
+            </View>
+            <View style={styles.reservationDetail}>
+              <Image 
+                source={require('./../assets/tabler_clock-filled.png')} 
+              />
+              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.time}</Text>
+            </View>
+          </View>
+          <View style={styles.reservationDetail}>
+              <Image 
+                source={require('./../assets/material-symbols_pets.png')} 
+              />
+              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.pet_id}</Text>
+            </View>
         </View>
     
       )}
