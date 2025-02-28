@@ -1,5 +1,5 @@
-import React, { useState, useEffect, createContext, useContext } from 'react';
-import { View, Text } from "react-native";
+import React, { useState, useEffect, createContext} from 'react';
+import { View, Text, Image } from "react-native";
 import Header from '../components/Header';
 import StepIndicator from '../components/Reservation_Steps';
 import Dropdown from '../components/Dropdown';
@@ -146,7 +146,7 @@ const ReservationScreen = () => {
     )}
 
     {step === 2 && (
-        <View style={[styles.box, { height: 350 }]}>
+        <View style={[styles.box, { height: 320 }]}>
           <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
           <FlatList
             data={serviceList}
@@ -180,11 +180,12 @@ const ReservationScreen = () => {
     )}
 
       {step === 3 && (
-        <View style={styles.box}>
-          <Text style={styles.box_header}>เลือกเวลา</Text>
+        <View style={[styles.box, {height:320}]}>
+          <Text style={styles.box_header}>เลือกวันที่</Text>
           <PetContext.Provider value={{date, setDate}}>
             <Datepicker/>
           </PetContext.Provider>
+          <Text style={[styles.box_header, {marginTop:80}]}>เลือกช่วงเวลา: </Text>
             <FlatList
               data={serviceTime}
               renderItem={({item})=>(
@@ -205,6 +206,24 @@ const ReservationScreen = () => {
       {step === 4 && (
         <View style={styles.box}>
           <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
+          <Image 
+            style={styles.iconImage} 
+            source={require('./../assets/solar_calendar-bold.png')} 
+          />
+          <Image 
+            style={styles.iconImage} 
+            source={require('./../assets/tabler_clock-filled.png')} 
+          />
+          <Image 
+            style={styles.iconImage} 
+            source={require('./../assets/material-symbols_pets.png')} 
+          />
+        </View>
+    
+      )}
+      {step === 5 && (
+        <View style={styles.box}>
+          <Text style={styles.box_header}>เลือกประเภทการชำระเงิน</Text>
         </View>
     
       )}

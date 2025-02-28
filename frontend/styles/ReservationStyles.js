@@ -9,7 +9,7 @@ const styles = StyleSheet.create({
 
     box:{
         width: 380,
-        height: 250,
+        height: 320,
         alignSelf: 'center',
         marginTop: 60,
         backgroundColor: "#FFF6F6",
