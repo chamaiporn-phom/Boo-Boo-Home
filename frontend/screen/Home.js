@@ -4,6 +4,8 @@ import Swiper from 'react-native-swiper';
 import { useNavigation } from '@react-navigation/native';
 import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import styles from '../styles/homeStyles';
+import Header from '../components/Header';
+import Navbar from '../components/Navbar';
 
 const banners = [
   require('../assets/banner.png'),
@@ -36,6 +38,8 @@ const HomeScreen = () => {
 
   return (
     <View style={styles.container}>
+      <Header />
+      <Navbar />
       <View style={styles.svgBox}>
         <Svg width="100%" height="100%" viewBox="0 0 100 45">
           <Defs>
@@ -81,7 +85,7 @@ const HomeScreen = () => {
 
       <View style={styles.boxService}>
         <Text style={styles.HeaderServiceText}>บริการสำหรับสัตว์เลี้ยง</Text>
-        <View style={styles.dividerService}/>
+        <View style={styles.dividerService} />
         <View style={styles.Service}>
           {service.map((btn, index) => (
             <View key={index} style={styles.ServiceCircle}>
@@ -96,7 +100,7 @@ const HomeScreen = () => {
 
       <View style={styles.boxFacilities}>
         <Text style={styles.HeaderServiceText}>FACILITIES</Text>
-        <View style={styles.dividerFac}/>
+        <View style={styles.dividerFac} />
         <View style={styles.Facilities}>
           {image.map((btn, index) => (
             <View key={index} style={styles.FacilitiesImg}>

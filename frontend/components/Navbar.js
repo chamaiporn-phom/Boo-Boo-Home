@@ -1,57 +1,47 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/navbarStyles';
 
-const BottomNavbar = ({ navigation }) => {
-  const route = useRoute();
-  const currentRoute = route.name;
-
-  if (route.name === 'Home') {
-    return (
-      <View style={styles.navbarContainer}>
-        <View style={styles.iconContainer}>
-          <Image
-            style={styles.iconImage_logo}
-            source={require('./../assets/booboo_logo.png')}
-          />
-        </View>
-      </View>
-    );
-  }
+const BottomNavbar = () => {
+  const navigation = useNavigation();
 
   return (
     <View style={styles.navbarContainer}>
       <View style={styles.iconContainer}>
-        <Image 
-          style={styles.iconImage} 
-          source={require('./../assets/home.png')} 
-          onTouchEnd={() => navigation.navigate('Home')}
-        />
+        <TouchableOpacity onPress={() => navigation.navigate('Home')}>  {/* ใช้ navigate ที่นี่ */}
+            <Image 
+              style={styles.iconImage} 
+              source={require('./../assets/home.png')} 
+            />
+        </TouchableOpacity>  
       </View>
 
       <View style={styles.iconContainer}>
-        <Image 
-          style={styles.iconImage} 
-          source={require('./../assets/mypet.png')}
-          onTouchEnd={() => navigation.navigate('MyPet')}
-        />
+        <TouchableOpacity onPress={() => navigation.navigate('MyPet')}>  {/* ใช้ navigate ที่นี่ */}
+            <Image 
+              style={styles.iconImage} 
+              source={require('./../assets/mypet.png')}
+            />
+          </TouchableOpacity>  
       </View>
 
       <View style={styles.iconContainer}>
-        <Image 
-          style={styles.iconImage} 
-          source={require('./../assets/notification.png')}
-          onTouchEnd={() => navigation.navigate('Notification')}
-        />
+        <TouchableOpacity onPress={() => navigation.navigate('Notification')}>  {/* ใช้ navigate ที่นี่ */}
+            <Image 
+              style={styles.iconImage} 
+              source={require('./../assets/notification.png')}
+            />
+          </TouchableOpacity> 
       </View>
 
       <View style={styles.iconContainer}>
-        <Image 
-          style={styles.iconImage} 
-          source={require('./../assets/profile.png')} 
-          onTouchEnd={() => navigation.navigate('Profile')}
-        />
+        <TouchableOpacity onPress={() => navigation.navigate('Profile')}>  {/* ใช้ navigate ที่นี่ */}
+            <Image 
+              style={styles.iconImage} 
+              source={require('./../assets/profile.png')}
+            />
+          </TouchableOpacity>
       </View>
     </View>
   );

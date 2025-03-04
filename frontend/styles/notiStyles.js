@@ -6,7 +6,6 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     padding: 0,
-    top:10,
   },
   text: {
     fontSize: 24,
@@ -55,7 +54,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#A7989E',
     marginBottom: 2,
-    top : 130,
+    top : 140,
   }
 });
 

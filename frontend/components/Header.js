@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Image, Text, TouchableOpacity } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import styles from '../styles/headerStyles';
+import Postscreen from '../screen/Post';
+import DetailHistoryScreen from '../screen/DetialHistory';
 
 export default function Header() {
   const navigation = useNavigation();
@@ -32,6 +34,11 @@ export default function Header() {
     EditProfile: 'แก้ไขข้อมูล',
     LogoutScreen : 'โปรไฟล์ของฉัน',
     Addpet:'เพิ่มข้อมูลสัตว์เลี้ยง',
+    Notification : 'การแจ้งเตือน',
+    Post : 'สร้างโพสต์',
+    History : 'ประวัติการจอง',
+    DetailHistory : 'ประวัติการจอง',
+    Comment : 'โพสต์ของ',
   };
 
   return (
