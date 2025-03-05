@@ -22,8 +22,8 @@ const Datepicker = ({}) => {
     return(
         <View>
             <TouchableOpacity onPress={() => setOpen(true)}>
-                <View style={styles.listcontainer}>
-                <Text style={styles.list_text}>
+                <View style={[styles.listcontainer, date && styles.selected_box]}>
+                <Text style={[styles.list_text, date && styles.selected_text]}>
                     {date === null && 'วันเวลาที่ต้องการ'}
                     {date && date}
                 </Text>
@@ -32,17 +32,21 @@ const Datepicker = ({}) => {
             <Modal
             animationType='slide'
             visible={open}
+            transparent={true}
             >
-                <View>
-                    <TouchableOpacity onPress={() => cleardate()}>
-                        <Text style={styles.list_text}>ย้อนกลับ</Text>
-                    </TouchableOpacity>
-                    <View>
+                <View style={styles.modalBackground}>
+                    <View style={styles.modalContainer}>
+                        <TouchableOpacity onPress={() => cleardate()}>
+                            <Text style={styles.backButton}>X</Text>
+                        </TouchableOpacity>
                         <DatePicker
+                        options={{format: "DD-MM-YYYY"}}
                         mode='calendar'
+                        current="2025-02-28"
                         selected={date}
                         onDateChange={handleChange}
                         minimumDate={new Date().toISOString().split("T")[0]}
+                        maximumDate={new Date(new Date().setDate(new Date().getDate() + 14)).toISOString().split("T")[0]}
                         />
                     </View>
                 </View>
