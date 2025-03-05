@@ -1,16 +1,56 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createContext, useContext } from 'react';
 import { View, Text } from "react-native";
+import { FlatList } from 'react-native';
 import Header from '../components/Header';
 import StepIndicator from '../components/Reservation_Steps';
 import Dropdown from '../components/Dropdown';
 import NextButton from '../components/NextButton';
+import ReservationList from '../components/ToDoList';
 import styles from '../styles/ReservationStyles';
+
+export const PetContext = createContext();
 
 const ReservationScreen = () => {
   const [step, setStep] = useState(1);
-  const [reservationInfo, setInfo] = useState([]);
+  const [reservationInfo, setInfo] = useState();
   const [pet, setSelectedPet] = useState(null);
   const [size, setSize] = useState(null);
+  const [service,setService] =useState(null);
+  const [taxiService,setTaxiService] =useState(null);
+  const [allInfo, setAllInfo] = useState(
+    {pet_id:null,service_name:null,pet_taxi:null,date:null,time:null});
+
+  const serviceList =[
+      {key:1, name: 'อาบน้ำ', price:27, status:'อาบน้ำ' },
+      {key:2, name: 'ตัดขน', price:27, status:'ตัดขน' },
+      {key:3, name: 'ฝากเลี้ยง', price:27, status:'ฝากเลี้ยง' },
+      {key:4, name: 'ฝึกสุนัข', price:27, status:'ฝึกสุนัข' },
+      {key:5, name: 'ว่ายน้ำ', price:27, status:'ว่ายน้ำ' }
+    ];
+  
+  const serviceListTaxi = [
+      {key: 1, name: 'เรียกรถมารับ', price: 200, status: true },
+      {key: 2, name: 'ไปส่งเอง', price: 0, status: false }
+    ];
+  
+  const insertReservationInfo = (reservationInfo) => {
+      if (reservationInfo) {
+        //console.log("ReservationInfo", reservationInfo);
+        if (reservationInfo.key) {
+          setAllInfo((prevInfo) => ({
+            ...prevInfo,
+            pet_id: reservationInfo.key,
+          }));
+        }
+        else if (reservationInfo.taxi !== null){
+          setAllInfo((prevInfo) => ({
+            ...prevInfo,
+            service_name: reservationInfo.service,
+            pet_taxi: reservationInfo.taxi
+          }));
+        }
+      }
+    };
 
   useEffect(() => {
     if (pet && pet.weight) {
@@ -30,17 +70,20 @@ const ReservationScreen = () => {
     }
   }, [pet]);
 
+  useEffect(() => {
+    if (service && taxiService) {
+      {
+        if (taxiService === 'เรียกรถมารับ'){
+          setSelectedPet({service: service, taxi:true})
+        }
+        else {
+          setSelectedPet({service: service, taxi:false})
+        }
+      } 
+    }
+  }, [service && taxiService]);
 
-
-  const insertValue=(newValue)=>{
-    setSelectedPet(newValue)
-    console.log("Pet",newValue)
-  }
-
-  const updateState=()=>{
-    setInfo([pet]);
-    console.log("Res",reservationInfo)
-  }
+ console.log("AllInfo",allInfo)
 
   return (
     <View style={styles.container}>
@@ -51,8 +94,9 @@ const ReservationScreen = () => {
         <View style={styles.box}>
           <Text style={styles.box_header}>ข้อมูลสัตว์เลี้ยง</Text>
           
-          <Dropdown insertValue={insertValue} />
-          
+          <PetContext.Provider value={{pet, setSelectedPet}}>
+            <Dropdown/>
+          </PetContext.Provider>
           <View style={styles.size_box}>
             {pet && (
               <>
@@ -63,12 +107,39 @@ const ReservationScreen = () => {
         </View>
       )}
 
-      {step === 2 && (
-        <View style={styles.box}>
+{step === 2 && (
+      <PetContext.Provider value={{pet, setSelectedPet}}>
+        <View style={[styles.box, { height: 350 }]}>
           <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
+          <FlatList
+            data={serviceList}
+            renderItem={({item})=>(
+              <ReservationList 
+              item={item}
+              selectedService={service}
+              setService={setService}
+              isTaxiService={false}
+              />)}
+            keyExtractor={(item) => item.key.toString()}
+            />
+          <Text style={styles.box_header}>เลือกบริการ TAXI: </Text>
+          <View>
+            <FlatList
+              data={serviceListTaxi} 
+              renderItem={({ item }) => (
+                
+                <ReservationList 
+                  item={item}
+                  selectedService={taxiService}
+                  setService={setTaxiService}
+                  isTaxiService={true} 
+                  />)}
+              keyExtractor={(item) => item.key.toString()}
+            />
+          </View>
         </View>
-    
-      )}
+      </PetContext.Provider>
+    )}
 
       {step === 3 && (
         <View style={styles.box}>
@@ -82,11 +153,12 @@ const ReservationScreen = () => {
         </View>
     
       )}
-      <View style={styles.button_container}>
-        <NextButton pet={pet} step={step} setStep={setStep} title="ย้อนกลับ" updateState={updateState}/>
-        <NextButton pet={pet} step={step} setStep={setStep} title="ถัดไป" updateState={updateState}/>
-      </View>
-
+      <View style={[styles.button_container, { justifyContent: step === 1 ? 'flex-end' : 'space-between' } ]}>
+          <PetContext.Provider value={{reservationInfo, setInfo}}>
+            {step !== 1 && (<NextButton pet={pet} step={step} setStep={setStep} title="ย้อนกลับ" />)}
+            <NextButton pet={pet} step={step} setStep={setStep} title="ถัดไป" insertReservationInfo={insertReservationInfo}/>
+          </PetContext.Provider>
+      </View>     
     </View>
   );
 };

@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useContext } from 'react';
 import { View, Text, TouchableOpacity } from "react-native";
+import { PetContext } from '../screen/Reservation';
 import styles from '../styles/nextbuttonStyles';
 
-const NextButton = ({step, pet, title, setStep, updateState}) => {  
+const NextButton = ({step, pet, title, setStep, insertReservationInfo}) => { 
 
-    
+    const {reservationInfo, setInfo} = useContext(PetContext); 
     const handleButtonPress = () => {
         if(title == "ถัดไป" && pet){
             setStep(step+1)
-            updateState(1)
+            setInfo(pet)
+            insertReservationInfo(pet)
         }
         else if(title == "ย้อนกลับ" && step != 1){
             console.log(step)
