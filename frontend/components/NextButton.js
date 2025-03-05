@@ -3,14 +3,14 @@ import { View, Text, TouchableOpacity } from "react-native";
 import { PetContext } from '../screen/Reservation';
 import styles from '../styles/nextbuttonStyles';
 
-const NextButton = ({step, pet, title, setStep, insertReservationInfo}) => { 
+const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => { 
 
     const {reservationInfo, setInfo} = useContext(PetContext); 
     const handleButtonPress = () => {
-        if(title == "ถัดไป" && pet){
+        if(title == "ถัดไป" && memory){
             setStep(step+1)
-            setInfo(pet)
-            insertReservationInfo(pet)
+            setInfo(memory)
+            insertReservationInfo(memory)
         }
         else if(title == "ย้อนกลับ" && step != 1){
             console.log(step)

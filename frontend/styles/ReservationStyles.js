@@ -24,7 +24,8 @@ const styles = StyleSheet.create({
     box_header: {
         fontSize: 18,
         fontWeight: 'bold',
-        margin: 10,
+        marginTop: 10,
+        marginLeft: 10,
         color: '#005792'
     },
 

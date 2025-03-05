@@ -9,7 +9,8 @@ const Dropdown = ({}) => {
     const [open, setOpen] = useState(false);
     const [value, setValue] = useState();
     const [newvalue, setNewValue] = useState(null);
-    const {pet, setSelectedPet} = useContext(PetContext);
+    const {setSelectedPet} = useContext(PetContext);
+
 
     const remoteItems =[
         {key:1, name: 'น้องน้ำขิง', weight:27 },
