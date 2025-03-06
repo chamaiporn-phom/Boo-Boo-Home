@@ -24,8 +24,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     display: 'inline-flex',
-    marginTop: 200,
-    marginBottom: -200,
+    marginTop: 210,
+    marginBottom: -230,
   },
   buttonText: {
     color: '#FAF9F6',
