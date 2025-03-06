@@ -1,16 +1,21 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Keyboard, TouchableWithoutFeedback } from 'react-native';
+import Icon from 'react-native-vector-icons/FontAwesome'; // เพิ่มไลบรารีไอคอน
 import LogoSection from '../components/LogoSection';
-import InputField from '../components/InputField';
 import Button from '../components/Button';
-import InputField2 from '../components/InputField2';
-import InputField3 from '../components/InputField3';
 
 const ResisterScreen = ({ navigation }) => {
-  const [ username, setUsername ] = useState("");
-  const [ password, setPassword ] = useState("");
-  const [ confirm, setConfirm ] = useState("");
-  const [ telphone, setTelephone ] = useState("");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [telephone, setTelephone] = useState("");
+  const [showLogo, setShowLogo] = useState(true); // ควบคุมการแสดงผลของ LogoSection
+
+  const handleFocus = () => setShowLogo(false);
+  const handleTouchOutside = () => {
+    setShowLogo(true);
+    Keyboard.dismiss();
+  };
 
   async function RegisterSubmit() {
     const response = await fetch("http://10.0.2.2:3000/api/register", {
@@ -19,46 +24,89 @@ const ResisterScreen = ({ navigation }) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        username: username, 
+        username: username,
         password: password,
         confirm_password: confirm,
-        phone_number: telphone,
+        phone_number: telephone,
       })
-    })
+    });
     const data = await response.json();
-    console.log(data)
+    console.log(data);
   }
 
-  const handleRegister = () => {
-    navigation.navigate('LoginScreen'); // ชื่อที่ตรงกับใน Stack.Navigator
-  };
-
-  const handleLoginPress = () => {
-    navigation.navigate('LoginScreen');
-  };
-
   return (
+    <TouchableWithoutFeedback onPress={handleTouchOutside}>
     <View style={styles.container}>
+      {showLogo && <LogoSection />}
       <View style={styles.background1}></View>
       <View style={styles.background2}></View>
-
-      <LogoSection />
-
       <Text style={styles.loginText}>REGISTER</Text>
 
-      <TextInput placeholder="USERNAME" onChangeText={text => setUsername(text)} />
-      <TextInput placeholder="PASSWORD" onChangeText={text => setPassword(text)} />
-      <TextInput placeholder="CONFIRM PASSWORD" onChangeText={text => setConfirm(text)} />
-      <TextInput placeholder="TELEPHONE" onChangeText={text => setTelephone(text)} />
+      {/* ช่องกรอก Username */}
+      <View style={styles.inputContainer}>
+        <Icon name="envelope" size={20} color="#C0C0C0" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="USERNAME"
+          placeholderTextColor="#C0C0C0"
+          onChangeText={setUsername}
+          onFocus={handleTouchOutside} // ซ่อน LogoSection
+        />
+      </View>
+
+      {/* ช่องกรอก Password */}
+      <View style={styles.inputContainer}>
+        <Icon name="lock" size={20} color="#C0C0C0" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="PASSWORD"
+          placeholderTextColor="#C0C0C0"
+          secureTextEntry
+          onChangeText={setPassword}
+          onFocus={handleFocus} // ซ่อน LogoSection
+        />
+      </View>
+
+      {/* ช่องกรอก Confirm Password */}
+      <View style={styles.inputContainer}>
+        <Icon name="lock" size={20} color="#C0C0C0" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="CONFIRM PASSWORD"
+          placeholderTextColor="#C0C0C0"
+          secureTextEntry
+          onChangeText={setConfirm}
+          onFocus={handleFocus} // ซ่อน LogoSection
+          
+        />
+      </View>
 
 
-      {/* ใช้ Button เดิมและเชื่อมโยงกับฟังก์ชันการนำทาง */}
-      <Button onPress={RegisterSubmit} title="Login" />
+      {/* ช่องกรอก Telephone */}
+      <View style={styles.inputContainer}>
+        <Icon name="phone" size={20} color="#C0C0C0" style={styles.icon} />
+        <TextInput
+          style={styles.input}
+          placeholder="TELEPHONE"
+          placeholderTextColor="#C0C0C0"
+          secureTextEntry
+          onChangeText={setConfirm}
+          onFocus={handleFocus} // ซ่อน LogoSection
+          
+        />
+      </View>
 
-      <TouchableOpacity onPress={handleRegister}>
-        <Text style={styles.donthaveaccount}>ALREADY HAVE ON ACCOUNT? LOGIN</Text>
+      {/* ปุ่มลงทะเบียน */}
+      <View style={styles.donthaveaccount1}>
+        <Button onPress={RegisterSubmit} title="Register" />
+
+      {/* ลิงก์ไปหน้า Login */}
+      <TouchableOpacity onPress={() => navigation.navigate('LoginScreen')}>
+        <Text style={styles.donthaveaccount}>ALREADY HAVE AN ACCOUNT? LOGIN</Text>
       </TouchableOpacity>
+      </View>
     </View>
+    </TouchableWithoutFeedback>
   );
 };
 
@@ -68,35 +116,49 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
-    zIndex: 1,
-  },
-  forgotPasswordText: {
-    color: '#F875AA',
-    fontSize: 12,
-    fontFamily: 'Vina Sans',
-    fontWeight: '400',
-    textDecorationLine: 'underline',
-    alignSelf: 'center',
-    marginTop: 5,
-    marginLeft: 210,
-  },
-  donthaveaccount: {
-    color: '#F875AA',
-    fontSize: 12,
-    fontFamily: 'Vina Sans',
-    fontWeight: '400',
-    textDecorationLine: 'underline',
-    alignSelf: 'center',
-    marginTop: 220,
-    marginBottom: -200,
   },
   loginText: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#F875AA',
-    marginBottom: 7,
-    marginLeft: -185,
-    marginTop: 10,
+    marginBottom: 10,
+    
+    left:-100,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF6F6',
+    borderRadius: 10,
+    paddingHorizontal: 15,
+    paddingVertical: 5,
+    marginVertical: 5,
+    width: '80%',
+    height: '50',
+    borderWidth: 1,
+    marginBottom: 15,
+    borderColor: '#D3D3D3',
+  },
+  icon: {
+    marginRight: 10,
+  },
+  input: {
+    flex: 1,
+    fontSize: 12,
+    color: '#333',
+  },
+  donthaveaccount1: {
+    marginTop: -100,
+    marginBottom: 50,
+    alignItems:'center',
+  },
+  donthaveaccount: {
+    color: '#F875AA',
+    fontSize: 12,
+    fontWeight: '400',
+    textDecorationLine: 'underline',
+    marginTop: 250,
+    marginBottom: -600,
   },
   background1: {
     position: 'absolute',
