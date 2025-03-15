@@ -16,6 +16,9 @@ const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => {
             console.log(step)
             setStep(step-1)
         }
+        else if(title == "ถัดไป" && step == 4){
+            setStep(step+1)
+        }
         }
 
     return (

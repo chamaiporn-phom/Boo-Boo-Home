@@ -49,6 +49,18 @@ const styles = StyleSheet.create({
         justifyContent:'space-between',
         flexDirection:'row',
         marginHorizontal:35
+    },
+    reservationResult: {
+        marginTop:10,
+        justifyContent:'center',
+        flexDirection:'row',
+        flexWrap:'wrap',
+        alignItems:'center'
+    },
+    reservationDetail:{
+        alignItems:'center',
+        marginTop:20,
+        marginHorizontal:20
     }
 });
   

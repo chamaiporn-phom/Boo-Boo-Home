@@ -16,10 +16,12 @@ const ReservationScreen = () => {
   const [reservationInfo, setInfo] = useState();
   const [pet, setSelectedPet] = useState(null);
   const [size, setSize] = useState(null);
+  const [price, setPrice] = useState({service:null,taxi:null});
   const [service,setService] =useState(null);
   const [taxiService,setTaxiService] =useState(null);
   const [date,setDate]= useState(null)
   const [time,setTime]= useState(null)
+  const [payment, setPayment]= useState(null)
   const [memory, setMemory]= useState(null)
 
   const [allInfo, setAllInfo] = useState(
@@ -39,23 +41,47 @@ const ReservationScreen = () => {
   ];
 
   const serviceTime = [
-    {key: 1, name: '09:00-10:00'},
-    {key: 2, name: '10:00-11:00'},
-    {key: 3, name: '11:00-12:00'},
-
-    {key: 4, name: '13:00-14:00'},
-    {key: 5, name: '14:00-15:00'},
-    {key: 6, name: '15:00-16:00'},
-
-    {key: 7, name: '16:00-17:00'},
-    {key: 8, name: '17:00-18:00'},
+    //XS-S (1 ชั่วโมง)
+    { key: 1, name: '09:00-10:00' },
+    { key: 2, name: '10:00-11:00' },
+    { key: 3, name: '11:00-12:00' },
+    { key: 4, name: '13:00-14:00' },
+    { key: 5, name: '14:00-15:00' },
+    { key: 6, name: '15:00-16:00' },
+    { key: 7, name: '16:00-17:00' },
+    { key: 8, name: '17:00-18:00' },
+  
+    //M-L (2 ชั่วโมง)
+    { key: 9, name: '09:00-11:00' },
+    { key: 10, name: '10:00-12:00' },
+    { key: 11, name: '13:00-15:00' },
+    { key: 12, name: '14:00-16:00' },
+    { key: 13, name: '15:00-17:00' },
+    { key: 14, name: '16:00-18:00' },
+  
+    //XL-XXL (3 ชั่วโมง)
+    { key: 15, name: '09:00-12:00' },
+    { key: 16, name: '13:00-16:00' },
+    { key: 17, name: '15:00-18:00' }
   ];
+
+  const paymentType = [
+    { key: 1, name: 'เงินสด' },
+    { key: 2, name: 'Promtpay' },
+    { key: 3, name: 'Credit card' },
+  ]
+
+  const getFilteredServiceTime = () => {
+    if (size === 'XS' || size === 'S') return serviceTime.slice(0, 8);
+    if (size === 'M' || size === 'L') return serviceTime.slice(8, 14);
+    if (size === 'XL' || size === '2XL') return serviceTime.slice(14);
+    return serviceTime; // ถ้าไม่มีเงื่อนไข ให้แสดงทั้งหมด
+  };
 
   const insertReservationInfo = (reservationInfo) => {
     if (reservationInfo) {
-      console.log("ReservationInfo", reservationInfo);
-      console.log(reservationInfo.date,reservationInfo.time) 
-
+      console.log("ReservationInfo:", reservationInfo);
+ 
       if (reservationInfo.key) {
         console.log("Pass1")
         setAllInfo((prevInfo) => ({
@@ -63,7 +89,7 @@ const ReservationScreen = () => {
           pet_id: reservationInfo.key,
         }));
       }
-      else if (reservationInfo.taxi){
+      else if (reservationInfo.service){
         console.log("Pass2")
         setAllInfo((prevInfo) => ({
           ...prevInfo,
@@ -121,8 +147,98 @@ const ReservationScreen = () => {
     }
   }, [time && date]);
 
-  console.log("AllInfo",allInfo)
-  console.log(memory)
+  useEffect(() => {
+
+    if(allInfo.service_name === 'อาบน้ำ'){
+      if(size === 'XS'){
+        setPrice({service:300});
+      }
+      else if(size === 'S'){
+        setPrice({service:500});
+      }
+      else if(size === 'M'){
+        setPrice({service:700});
+      }
+      else if(size === 'L'){
+        setPrice({service:850});
+      }
+      else if(size === 'XL'){
+        setPrice({service:1000});
+      }
+      else if(size === '2XL'){
+        setPrice({service:1350});
+      }
+    }
+    else if(allInfo.service_name === 'ตัดขน'){
+      if(size === 'XS'){
+        setPrice({service:300});
+      }
+      else if(size === 'S'){
+        setPrice({service:450});
+      }
+      else if(size === 'M'){
+        setPrice({service:600});
+      }
+      else if(size === 'L'){
+        setPrice({service:750});
+      }
+      else if(size === 'XL'){
+        setPrice({service:900});
+      }
+      else if(size === '2XL'){
+        setPrice({service:1050});
+      }
+    }
+    else if(allInfo.service_name === 'ฝากเลี้ยง'){
+      if(size === 'XS'){
+        setPrice({service:300});
+      }
+      else if(size === 'S'){
+        setPrice({service:350});
+      }
+      else if(size === 'M'){
+        setPrice({service:400});
+      }
+      else if(size === 'L'){
+        setPrice({service:450});
+      }
+      else if(size === 'XL'){
+        setPrice({service:500});
+      }
+      else if(size === '2XL'){
+        setPrice({service:550});
+      }
+    }
+    else if(allInfo.service_name === 'ฝึกสุนัข'){
+      setPrice({service:1200});
+    }
+    else if(allInfo.service_name === 'ว่ายน้ำ'){
+      if(size === 'XS'){
+        setPrice({service:400});
+      }
+      else if(size === 'S'){
+        setPrice({service:450});
+      }
+      else if(size === 'M'){
+        setPrice({service:550});
+      }
+      else if(size === 'L'){
+        setPrice({service:650});
+      }
+      else if(size === 'XL'){
+        setPrice({service:700});
+      }
+      else if(size === '2XL'){
+        setPrice({service:850});
+      }
+    }
+  }, [allInfo.service_name]);
+    
+
+  console.log("AllInfo:",allInfo)
+  console.log("Memory:",memory)
+  
+
   return (
     <View style={styles.container}>
     <Header title={"จองบริการ"} />
@@ -188,7 +304,7 @@ const ReservationScreen = () => {
           </PetContext.Provider>
           <Text style={[styles.box_header, {marginTop:80}]}>เลือกช่วงเวลา: </Text>
             <FlatList
-              data={serviceTime}
+              data={getFilteredServiceTime()}
               renderItem={({item})=>(
                 <ReservationList 
                 item={item}
@@ -205,10 +321,10 @@ const ReservationScreen = () => {
     
       )}
       {step === 4 && (
-        <View style={styles.box}>
+        <View style={[styles.box, {height:320}]}>
           <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
           <View style={[styles.reservationDetail,{marginTop:10}]}>
-            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name}</Text>
+            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name} บาท</Text>
           </View>
             <View style={[styles.reservationDetail,{marginTop:0}]}>
               <Text style={[styles.size_info, {fontSize:16}]}>บริการ Taxi:
@@ -239,14 +355,29 @@ const ReservationScreen = () => {
     
       )}
       {step === 5 && (
-        <View style={styles.box}>
-          <Text style={styles.box_header}>เลือกประเภทการชำระเงิน</Text>
+        <View style={[styles.box, {height:400}]}>
+          <Text style={styles.box_header}>รายละเอียดค่าใช้จ่าย</Text>
+          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ: {allInfo.service_name} {price.service}</Text>
+          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ Taxi:{allInfo.taxiService === true ? "รับ" : "ไม่รับ"} {price.taxi}</Text>
+          <Text style={styles.box_header}>เลือกประเภทการจ่ายเงิน</Text>
+          <FlatList
+            data={paymentType}
+            renderItem={({item})=>(
+              <ReservationList 
+              item={item}
+              selectedService={payment}
+              setService={setPayment}
+              isTaxiService={false}
+              isTimeService={false}
+              />)}
+            keyExtractor={(item) => item.key.toString()}
+            />
         </View>
     
       )}
       <View style={[styles.button_container, { justifyContent: step === 1 ? 'flex-end' : 'space-between' } ]}>
           <PetContext.Provider value={{reservationInfo, setInfo}}>
-            {step !== 1 && (<NextButton memory={memory} step={step} setStep={setStep} title="ย้อนกลับ" />)}
+          {step !== 1 && (<NextButton memory={memory} step={step} setStep={setStep} title="ย้อนกลับ" />)}
             <NextButton memory={memory} step={step} setStep={setStep} title="ถัดไป" insertReservationInfo={insertReservationInfo}/>
           </PetContext.Provider>
       </View>

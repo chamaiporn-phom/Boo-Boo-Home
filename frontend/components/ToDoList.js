@@ -9,17 +9,21 @@ const ReservationList = ({ item, selectedService, setService, isTaxiService, isT
 
   const handleSelectService = () => {
     if(isTaxiService){
-      setService(item.name);
+      setService(itemType(item));
     }
     else {
-      setService(item.name);
+      setService(itemType(item));
     }
   };
 
+  const itemType = (item) => {
+    return typeof item === 'object' && item !== null ? item.name : item;
+  };
+  
   return (
-    <View style={[styles.list_box, selectedService === item.name && styles.selected_box, isTimeService && styles.time_box]}>
+    <View style={[styles.list_box, selectedService === itemType(item) && styles.selected_box, isTimeService && styles.time_box]}>
         <TouchableOpacity onPress={handleSelectService}>
-            <Text  style={[styles.list_text, selectedService === item.name && styles.selected_text]}>{item.name}</Text>
+            <Text  style={[styles.list_text, selectedService === itemType(item) && styles.selected_text]}>{itemType(item)}</Text>
         </TouchableOpacity>
 
     </View>

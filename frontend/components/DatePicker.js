@@ -42,7 +42,7 @@ const Datepicker = ({}) => {
                         <DatePicker
                         options={{format: "DD-MM-YYYY"}}
                         mode='calendar'
-                        current="2025-02-28"
+                        current={date}
                         selected={date}
                         onDateChange={handleChange}
                         minimumDate={new Date().toISOString().split("T")[0]}

@@ -32,6 +32,25 @@ const styles = StyleSheet.create({
         width: 140,
     },
 
+    modalBackground: {
+        flex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.2)", // พื้นหลังสีน้ำเงินเข้ม
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    modalContainer: {
+        width: 320,
+        paddingBottom:20,
+        backgroundColor: "#005792",
+        borderRadius: 10,
+        alignItems: "flex-end",
+    },
+
+    backButton: {
+        color: "#FFFFFF",
+        marginRight:10
+    },
 
 });
   
