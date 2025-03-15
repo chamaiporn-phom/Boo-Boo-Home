@@ -5,7 +5,8 @@ import styles from '../styles/nextbuttonStyles';
 
 const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => { 
 
-    const {reservationInfo, setInfo} = useContext(PetContext); 
+    const {reservationInfo, setInfo} = useContext(PetContext);
+    const [nextBt, setNextBt] = useState(true); 
     const handleButtonPress = () => {
         if(title == "ถัดไป" && memory){
             setStep(step+1)
@@ -22,7 +23,7 @@ const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => {
         }
 
     return (
-        <View style={styles.button_container}>
+        <View style={[styles.button_container, !memory && step !==4 && styles.disabledButton, title==='ย้อนกลับ' && styles.button_container]}>
             <TouchableOpacity onPress={handleButtonPress} >
                 <Text style={styles.button_text}>{title}</Text>
             </TouchableOpacity>

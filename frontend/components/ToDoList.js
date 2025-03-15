@@ -25,7 +25,6 @@ const ReservationList = ({ item, selectedService, setService, isTaxiService, isT
         <TouchableOpacity onPress={handleSelectService}>
             <Text  style={[styles.list_text, selectedService === itemType(item) && styles.selected_text]}>{itemType(item)}</Text>
         </TouchableOpacity>
-
     </View>
     
   );

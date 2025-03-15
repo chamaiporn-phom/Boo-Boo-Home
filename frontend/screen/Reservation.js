@@ -6,6 +6,7 @@ import Dropdown from '../components/Dropdown';
 import NextButton from '../components/NextButton';
 import ReservationList from '../components/ToDoList';
 import Datepicker from '../components/DatePicker';
+import ModalInfo from '../components/ModalInfo';
 import styles from '../styles/ReservationStyles';
 import { FlatList } from 'react-native-gesture-handler';
 
@@ -16,13 +17,14 @@ const ReservationScreen = () => {
   const [reservationInfo, setInfo] = useState();
   const [pet, setSelectedPet] = useState(null);
   const [size, setSize] = useState(null);
-  const [price, setPrice] = useState({service:null,taxi:null});
+  const [price, setPrice] = useState({service: null,taxi: null});
   const [service,setService] =useState(null);
   const [taxiService,setTaxiService] =useState(null);
-  const [date,setDate]= useState(null)
-  const [time,setTime]= useState(null)
-  const [payment, setPayment]= useState(null)
-  const [memory, setMemory]= useState(null)
+  const [date,setDate]= useState(null);
+  const [time,setTime]= useState(null);
+  const [payment, setPayment]= useState(null);
+  const [modalVisibleFirst, setModalVisibleFirst] = useState(false);
+  const [memory, setMemory]= useState(null);
 
   const [allInfo, setAllInfo] = useState(
     {pet_id:null,service_name:null,pet_taxi:null,date:null,time:null});
@@ -105,6 +107,13 @@ const ReservationScreen = () => {
           time: reservationInfo.time
         }));
       }
+      else if (reservationInfo.payment === 'Promtpay'){
+        setModalVisibleFirst(true)
+        setTimeout(() => {
+    insertReservationInfo();
+    setModalVisibleFirst(false);
+  }, 2000);
+      }
     }
     setMemory(null);
   };
@@ -148,95 +157,36 @@ const ReservationScreen = () => {
   }, [time && date]);
 
   useEffect(() => {
+    if (payment) {
+      setMemory({payment: payment})
+    }
+  }, [payment]);
 
-    if(allInfo.service_name === 'อาบน้ำ'){
-      if(size === 'XS'){
-        setPrice({service:300});
-      }
-      else if(size === 'S'){
-        setPrice({service:500});
-      }
-      else if(size === 'M'){
-        setPrice({service:700});
-      }
-      else if(size === 'L'){
-        setPrice({service:850});
-      }
-      else if(size === 'XL'){
-        setPrice({service:1000});
-      }
-      else if(size === '2XL'){
-        setPrice({service:1350});
-      }
+  useEffect(() => {
+    let priceService = 0;
+    let priceTaxi = allInfo.pet_taxi ? 500 : 0;
+  
+    const servicePrices = {
+      'อาบน้ำ': { XS: 300, S: 500, M: 700, L: 850, XL: 1000, '2XL': 1350 },
+      'ตัดขน': { XS: 300, S: 450, M: 600, L: 750, XL: 900, '2XL': 1050 },
+      'ฝากเลี้ยง': { XS: 300, S: 350, M: 400, L: 450, XL: 500, '2XL': 550 },
+      'ฝึกสุนัข': { XS: 1200, S: 1200, M: 1200, L: 1200, XL: 1200, '2XL': 1200 },
+      'ว่ายน้ำ': { XS: 400, S: 450, M: 550, L: 650, XL: 700, '2XL': 850 },
+    };
+  
+    if (allInfo.service_name && size) {
+      priceService = servicePrices[allInfo.service_name]?.[size] || 0;
     }
-    else if(allInfo.service_name === 'ตัดขน'){
-      if(size === 'XS'){
-        setPrice({service:300});
-      }
-      else if(size === 'S'){
-        setPrice({service:450});
-      }
-      else if(size === 'M'){
-        setPrice({service:600});
-      }
-      else if(size === 'L'){
-        setPrice({service:750});
-      }
-      else if(size === 'XL'){
-        setPrice({service:900});
-      }
-      else if(size === '2XL'){
-        setPrice({service:1050});
-      }
-    }
-    else if(allInfo.service_name === 'ฝากเลี้ยง'){
-      if(size === 'XS'){
-        setPrice({service:300});
-      }
-      else if(size === 'S'){
-        setPrice({service:350});
-      }
-      else if(size === 'M'){
-        setPrice({service:400});
-      }
-      else if(size === 'L'){
-        setPrice({service:450});
-      }
-      else if(size === 'XL'){
-        setPrice({service:500});
-      }
-      else if(size === '2XL'){
-        setPrice({service:550});
-      }
-    }
-    else if(allInfo.service_name === 'ฝึกสุนัข'){
-      setPrice({service:1200});
-    }
-    else if(allInfo.service_name === 'ว่ายน้ำ'){
-      if(size === 'XS'){
-        setPrice({service:400});
-      }
-      else if(size === 'S'){
-        setPrice({service:450});
-      }
-      else if(size === 'M'){
-        setPrice({service:550});
-      }
-      else if(size === 'L'){
-        setPrice({service:650});
-      }
-      else if(size === 'XL'){
-        setPrice({service:700});
-      }
-      else if(size === '2XL'){
-        setPrice({service:850});
-      }
-    }
-  }, [allInfo.service_name]);
+  
+    setPrice({ service: priceService, taxi: priceTaxi });
+  
+  }, [allInfo.service_name, size, allInfo.pet_taxi]);
+
     
 
   console.log("AllInfo:",allInfo)
   console.log("Memory:",memory)
+  console.log(price)
   
 
   return (
@@ -324,7 +274,7 @@ const ReservationScreen = () => {
         <View style={[styles.box, {height:320}]}>
           <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
           <View style={[styles.reservationDetail,{marginTop:10}]}>
-            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name} บาท</Text>
+            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name}</Text>
           </View>
             <View style={[styles.reservationDetail,{marginTop:0}]}>
               <Text style={[styles.size_info, {fontSize:16}]}>บริการ Taxi:
@@ -354,11 +304,11 @@ const ReservationScreen = () => {
         </View>
     
       )}
-      {step === 5 && (
+      {step >= 5 && (
         <View style={[styles.box, {height:400}]}>
           <Text style={styles.box_header}>รายละเอียดค่าใช้จ่าย</Text>
-          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ: {allInfo.service_name} {price.service}</Text>
-          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ Taxi:{allInfo.taxiService === true ? "รับ" : "ไม่รับ"} {price.taxi}</Text>
+          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ: {allInfo.service_name} {price.service} บาท</Text>
+          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ Taxi:{allInfo.pet_taxi ? `รับ: ${price.taxi} บาท` : "ไม่รับ"}</Text>
           <Text style={styles.box_header}>เลือกประเภทการจ่ายเงิน</Text>
           <FlatList
             data={paymentType}
@@ -372,8 +322,8 @@ const ReservationScreen = () => {
               />)}
             keyExtractor={(item) => item.key.toString()}
             />
+            <Text style={[styles.box_header, { fontSize: 20, alignSelf: 'center', marginBottom: 20 }]}>ยอดรวม: {`${price.service + price.taxi} บาท`}</Text>
         </View>
-    
       )}
       <View style={[styles.button_container, { justifyContent: step === 1 ? 'flex-end' : 'space-between' } ]}>
           <PetContext.Provider value={{reservationInfo, setInfo}}>
@@ -381,6 +331,14 @@ const ReservationScreen = () => {
             <NextButton memory={memory} step={step} setStep={setStep} title="ถัดไป" insertReservationInfo={insertReservationInfo}/>
           </PetContext.Provider>
       </View>
+      <ModalInfo
+        visible={modalVisibleFirst} 
+        onClose={() => setModalVisibleFirst(false)} 
+        onConfirm={() => {
+          insertReservationInfo();
+          setModalVisibleFirst(false);
+        }} 
+      />
     </View>
   );
 };
