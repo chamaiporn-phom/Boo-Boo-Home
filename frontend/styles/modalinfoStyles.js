@@ -9,7 +9,6 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     width: 300,
-    height: 500,
     padding: 20,
     backgroundColor: 'white',
     borderRadius: 10,
@@ -38,13 +37,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   confirmButton: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#005792',
   },
   cancelButton: {
-    backgroundColor: '#F44336',
+    backgroundColor: '#F875AA',
   },
   buttonText: {
-    color: 'white',
+    color: '#E9F1FF',
     fontWeight: 'bold',
   },
   img: {

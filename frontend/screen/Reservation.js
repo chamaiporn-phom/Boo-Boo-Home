@@ -6,7 +6,7 @@ import Dropdown from '../components/Dropdown';
 import NextButton from '../components/NextButton';
 import ReservationList from '../components/ToDoList';
 import Datepicker from '../components/DatePicker';
-import ModalInfo from '../components/ModalInfo';
+import {ModalInfo, ModalSuccess} from '../components/ModalInfo';
 import styles from '../styles/ReservationStyles';
 import { FlatList } from 'react-native-gesture-handler';
 
@@ -24,6 +24,7 @@ const ReservationScreen = () => {
   const [time,setTime]= useState(null);
   const [payment, setPayment]= useState(null);
   const [modalVisibleFirst, setModalVisibleFirst] = useState(false);
+  const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
   const [memory, setMemory]= useState(null);
 
   const [allInfo, setAllInfo] = useState(
@@ -108,11 +109,14 @@ const ReservationScreen = () => {
         }));
       }
       else if (reservationInfo.payment === 'Promtpay'){
-        setModalVisibleFirst(true)
+        setModalVisibleFirst(true);
         setTimeout(() => {
-    insertReservationInfo();
-    setModalVisibleFirst(false);
-  }, 2000);
+          insertReservationInfo();
+          setModalVisibleFirst(false);
+          setTimeout(() => {
+            setModalVisibleSecond(true);
+          }, 500); // รอให้ ModalInfo ปิดสนิทก่อน
+        }, 2000);
       }
     }
     setMemory(null);
@@ -339,6 +343,11 @@ const ReservationScreen = () => {
           setModalVisibleFirst(false);
         }} 
       />
+
+      <ModalSuccess
+        visible={modalVisibleSecond} 
+      />
+
     </View>
   );
 };
