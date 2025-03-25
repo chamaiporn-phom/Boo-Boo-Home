@@ -1,62 +1,62 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, Image, FlatList, ActivityIndicator } from 'react-native';
-import axios from 'axios';
-import styles from '../styles/notiStyles';
+import { StyleSheet } from 'react-native';
 
-const NotificationScreen = () => {
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    padding: 0,
+    top:0,
+  },
+  text: {
+    fontSize: 24,
+    fontWeight: 'bold',
+  },
+  boxContainer: {
+    width: '100%',
+    height: 88.17,
+    backgroundColor: 'rgba(182, 201, 240, 0.15)',
+    borderBottomWidth: 1,
+    borderBottomColor: '#A7989E',
+    marginBottom: 16,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  messageContainer: {
+    flexDirection: 'row', // จัดให้รูปภาพและข้อความอยู่ในแถวเดียวกัน
+    alignItems: 'center', // จัดให้รูปภาพและข้อความอยู่ในระดับเดียวกัน
+  },
+  profileImage: {
+    width: 48.04,  // ขนาดของรูปภาพ
+    height: 48.04,
+    borderRadius: 15, // ทำให้รูปภาพเป็นวงกลม
+    marginRight: 10, // ระยะห่างระหว่างรูปภาพและข้อความ
+  },
+  username: {
+    color: '#98B9ED',
+    fontSize: 16,
+    fontFamily: 'Wendy One',
+    fontWeight: '400',
+    left: 11,
+  },
+  time: {
+    color: '#98B9ED',
+    fontSize: 15,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+    wordWrap: 'break-word',
+    top: -10,
+    left : 70,
+  },
+  notificationBox: {
+    width: '100%',
+    padding: 10,
+    borderRadius: 5,
+    borderBottomWidth: 1,
+    borderBottomColor: '#A7989E',
+    marginBottom: 2,
+    top : 130,
+  }
+});
 
-  const [notifications, setNotifications] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  const handleNotification = async () => {
-    try {
-      const response = await axios.get('http://10.0.2.2:3000/api/notifications');
-      console.log('Response Data:', response.data);
-      setNotifications(response.data.notifications);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching notifications:', error);
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    handleNotification();
-  }, []);
-
-  const renderItem = ({ item, index }) => (
-    <View
-      key={item.notification_id}
-      style={[
-        styles.notificationBox,
-        { backgroundColor: index % 2 === 0 ? 'rgba(182, 201, 240, 0.15)' : 'rgba(240, 182, 201, 0.15)' },
-      ]}
-    >
-      <View style={styles.messageContainer}>
-        <Image
-          source={{ uri: item.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }}
-          style={styles.profileImage}
-        />
-        <Text style={styles.username}>{item.message}</Text>
-      </View>
-
-      <Text style={styles.time}>{item.created_at}</Text>
-    </View>
-  );
-
-  return (
-    <View style={styles.container}>
-      {loading ? (
-        <ActivityIndicator size="large" color="#0000ff" style={{ marginTop: 20 }} />
-      ) : (
-        <FlatList
-          data={notifications}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.notification_id.toString()}
-        />
-      )}
-    </View>
-  );
-};
-
-export default NotificationScreen;
+export default styles;

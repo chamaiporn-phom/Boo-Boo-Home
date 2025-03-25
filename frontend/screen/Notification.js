@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { View, Text, Image, FlatList, ActivityIndicator } from 'react-native';
 import axios from 'axios';
 import styles from '../styles/notiStyles';
+import Header from '../components/Header';
+import Navbar from '../components/Navbar';
 
 const NotificationScreen = () => {
-
+  const navigation = useNavigation();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -46,6 +49,7 @@ const NotificationScreen = () => {
 
   return (
     <View style={styles.container}>
+      <Header title={"Notification"} />
       {loading ? (
         <ActivityIndicator size="large" color="#0000ff" style={{ marginTop: 20 }} />
       ) : (
@@ -55,6 +59,8 @@ const NotificationScreen = () => {
           keyExtractor={(item) => item.notification_id.toString()}
         />
       )}
+
+      <Navbar navigation={navigation} />
     </View>
   );
 };
