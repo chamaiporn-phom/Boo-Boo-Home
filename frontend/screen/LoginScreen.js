@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome'; // ใช้ไอคอน
+import Icon from 'react-native-vector-icons/FontAwesome';
 import axios from 'axios';
 import LogoSection from '../components/LogoSection';
 import Button from '../components/Button';
@@ -8,7 +8,7 @@ import Button from '../components/Button';
 const LoginScreen = ({ navigation }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [isPasswordFocused, setIsPasswordFocused] = useState(false); // สถานะเพื่อตรวจสอบว่าช่อง password ได้รับการคลิกหรือยัง
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
   const handleLoginPress = async () => {
     try {
@@ -37,13 +37,11 @@ const LoginScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      {/* แสดง LogoSection เมื่อช่อง password ยังไม่ได้รับการคลิก */}
       {!isPasswordFocused && <LogoSection />}
       <View style={styles.background1}></View>
       <View style={styles.background2}></View>
       <Text style={styles.loginText}>LOGIN</Text>
 
-      {/* ช่องกรอก Username */}
       <View style={styles.inputContainer}>
         <Icon name="envelope" size={22} color="#C0C0C0" style={styles.icon} />
         <TextInput
@@ -55,7 +53,6 @@ const LoginScreen = ({ navigation }) => {
         />
       </View>
 
-      {/* ช่องกรอก Password */}
       <View style={styles.inputContainer}>
         <Icon name="lock" size={29} color="#C0C0C0" style={styles.icon2} />
         <TextInput
@@ -65,9 +62,7 @@ const LoginScreen = ({ navigation }) => {
           secureTextEntry
           value={password}
           onChangeText={setPassword}
-          // เมื่อช่อง password ได้รับการคลิก (onFocus) ให้ซ่อน LogoSection
           onFocus={() => setIsPasswordFocused(true)}
-          // เมื่อช่อง password สูญเสียการโฟกัส (onBlur) ให้แสดง LogoSection
           onBlur={() => setIsPasswordFocused(false)}
         />
       </View>
@@ -75,11 +70,9 @@ const LoginScreen = ({ navigation }) => {
         <Text style={styles.donthaveaccount3}>FORGET PASSWORD</Text>
       </TouchableOpacity>
 
-      {/* ปุ่ม Login */}
       <View style={styles.donthaveaccount2}>
       <Button onPress={handleLoginPress} title="Login" />
 
-      {/* ลิงก์ไปหน้า Register */}
       <TouchableOpacity onPress={() => navigation.navigate('RegisterScreen')}>
         <Text style={styles.donthaveaccount}>DON'T HAVE AN ACCOUNT? REGISTER</Text>
       </TouchableOpacity>

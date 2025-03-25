@@ -1,14 +1,13 @@
 // PetInfoBox.js
 import React from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
-import ProfileImage from './ProfileImage2';  // Make sure to import ProfileImage
+import ProfileImage from './ProfileImage2'; 
 
 const PetInfoBox = ({ petData, handleInputChange }) => {
   return (
     <View style={styles.card}>
       <ProfileImage />
 
-      {/* TextInput สำหรับแก้ไขข้อมูล */}
       <View style={styles.inputContainer}>
         <Text style={styles.label}>ชื่อ:</Text>
         <TextInput

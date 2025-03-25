@@ -54,7 +54,6 @@ const ResisterScreen = ({ navigation }) => {
       <View style={styles.background2}></View>
       <Text style={styles.loginText}>REGISTER</Text>
 
-      {/* ช่องกรอก Username */}
       <View style={styles.inputContainer}>
         <Icon name="envelope" size={20} color="#C0C0C0" style={styles.icon} />
         <TextInput
@@ -64,8 +63,6 @@ const ResisterScreen = ({ navigation }) => {
           onChangeText={setUsername}
         />
       </View>
-
-      {/* ช่องกรอก Password */}
       <View style={styles.inputContainer}>
         <Icon name="lock" size={20} color="#C0C0C0" style={styles.icon} />
         <TextInput
@@ -75,8 +72,6 @@ const ResisterScreen = ({ navigation }) => {
           onChangeText={setPassword}
         />
       </View>
-
-      {/* ช่องกรอก Confirm Password */}
       <View style={styles.inputContainer}>
         <Icon name="lock" size={20} color="#C0C0C0" style={styles.icon} />
         <TextInput
@@ -87,7 +82,6 @@ const ResisterScreen = ({ navigation }) => {
         />
       </View>
 
-      {/* ช่องกรอก Telephone */}
       <View style={styles.inputContainer}>
         <Icon name="phone" size={20} color="#C0C0C0" style={styles.icon} />
         <TextInput
@@ -97,8 +91,6 @@ const ResisterScreen = ({ navigation }) => {
           onChangeText={setTelephone}
         />
       </View>
-
-      {/* ปุ่มลงทะเบียน */}
       <View style={styles.donthaveaccount1}>
         <Button
           onPress={RegisterSubmit}
@@ -107,12 +99,10 @@ const ResisterScreen = ({ navigation }) => {
         />
       </View>
 
-      {/* ลิงก์ไปหน้า Login */}
       <TouchableOpacity onPress={() => navigation.navigate('LoginScreen')}>
         <Text style={styles.donthaveaccount}>ALREADY HAVE AN ACCOUNT? LOGIN</Text>
       </TouchableOpacity>
 
-      {/* Modal pop-up สำหรับข้อความผิดพลาด */}
       <Modal
         animationType="fade"
         transparent={true}

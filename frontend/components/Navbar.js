@@ -9,7 +9,7 @@ const BottomNavbar = () => {
   return (
     <View style={styles.navbarContainer}>
       <View style={styles.iconContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Home')}>  {/* ใช้ navigate ที่นี่ */}
+        <TouchableOpacity onPress={() => navigation.navigate('Home')}>
             <Image 
               style={styles.iconImage} 
               source={require('./../assets/home.png')} 
@@ -18,7 +18,7 @@ const BottomNavbar = () => {
       </View>
 
       <View style={styles.iconContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('MyPet')}>  {/* ใช้ navigate ที่นี่ */}
+        <TouchableOpacity onPress={() => navigation.navigate('MyPet')}>
             <Image 
               style={styles.iconImage} 
               source={require('./../assets/mypet.png')}
@@ -27,16 +27,16 @@ const BottomNavbar = () => {
       </View>
 
       <View style={styles.iconContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Notification')}>  {/* ใช้ navigate ที่นี่ */}
+        <TouchableOpacity onPress={() => navigation.navigate('Notification')}>
             <Image 
               style={styles.iconImage} 
-              source={require('./../assets/notification.png')}
+              source={require('./../assets/noti1.png')}
             />
           </TouchableOpacity> 
       </View>
 
       <View style={styles.iconContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate('Profile')}>  {/* ใช้ navigate ที่นี่ */}
+        <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image 
               style={styles.iconImage} 
               source={require('./../assets/profile.png')}

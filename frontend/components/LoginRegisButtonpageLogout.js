@@ -6,8 +6,8 @@ const LoginRegisButton = ({ text, backgroundColor, textColor, onPress }) => {
   return (
     <TouchableOpacity 
       style={[styles.buttonlogin, { backgroundColor }]} 
-      onPress={onPress}  // ✅ onPress ถูกต้อง
-      activeOpacity={0.7} // ✅ เพิ่ม Feedback เมื่อกดปุ่ม
+      onPress={onPress}  
+      activeOpacity={0.7} 
     >
       <Text style={[styles.textlogin, { color: textColor }]}>{text}</Text>
     </TouchableOpacity>

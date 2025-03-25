@@ -8,24 +8,24 @@ const styles = StyleSheet.create({
     paddingTop: 140,
   },
   boxContainer: {
-    height: 110.12, // ความสูง
-    flexDirection: 'row', // จัดเรียงข้อความและรูปภาพในแนวนอน
-    alignItems: 'center', // จัดตำแหน่งให้อยู่กึ่งกลางแนวตั้ง
-    borderBottomWidth: 1, // ความหนาของขอบล่าง
+    height: 110.12, 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    borderBottomWidth: 1, 
     borderBottomColor: '#A7989E',
-    width: '100%', // ให้ขนาดกล่องเต็มความกว้างของหน้าจอ
-    paddingHorizontal: 15, // เว้นระยะทางซ้ายขวาของกล่อง
+    width: '100%',
+    paddingHorizontal: 15, 
   },
   imageContainer: {
-    marginRight: 10,  // ระยะห่างระหว่างรูปภาพและข้อความ
+    marginRight: 10, 
   },
   profileImage: {
     width: 95,
     height: 95,
-    borderRadius: 47.5, // กรอบวงกลม
+    borderRadius: 47.5,
   },
   textContainer: {
-    flex: 1,  // ให้ข้อความใช้พื้นที่ที่เหลือ
+    flex: 1,  
   },
   nameText: {
     color: '#005792',
@@ -53,33 +53,35 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF6F6',
     borderRadius: 10,
     padding: 20,
-    justifyContent: 'center',  // จัดให้อยู่กลางแนวตั้ง
-    alignItems: 'center',      // จัดให้อยู่กลางแนวนอน
-    elevation: 4,  // เงาสำหรับ Android
-    shadowColor: '#000', // เงาสำหรับ iOS
+    justifyContent: 'center', 
+    alignItems: 'center',     
+    elevation: 4,  
+    shadowColor: '#000', 
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.5,
     position: 'relative',
-    marginTop: 10, // ขยับการ์ดไปด้านบนเล็กน้อย
+    marginTop: 10, 
   },
   cardTitle: {
-    position: 'absolute',  // ใช้ position absolute
-    top: 10,  // ระยะห่างจากขอบบน
-    left: 20, // ระยะห่างจากขอบซ้าย
+    position: 'absolute', 
+    top: 10,  
+    left: 20, 
     fontSize: 15,
     color: '#005792',
     fontFamily: 'Unica One',
     fontWeight: '400',
-    wordWrap: 'break-word',  // หักคำเมื่อข้อความยาวเกินไป
+    wordWrap: 'break-word', 
   },
   cardImage: {
     width: 95,
     height: 95,
     top : -55 ,
+    borderRadius: 47.5, 
+    overflow: 'hidden' 
   },
   cardName: {
-    fontSize: 20,  // ขนาดตัวอักษรของชื่อ
+    fontSize: 20,  
     color: '#005792',
     fontFamily: 'Unica One',
     fontWeight: '400',
@@ -92,7 +94,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: 'Unica One',
     fontWeight: '400',
-    top : -30  // เว้นระยะห่างจากชื่อ
+    top : -30,
   },
   cardTaxi: {
     width: '100%',
@@ -101,24 +103,24 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: 'Unica One',
     fontWeight: '400',
-    top : -15  // เว้นระยะห่างจากชื่อ
+    top : -15,
   },
   infoContainer: {
-    flexDirection: 'row',  // จัดให้ไอคอน + ข้อความอยู่ในแถวเดียวกัน
-    justifyContent: 'center', // จัดให้อยู่ตรงกลาง
-    alignItems: 'center', // จัดให้อยู่ตรงกลางแนวตั้ง// เพิ่มระยะห่างจากข้อความด้านบน
-    gap: 70, // ระยะห่างระหว่างกล่องของปฏิทินและนาฬิกา
+    flexDirection: 'row',  
+    justifyContent: 'center',
+    alignItems: 'center', 
+    gap: 70, 
     top : 10,
   },
   
   infoItem: {
-    alignItems: 'center', // จัดให้ไอคอนและข้อความอยู่กึ่งกลางแนวตั้ง
+    alignItems: 'center', 
   },
   
   cardIcon: {
     width: 50, 
     height: 50,
-    marginBottom: 5, // ระยะห่างระหว่างไอคอนกับข้อความ
+    marginBottom: 5, 
   },
   
   cardText: {
@@ -126,14 +128,14 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: 'Unica One',
     fontWeight: '400',
-    textAlign: 'center', // จัดให้อยู่ตรงกลาง
+    textAlign: 'center',
   },
 
   priceRow: {
     flexDirection: 'row', 
     alignItems: 'center', 
     justifyContent: 'center',
-    top: 50, // ให้ห่างจากวันเวลา
+    top: 50,
     gap: 11, 
   },
   priceText: {
@@ -160,7 +162,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    top: 55, // ให้ห่างจากราคาทั้งหมด
+    top: 55,
     gap: 10,
   },
   paymentText: {
@@ -173,6 +175,28 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
   },
+  cancelButton: {
+    position: 'absolute',
+    top: 10,  
+    right: 10,  
+    backgroundColor: '#E93B81',  
+    borderRadius: 15,  
+    paddingVertical: 5,
+    paddingHorizontal: 15,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.2,
+    shadowRadius: 2,
+    elevation: 3,
+  },
+  cancelButtonText: {
+    color: 'white',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  disabledButton: {
+    backgroundColor: '#ccc' // สีปุ่มเมื่อถูกแบน
+  }
   
 });
 

@@ -6,11 +6,11 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'stretch',
     padding: 16,
-    backgroundColor: '#F5F5F5', // เพิ่มพื้นหลังให้ดูเหมือนแชท
+    backgroundColor: '#F5F5F5',
   },
   messageContainer: {
     flexDirection: 'row',
-    justifyContent: 'flex-start', // เริ่มจากฝั่งซ้าย
+    justifyContent: 'flex-start',
     alignItems: 'center',
     gap: 8,
     marginBottom: 20,
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
   },
   messageContainerRight: {
     flexDirection: 'row',
-    justifyContent: 'flex-end', // เริ่มจากฝั่งขวา
+    justifyContent: 'flex-end',
     alignItems: 'center',
     gap: 8,
     marginBottom: 20,
@@ -31,12 +31,12 @@ const styles = StyleSheet.create({
   profileImage: {
     width: 45,
     height: 45,
-    borderRadius: 9999, // ทำให้เป็นวงกลม
+    borderRadius: 9999, 
     backgroundColor: '#EDD6A1',
   },
   messageBox: {
-    maxWidth: '70%', // จำกัดความกว้างของข้อความ
-    minWidth: 150, // กำหนดขนาดขั้นต่ำ
+    maxWidth: '70%', 
+    minWidth: 150,
     height: 46,
     paddingLeft: 15,
     paddingRight: 15,
@@ -79,8 +79,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
     borderTopColor: '#E0E0E0',
-    position: 'absolute', // ให้ช่องพิมพ์อยู่ที่ด้านล่าง
-    bottom: 0, // กำหนดให้มันอยู่ที่ด้านล่าง
+    position: 'absolute',
+    bottom: 0,
     width: 450,
     gap: 10,
   },

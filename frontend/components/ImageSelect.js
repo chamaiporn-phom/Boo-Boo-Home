@@ -5,7 +5,6 @@ import styles from '../styles/imagelistStyles';
 
 
 const ImageList = ({ item, selectedService, setService, isTaxiService, isTimeService}) => {
-//const {pet, setSelectedPet} = useContext(PetContext);
 
   const handleSelectService = () => {
     if(isTaxiService){

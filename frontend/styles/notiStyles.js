@@ -23,14 +23,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   messageContainer: {
-    flexDirection: 'row', // จัดให้รูปภาพและข้อความอยู่ในแถวเดียวกัน
-    alignItems: 'center', // จัดให้รูปภาพและข้อความอยู่ในระดับเดียวกัน
+    flexDirection: 'row', 
+    alignItems: 'center',
   },
   profileImage: {
-    width: 48.04,  // ขนาดของรูปภาพ
+    width: 48.04,  
     height: 48.04,
-    borderRadius: 15, // ทำให้รูปภาพเป็นวงกลม
-    marginRight: 10, // ระยะห่างระหว่างรูปภาพและข้อความ
+    borderRadius: 15, 
+    marginRight: 10, 
   },
   username: {
     color: '#98B9ED',

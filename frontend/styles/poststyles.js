@@ -12,9 +12,9 @@ const styles = StyleSheet.create({
     left: 20,
     alignSelf: 'stretch',
     height: 98.59,
-    flexDirection: 'row',  // เปลี่ยนจาก 'column' เป็น 'row'
-    justifyContent: 'space-between',  // จัดตำแหน่งให้อยู่ห่างกัน
-    alignItems: 'center',  // จัดแนวให้กลาง
+    flexDirection: 'row',  
+    justifyContent: 'space-between',  
+    alignItems: 'center',  
     gap: 20,
     display: 'flex',
   },
@@ -24,11 +24,11 @@ const styles = StyleSheet.create({
     borderRadius: 200,
   },
   headerText: {
-    flex: 1,  // ให้ช่องนี้ขยายเพื่อจัดวางข้อความไปทางซ้าย
-    marginRight: 10,  // เพิ่มระยะห่างเล็กน้อยระหว่างข้อความและปุ่ม
+    flex: 1,  
+    marginRight: 10, 
   },
   username: {
-    textAlign: 'left',  // จัดข้อความไปทางซ้าย
+    textAlign: 'left', 
     color: '#807477',
     fontSize: 20,
     fontFamily: 'Unica One',
@@ -65,14 +65,14 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     wordWrap: 'break-word',
     top: 130,
-    marginHorizontal: 10, // เพิ่ม margin horizontal สำหรับช่องว่าง
-    paddingVertical: 10, // เพิ่มการ padding เพื่อให้สะดวกขึ้นในการพิมพ์
+    marginHorizontal: 10, 
+    paddingVertical: 10,
   },
   addPostContainer: {
     alignItems: 'center',
     display: 'flex',
-    flexDirection: 'row',  // เพิ่มการแสดงผลในแถวเดียวกัน
-    alignItems: 'center', // จัดให้ไอคอนและข้อความอยู่ตรงกลาง
+    flexDirection: 'row', 
+    alignItems: 'center', 
     right:15,
     top: 780,
   },
@@ -83,11 +83,11 @@ const styles = StyleSheet.create({
     fontFamily: 'Unica One',
     fontWeight: '400',
     wordWrap: 'break-word',
-    marginRight: 10, // เพิ่มช่องว่างระหว่างข้อความและไอคอน
+    marginRight: 10, 
   },
   icon: {
-    width: 40, // ขนาดของไอคอน
-    height: 41, // ขนาดของไอคอน
+    width: 40, 
+    height: 41, 
   },
   selectedImage: {
     width: 200,

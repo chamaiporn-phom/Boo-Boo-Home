@@ -36,7 +36,7 @@ const ProfileScreen = () => {
         username: response.data.username,
         phone_number: response.data.phone_number,
         sex: response.data.sex,
-        user_img: response.data.user_img, // ใช้ URL ที่สมบูรณ์
+        user_img: response.data.user_img,
       });
 
       setLoading(false);
@@ -47,20 +47,17 @@ const ProfileScreen = () => {
     }
   };
 
-  // ดึงข้อมูลเมื่อหน้าโหลด
   useEffect(() => {
     console.log('Fetching data...');
     fetchData();
   }, []);
 
-  // อัปเดตข้อมูลเมื่อกลับมาจากหน้าแก้ไข
   useEffect(() => {
     if (route.params?.updatedData) {
       setUserData(route.params.updatedData);
     }
   }, [route.params?.updatedData]);
 
-  // ฟังก์ชันออกจากระบบ
   const handleLogoutPress = async () => {
     try {
       const response = await axios.post('http://10.0.2.2:3000/api/logout');
@@ -68,7 +65,6 @@ const ProfileScreen = () => {
       if (response.status === 200 && response.data.message === "Logout Successful!") {
         Alert.alert('✅ Success', response.data.message);
 
-        // รีเซ็ตหน้าไปยังหน้า LogoutScreen
         setTimeout(() => {
           navigation.reset({
             index: 0,
@@ -101,7 +97,6 @@ const ProfileScreen = () => {
             />
           </TouchableOpacity>
 
-          {/* แสดงรูปโปรไฟล์จาก API หรือใช้รูปสำรอง */}
           <ProfileImage imageUri={userData.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png'} />
 
 

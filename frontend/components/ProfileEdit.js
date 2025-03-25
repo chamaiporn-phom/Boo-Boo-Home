@@ -5,11 +5,10 @@ import styles from '../styles/EditprofileStyles';
 
 const ProfileeditImage = () => {
     const [profileImage, setProfileImage] = useState(
-        'https://img5.pic.in.th/file/secure-sv1/3135715.png' // รูปโปรไฟล์เริ่มต้น
+        'https://img5.pic.in.th/file/secure-sv1/3135715.png' 
     );
 
     const pickImage = async () => {
-        // ขอ permission ในการเข้าถึงรูปภาพ
         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
         if (status !== 'granted') {
             Alert.alert("Permission Denied", "You need to grant permission to access the gallery.");

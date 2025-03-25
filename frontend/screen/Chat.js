@@ -4,14 +4,14 @@ import styles from '../styles/chatStyles';
 import Header from '../components/Header';
 
 const ChatScreen = () => {
-  const [message, setMessage] = useState(""); // สำหรับข้อความที่พิมพ์
-  const [messages, setMessages] = useState([]); // เก็บข้อความทั้งหมดที่ส่ง
+  const [message, setMessage] = useState(""); 
+  const [messages, setMessages] = useState([]);
 
   const handleSend = () => {
     if (message.trim()) {
       // ส่งข้อความ
-      setMessages([...messages, { text: message, isUser: true }]); // เพิ่มข้อความของผู้ใช้ในข้อความ
-      setMessage(""); // ล้างข้อความหลังจากส่ง
+      setMessages([...messages, { text: message, isUser: true }]); 
+      setMessage(""); 
     }
   };
 
@@ -19,7 +19,6 @@ const ChatScreen = () => {
     <View style={styles.container}>
       <Header title={"ติดต่อเรา"} />
       
-      {/* ข้อความจากซ้าย (จาก Admin) */}
       <View style={styles.messageContainer}>
         <Image 
           style={styles.profileImage} 
@@ -31,7 +30,6 @@ const ChatScreen = () => {
         <Text style={styles.timestamp}>0:20</Text>
       </View>
 
-      {/* แสดงข้อความจากขวา (ข้อความที่ส่งจากผู้ใช้) */}
       {messages.map((msg, index) => (
         <View key={index} style={styles.messageContainerRight}>
           <Text style={styles.readText}>READ</Text>
@@ -45,7 +43,6 @@ const ChatScreen = () => {
         </View>
       ))}
 
-      {/* ช่องสำหรับพิมพ์ข้อความ */}
       <View style={styles.inputContainer}>
         <TextInput
           style={styles.inputBox}

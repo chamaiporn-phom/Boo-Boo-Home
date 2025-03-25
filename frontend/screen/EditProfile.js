@@ -33,7 +33,6 @@ const EditProfileScreen = () => {
         <TouchableOpacity 
           style={[styles.button, styles.primaryButton]} 
           onPress={() => {
-            // ใช้ replace หรือ setParams เพื่อกลับไปหน้า Profile
             navigation.replace('Profile', {
               updatedData: {
                 username: editUsername,
@@ -49,7 +48,6 @@ const EditProfileScreen = () => {
         <TouchableOpacity 
           style={[styles.button, styles.secondaryButton]} 
           onPress={() => {
-            // ส่ง params กลับพร้อมยกเลิก
             navigation.goBack();
           }}  
         >

@@ -39,9 +39,9 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 10,
     elevation: 5,
-    justifyContent: 'center', // จัดการแนวตั้งให้ตรงกลาง
-    alignItems: 'center', // จัดการแนวนอนให้ตรงกลาง
-    paddingBottom: 20, // ปรับให้พอดี
+    justifyContent: 'center', 
+    alignItems: 'center', 
+    paddingBottom: 20, 
     top: 215,
   },
   profileImageContainer: {
@@ -58,13 +58,12 @@ const styles = StyleSheet.create({
     height: 125,
     borderRadius: 100,
   },
-  /** 🔹 แก้ไขตรงนี้ให้ช่องกรอกอยู่ชิด label **/
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10,
     gap: 5,
-    alignSelf: 'flex-start',  // ชิดซ้าย
+    alignSelf: 'flex-start',  
     paddingLeft: 25,
     top : 60,
   },

@@ -4,14 +4,14 @@ import styles from '../styles/historyStyles';
 
 const BoxMassageHistory = ({ name, date, time, imageSource, index }) => {
   // กำหนดสีของกล่องที่สลับไปมา
-  const boxColors = ['#F0F2F5', '#F9EDEF'];  // สีฟ้า, สีชมพู
-  const randomColor = boxColors[index % 2];  // สลับสีตาม index
+  const boxColors = ['#F0F2F5', '#F9EDEF']; 
+  const randomColor = boxColors[index % 2];  
 
   return (
     <View style={[styles.boxContainer, { backgroundColor: randomColor }]}>
       <View style={styles.imageContainer}>
         <Image
-          source={imageSource}  // รับค่าจาก props
+          source={imageSource}  
           style={styles.profileImage}
         />
       </View>

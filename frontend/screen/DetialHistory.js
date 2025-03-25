@@ -1,29 +1,74 @@
-import React from 'react';
-import { View, Text, Image } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, Image, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
 import styles from '../styles/historyStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
 
 const DetailHistoryScreen = ({ route }) => {
-  const { name, imageSource, date, time } = route.params;
+  const { name, imageSource, date, time, service, taxi, price, booking_id } = route.params;
+  const [isCancelled, setIsCancelled] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const handleCancel = async () => {
+    Alert.alert("ยกเลิกบริการ", "คุณต้องการยกเลิกบริการหรือไม่?", [
+      { text: "ไม่", style: "cancel" },
+      { 
+        text: "ใช่", 
+        onPress: async () => {
+          setLoading(true);
+          try {
+            const response = await fetch('http://10.0.2.2:3000/api/cancelBooking', {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ booking_id })
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+              setIsCancelled(true);
+              Alert.alert("สำเร็จ", "บริการถูกยกเลิกแล้ว");
+            } else {
+              Alert.alert("ผิดพลาด", result.message || "ไม่สามารถยกเลิกบริการได้");
+            }
+          } catch (error) {
+            Alert.alert("ผิดพลาด", "เกิดข้อผิดพลาดในการเชื่อมต่อ");
+          } finally {
+            setLoading(false);
+          }
+        }
+      }
+    ]);
+  };
 
   return (
     <View style={styles.container}>
-      <Header/>
-      <Navbar/> 
+      <Header />
+      <Navbar /> 
 
-      {/* การ์ดรายละเอียด */}
       <View style={styles.cardContainer}>
+        <TouchableOpacity
+          style={[styles.cancelButton, isCancelled && styles.disabledButton]}
+          onPress={handleCancel}
+          disabled={isCancelled}
+        >
+          {loading ? (
+            <ActivityIndicator size="small" color="#fff" />
+          ) : (
+            <Text style={styles.cancelButtonText}>{isCancelled ? "ถูกยกเลิกแล้ว" : "ยกเลิก"}</Text>
+          )}
+        </TouchableOpacity>        
+
         <Text style={styles.cardTitle}>ประวัติการจอง :</Text>
 
-        {/* รูปภาพสัตว์เลี้ยง */}
-        <Image source={JSON.parse(imageSource)} style={styles.cardImage} />
+        <Image source={imageSource} style={styles.cardImage} />
 
         <Text style={styles.cardName}>{name}</Text>
-        <Text style={styles.cardType}>ประเภท : อาบน้ำ, ตัดขน, ว่ายน้ำ</Text>
-        <Text style={styles.cardTaxi}>pettaxi : เรียกรถรับส่ง</Text>
+        <Text style={styles.cardType}>ประเภท : {service}</Text>
+        <Text style={styles.cardTaxi}>pettaxi : {taxi}</Text>
 
-        {/* ข้อมูลวันที่และเวลา */}
         <View style={styles.infoContainer}>
           <View style={styles.infoItem}>
             <Image source={require('../assets/solar_calendar-bold.png')} style={styles.cardIcon} />
@@ -36,16 +81,14 @@ const DetailHistoryScreen = ({ route }) => {
           </View>
         </View>
 
-        {/* 🔹 "ราคาทั้งหมด" 🔹 */}
         <View style={styles.priceRow}>
           <Text style={styles.priceText}>ราคาทั้งหมด :</Text>
           <View style={styles.priceBox}>
-            <Text style={styles.priceAmount}>2,000</Text>
+            <Text style={styles.priceAmount}>{price}</Text>
           </View>
           <Text style={styles.priceText}>บาท</Text>
         </View>
 
-        {/* 🔹 "สถานะการจ่ายเงิน" + ไอคอน 🔹 */}
         <View style={styles.paymentRow}>
           <Text style={styles.paymentText}>สถานะการจ่ายเงิน :</Text>
           <Image source={require('../assets/fluent-mdl2_completed-solid.png')} style={styles.paymentIcon} />
