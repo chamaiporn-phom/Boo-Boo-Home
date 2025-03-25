@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Keyboard, TouchableWithoutFeedback } from 'react-native';
-import Icon from 'react-native-vector-icons/FontAwesome'; // เพิ่มไลบรารีไอคอน
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal } from 'react-native';
+import Icon from 'react-native-vector-icons/FontAwesome';
 import LogoSection from '../components/LogoSection';
 import Button from '../components/Button';
 
@@ -9,15 +9,28 @@ const ResisterScreen = ({ navigation }) => {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [telephone, setTelephone] = useState("");
-  const [showLogo, setShowLogo] = useState(true); // ควบคุมการแสดงผลของ LogoSection
+  const [showLogo, setShowLogo] = useState(true);
+  const [modalVisible, setModalVisible] = useState(false);
+  const [modalMessage, setModalMessage] = useState("");
 
-  const handleFocus = () => setShowLogo(false);
-  const handleTouchOutside = () => {
-    setShowLogo(true);
-    Keyboard.dismiss();
+  const checkForm = () => {
+    if (username && password && confirm && telephone) {
+      return password === confirm;
+    }
+    return false;
   };
 
-  async function RegisterSubmit() {
+  const RegisterSubmit = async () => {
+    if (!username || !password || !confirm || !telephone) {
+      setModalMessage("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+      setModalVisible(true);
+      return;
+    }
+    if (password !== confirm) {
+      setModalMessage("รหัสผ่านไม่ตรงกัน");
+      setModalVisible(true);
+      return;
+    }
     const response = await fetch("http://10.0.2.2:3000/api/register", {
       method: "POST",
       headers: {
@@ -32,10 +45,9 @@ const ResisterScreen = ({ navigation }) => {
     });
     const data = await response.json();
     console.log(data);
-  }
+  };
 
   return (
-    <TouchableWithoutFeedback onPress={handleTouchOutside}>
     <View style={styles.container}>
       {showLogo && <LogoSection />}
       <View style={styles.background1}></View>
@@ -50,7 +62,6 @@ const ResisterScreen = ({ navigation }) => {
           placeholder="USERNAME"
           placeholderTextColor="#C0C0C0"
           onChangeText={setUsername}
-          onFocus={handleTouchOutside} // ซ่อน LogoSection
         />
       </View>
 
@@ -61,9 +72,7 @@ const ResisterScreen = ({ navigation }) => {
           style={styles.input}
           placeholder="PASSWORD"
           placeholderTextColor="#C0C0C0"
-          secureTextEntry
           onChangeText={setPassword}
-          onFocus={handleFocus} // ซ่อน LogoSection
         />
       </View>
 
@@ -74,13 +83,9 @@ const ResisterScreen = ({ navigation }) => {
           style={styles.input}
           placeholder="CONFIRM PASSWORD"
           placeholderTextColor="#C0C0C0"
-          secureTextEntry
           onChangeText={setConfirm}
-          onFocus={handleFocus} // ซ่อน LogoSection
-          
         />
       </View>
-
 
       {/* ช่องกรอก Telephone */}
       <View style={styles.inputContainer}>
@@ -89,24 +94,44 @@ const ResisterScreen = ({ navigation }) => {
           style={styles.input}
           placeholder="TELEPHONE"
           placeholderTextColor="#C0C0C0"
-          secureTextEntry
-          onChangeText={setConfirm}
-          onFocus={handleFocus} // ซ่อน LogoSection
-          
+          onChangeText={setTelephone}
         />
       </View>
 
       {/* ปุ่มลงทะเบียน */}
       <View style={styles.donthaveaccount1}>
-        <Button onPress={RegisterSubmit} title="Register" />
+        <Button
+          onPress={RegisterSubmit}
+          title="Register"
+          disabled={!checkForm()}
+        />
+      </View>
 
       {/* ลิงก์ไปหน้า Login */}
       <TouchableOpacity onPress={() => navigation.navigate('LoginScreen')}>
         <Text style={styles.donthaveaccount}>ALREADY HAVE AN ACCOUNT? LOGIN</Text>
       </TouchableOpacity>
-      </View>
+
+      {/* Modal pop-up สำหรับข้อความผิดพลาด */}
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalText}>{modalMessage}</Text>
+            <TouchableOpacity
+              style={styles.closeButton}
+              onPress={() => setModalVisible(false)}
+            >
+              <Text style={styles.closeButtonText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </View>
-    </TouchableWithoutFeedback>
   );
 };
 
@@ -122,8 +147,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#F875AA',
     marginBottom: 10,
-    
-    left:-100,
+    left: -100,
   },
   inputContainer: {
     flexDirection: 'row',
@@ -134,7 +158,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     marginVertical: 5,
     width: '80%',
-    height: '50',
+    height: 50,
     borderWidth: 1,
     marginBottom: 15,
     borderColor: '#D3D3D3',
@@ -150,7 +174,7 @@ const styles = StyleSheet.create({
   donthaveaccount1: {
     marginTop: -100,
     marginBottom: 50,
-    alignItems:'center',
+    alignItems: 'center',
   },
   donthaveaccount: {
     color: '#F875AA',
@@ -176,6 +200,32 @@ const styles = StyleSheet.create({
     bottom: 1,
     zIndex: -1,
     borderTopLeftRadius: 80,
+  },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  modalContainer: {
+    backgroundColor: 'white',
+    padding: 20,
+    borderRadius: 10,
+    width: '80%',
+    alignItems: 'center',
+  },
+  modalText: {
+    fontSize: 16,
+    marginBottom: 20,
+  },
+  closeButton: {
+    backgroundColor: '#F875AA',
+    padding: 10,
+    borderRadius: 5,
+  },
+  closeButtonText: {
+    color: 'white',
+    fontSize: 14,
   },
 });
 

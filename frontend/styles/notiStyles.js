@@ -3,59 +3,43 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'flex-start',
-    alignItems: 'center',
-    padding: 0,
+    justifyContent: 'flex-start', // ชิดด้านบน
+    alignItems: 'center',          // จัดกลางในแนวนอน
+    height:10,
   },
-  text: {
-    fontSize: 24,
+  scrollContainer: {
+    justifyContent: 'center',  // Center content vertically inside ScrollView (optional)
+    top: 180,
+    width:420,
+    backgroundColor: '#d0eded',
+    borderWidth: 2,            // ขนาดกรอบ
+    borderColor: 'blue',       // กำหนดสีฟ้าสำหรับกรอบ
+    padding: 10,               // เพิ่มพื้นที่ภายในกรอบ
+    borderRadius: 8,           // เพิ่มความมนให้กับมุมกรอบ
+  },
+  userImage: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    marginRight: 10,
+  },
+  notificationText: {
+    flex: 1,
+  },
+  message: {
+    fontSize: 16,
     fontWeight: 'bold',
   },
-  boxContainer: {
-    width: '100%',
-    height: 88.17,
-    backgroundColor: 'rgba(182, 201, 240, 0.15)',
-    borderBottomWidth: 1,
-    borderBottomColor: '#A7989E',
-    marginBottom: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
+  timestamp: {
+    fontSize: 12,
+    color: '#888',
   },
-  messageContainer: {
-    flexDirection: 'row', // จัดให้รูปภาพและข้อความอยู่ในแถวเดียวกัน
-    alignItems: 'center', // จัดให้รูปภาพและข้อความอยู่ในระดับเดียวกัน
-  },
-  profileImage: {
-    width: 48.04,  // ขนาดของรูปภาพ
-    height: 48.04,
-    borderRadius: 15, // ทำให้รูปภาพเป็นวงกลม
-    marginRight: 10, // ระยะห่างระหว่างรูปภาพและข้อความ
-  },
-  username: {
-    color: '#98B9ED',
+  noNotifications: {
     fontSize: 16,
-    fontFamily: 'Wendy One',
-    fontWeight: '400',
-    left: 11,
+    textAlign: 'center',
+    marginTop: 20,
+    color: '#888',
   },
-  time: {
-    color: '#98B9ED',
-    fontSize: 15,
-    fontFamily: 'Unica One',
-    fontWeight: '400',
-    wordWrap: 'break-word',
-    top: -10,
-    left : 70,
-  },
-  notificationBox: {
-    width: '100%',
-    padding: 10,
-    borderRadius: 5,
-    borderBottomWidth: 1,
-    borderBottomColor: '#A7989E',
-    marginBottom: 2,
-    top : 140,
-  }
 });
 
 export default styles;

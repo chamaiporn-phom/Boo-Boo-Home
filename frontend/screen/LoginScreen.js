@@ -57,7 +57,7 @@ const LoginScreen = ({ navigation }) => {
 
       {/* ช่องกรอก Password */}
       <View style={styles.inputContainer}>
-        <Icon name="lock" size={22} color="#C0C0C0" style={styles.icon} />
+        <Icon name="lock" size={29} color="#C0C0C0" style={styles.icon2} />
         <TextInput
           style={styles.input}
           placeholder="PASSWORD"
@@ -119,6 +119,10 @@ const styles = StyleSheet.create({
   },
   icon: {
     marginRight: 10,
+  },
+  icon2: {
+    marginRight: 12,
+    marginLeft: 2,
   },
   input: {
     flex: 1,
