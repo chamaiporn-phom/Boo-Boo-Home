@@ -1,14 +1,30 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, TextInput } from 'react-native';
-import { useNavigation } from '@react-navigation/native'; // นำเข้า useNavigation
+import { useNavigation } from '@react-navigation/native';
+import axios from 'axios';
 import styles from '../styles/poststyles';
 import { launchImageLibrary } from 'react-native-image-picker';
 import Header from '../components/Header';
 
 const Postscreen = () => {
-  const [status, setStatus] = useState(''); // เก็บข้อความที่ผู้ใช้พิมพ์
-  const [selectedImage, setSelectedImage] = useState(null); // เก็บภาพที่ผู้ใช้เลือก
-  const navigation = useNavigation(); // ใช้ navigation
+  const [status, setStatus] = useState('');
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [user, setUser] = useState(null);
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await axios.get('http://10.0.2.2:3000/api/getCurrentUser');
+        setUser(response.data);
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+        console.log(error.response ? error.response.data : 'No response data');
+      }
+    };
+
+    fetchUserData();
+  }, []);
 
   const handleImagePick = () => {
     launchImageLibrary(
@@ -17,8 +33,9 @@ const Postscreen = () => {
         quality: 1,
       },
       (response) => {
+        console.log(response);
         if (response.assets && response.assets.length > 0) {
-          setSelectedImage(response.assets[0].uri); // เก็บ URI ของภาพที่เลือก
+          setSelectedImage(response.assets[0].uri);
         } else {
           console.log('Image selection cancelled or failed');
         }
@@ -26,34 +43,41 @@ const Postscreen = () => {
     );
   };
 
-  // ข้อมูลโพสต์ที่ต้องการส่งไปยัง CommunityScreen
   const postData = {
-    username: "DEKMAI_D",
-    postText: status,
+    username: user ? user.username : '๊Username',
+    content: status,
     comments: 0,
     likes: 0,
+    image: selectedImage,
   };
 
-  const handlePostSubmit = () => {
-    // เมื่อโพสต์เสร็จแล้ว ให้ไปที่หน้า CommunityScreen
-    navigation.navigate('Community', { postData: postData });
+  const handlePostSubmit = async () => {
+    try {
+      const response = await axios.post('http://10.0.2.2:3000/api/createPosts', postData);
+      console.log('Post created successfully:', response.data);
+      navigation.navigate('Community', { postData: postData });
+    } catch (error) {
+      console.error('Error creating post:', error);
+      console.log(error.response ? error.response.data : 'No response data');
+    }
   };
 
   return (
     <View style={styles.container}>
-      {/* Header */}
-      <Header/>
+      <Header />
       <View style={styles.header}>
-        <Image style={styles.avatar} source={require('../assets/Admin profile.png')} />
+        <Image
+          style={styles.avatar}
+          source={user?.user_img ? { uri: user.user_img } : require('../assets/Admin profile.png')}
+        />
         <View style={styles.headerText}>
-          <Text style={styles.username}>JOPINWZA007</Text>
+          <Text style={styles.username}>{user?.username || 'JOPINWZA007'}</Text>
         </View>
         <TouchableOpacity style={styles.button} onPress={handlePostSubmit}>
           <Text style={styles.buttonText}>โพสต์</Text>
         </TouchableOpacity>
       </View>
 
-      {/* TextInput สำหรับข้อความ */}
       <TextInput
         style={styles.status}
         value={status}
@@ -72,7 +96,6 @@ const Postscreen = () => {
         </TouchableOpacity>
       </View>
 
-      {/* แสดงภาพที่เลือก */}
       {selectedImage && (
         <Image
           style={styles.selectedImage}

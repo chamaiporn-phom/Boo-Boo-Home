@@ -1,26 +1,66 @@
-import React from 'react';
-import { View, Text, Image, TouchableOpacity } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native'; // ใช้ useRoute เพื่อรับข้อมูลจาก Postscreen
+import React, { useEffect, useState } from 'react';
+import { View, Text, Image, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import axios from 'axios';
 import styles from '../styles/commuStyles';
 import Header from '../components/Header';
 import Blogcommu from '../components/BlogCommu';
 import Navbar from '../components/Navbar';
 
 const CommunityScreen = () => {
-  // ข้อมูลของโพสต์
   const navigation = useNavigation();
-  const route = useRoute(); // ใช้เพื่อดึงข้อมูลจาก Postscreen
+  const route = useRoute();
+  const [getallposts, setGetAllPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const { postData } = route.params || {}; // รับข้อมูลโพสต์จาก navigation
+  const handleGetAllPosts = async () => {
+    try {
+      const response = await axios.get('http://10.0.2.2:3000/api/getAllPosts');
+      setGetAllPosts(response.data.posts);
+      setLoading(false);
+    } catch (error) {
+      console.error(' Error fetching all posts:', error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    handleGetAllPosts();
+  }, []);
+
+  const handleCommentClick = (post_id, username) => {
+    console.log('Navigating to CommentScreen with:', { post_id, username });
+    navigation.navigate('Comment', { post_id, username });
+  };
+
+  const renderItem = ({ item }) => {
+    return (
+      <Blogcommu
+        post_id={item.post_id}
+        username={item.username_owner}
+        profileImage={item.user_img_owner ? { uri: item.user_img_owner } : require('../assets/Admin profile.png')}
+        postText={item.content}
+        postImage={item.post_img ? { uri: item.post_img } : null}
+        comments={item.comment_count}
+        likes={item.like_count}
+        statusLike={item.status_like}
+        onCommentClick={() => {
+          console.log('Clicked post id:', item.post_id);
+          handleCommentClick(item.post_id, item.username_owner);
+        }}
+      />
+    );
+  };
 
   return (
     <View style={styles.container}>
       <Header title={"ชุมชนคนรักสัตว์"} />
 
-      {/* ช่องป้อนข้อความ */}
       <TouchableOpacity
-        style={styles.postInputContainer}
-        onPress={() => navigation.navigate('Post')} // นำทางไปยังหน้า Post
+        style={[styles.postInputContainer, { zIndex: 1 }]}
+        onPress={() => {
+          navigation.navigate('Post');
+        }}
       >
         <Image source={require('../assets/Admin profile.png')} style={styles.profileImage} />
         <View style={styles.textInputWrapper}>
@@ -28,14 +68,13 @@ const CommunityScreen = () => {
         </View>
       </TouchableOpacity>
 
-      {/* บล็อกโพสต์ */}
-      {postData && (
-        <Blogcommu
-          username={postData.username}
-          profileImage={require('../assets/Admin profile.png')}
-          postText={postData.postText}
-          comments={postData.comments}
-          likes={postData.likes}
+      {loading ? (
+        <ActivityIndicator size="large" color="#0000ff" />
+      ) : (
+        <FlatList
+          data={getallposts}
+          keyExtractor={(item) => item.post_id?.toString() || Math.random().toString()}
+          renderItem={renderItem} 
         />
       )}
 
