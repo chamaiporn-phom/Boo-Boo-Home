@@ -561,6 +561,26 @@ paths:
         500:
           description: Internal server error
 
+  /api/cancelBooking:
+    post:
+      summary: Cancelled booking
+      tags:
+        - Booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                booking_id:
+                  type: integer
+      responses:
+        200:
+          description: Cancelled booking!
+        500:
+          description: Internal server error
+
   /api/getBookingHistory:
     get:
       summary: Get Booking History

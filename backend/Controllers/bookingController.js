@@ -38,7 +38,7 @@ const createBooking = async (req, res) => {
         }
         // console.log(pettaxi_info);
 
-        const status = 0;
+        const status = 'pending';
         const formattedDate = new Date(date).toISOString().split('T')[0]; 
         const totalCost = Math.floor(totalPrice);
 
@@ -106,7 +106,7 @@ const confirmBooking = async (req, res) => {
     const { booking_id } = req.body;
 
     try {
-        const updatedBooking = await bookingModel.updateBookingStatus(booking_id, 1);
+        const updatedBooking = await bookingModel.updateBookingStatus(booking_id, 'comfirmed');
         const bookDetail = await bookingModel.getBookingById(booking_id)
         const petDetail = await petModel.getPetInfo(bookDetail.pet_id)
 
@@ -118,6 +118,29 @@ const confirmBooking = async (req, res) => {
         await notificationModel.createNotification(bookDetail.user_id, message, bookDetail.user_id)
 
         res.status(200).json({ message: "Booking confirmed successfully!", updatedBooking });
+
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// CANCELED BOOKING
+const cancelBooking = async (req, res) => {
+    const { booking_id } = req.body;
+
+    try {
+        const updatedBooking = await bookingModel.updateBookingStatus(booking_id, 'cancelled');
+        const bookDetail = await bookingModel.getBookingById(booking_id);
+        const petDetail = await petModel.getPetInfo(bookDetail.pet_id);
+
+        if (!updatedBooking) {
+            return res.status(404).json({ error: "Booking not found!" });
+        }
+
+        const message = `Your booking for ${petDetail.name} has been canceled.`;
+        await notificationModel.createNotification(bookDetail.user_id, message, bookDetail.user_id);
+
+        res.status(200).json({ message: "Booking canceled successfully!", updatedBooking });
 
     } catch (error) {
         res.status(500).json({ error: error.message });
@@ -230,6 +253,7 @@ module.exports = {
     createBooking,
     getBookingSummary,
     confirmBooking,
+    cancelBooking,
     getBookingHistory,
     getAllBooking,
     formatDate

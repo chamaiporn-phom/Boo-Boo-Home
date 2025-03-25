@@ -8,5 +8,6 @@ router.get('/getAllBooking', bookingController.getAllBooking);
 
 router.post('/createBooking', bookingController.createBooking);
 router.post('/confirm', bookingController.confirmBooking);
+router.post('/cancelBooking', bookingController.cancelBooking);
 
 module.exports = router;
