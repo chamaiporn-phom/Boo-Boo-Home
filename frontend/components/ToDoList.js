@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useContext} from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { PetContext } from '../screen/Reservation';
 import styles from '../styles/todolistStyles';
 
@@ -21,12 +21,14 @@ const ReservationList = ({ item, selectedService, setService, isTaxiService, isT
   };
   
   return (
-    <View style={[styles.list_box, selectedService === itemType(item) && styles.selected_box, isTimeService && styles.time_box]}>
-        <TouchableOpacity onPress={handleSelectService}>
+    <View>
+      <TouchableOpacity onPress={handleSelectService}>
+        <View style={[styles.list_box, selectedService === itemType(item) && styles.selected_box, isTimeService && styles.time_box]}>
+            <View style={[styles.checkboxStyle, selectedService === itemType(item) && styles.selected_Checkbox]}></View>
             <Text  style={[styles.list_text, selectedService === itemType(item) && styles.selected_text]}>{itemType(item)}</Text>
-        </TouchableOpacity>
+        </View>
+    </TouchableOpacity>
     </View>
-    
   );
 };
 

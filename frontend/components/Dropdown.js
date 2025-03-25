@@ -37,7 +37,7 @@ const Dropdown = ({}) => {
                   }}
                 placeholder="กรุณาเลือกสัตว์เลี้ยง"
                 style={styles.dropdown}
-                placeholderStyle={{color:"black", fontWeight: "normal"}}
+                placeholderStyle={{color:"#A7989E", fontWeight: "normal"}}
                 dropDownContainerStyle= {styles.dropDownContainer}
                 arrowIconStyle={styles.arrowIconStyle}
                 textStyle={styles.textStyle}

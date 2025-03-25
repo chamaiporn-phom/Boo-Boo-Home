@@ -24,7 +24,7 @@ const Datepicker = ({}) => {
             <TouchableOpacity onPress={() => setOpen(true)}>
                 <View style={[styles.listcontainer, date && styles.selected_box]}>
                 <Text style={[styles.list_text, date && styles.selected_text]}>
-                    {date === null && 'วันเวลาที่ต้องการ'}
+                    {date === null && 'เลือกวันที่ต้องการ'}
                     {date && date}
                 </Text>
                 </View>

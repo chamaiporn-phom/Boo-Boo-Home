@@ -8,16 +8,10 @@ const styles = StyleSheet.create({
     },
 
     box:{
-        width: 380,
-        height: 250,
+        width: 400,
+        height: 600,
         alignSelf: 'center',
         marginTop: 60,
-        backgroundColor: "#FFF6F6",
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 10 },
-        shadowOpacity: 0.25,
-        shadowRadius: 8,
-        elevation: 5,
         borderRadius: 10
     },
 
@@ -29,19 +23,15 @@ const styles = StyleSheet.create({
         color: '#005792'
     },
 
-    size_box: {
-        width: 230,
-        height: 25,
+    box_info: {
+        marginTop: 10,
+    },
+
+    button_box: {
         alignSelf: 'center',
         ustifyContent: 'center',
         alignItems: 'center',
-        marginTop: 45,
-        backgroundColor: '#E9F1FF', 
-    },
-
-    size_info: {
-        fontWeight:'medium',
-        color: '#005792'
+        marginTop: 60,
     },
 
     button_container: {
@@ -50,17 +40,29 @@ const styles = StyleSheet.create({
         flexDirection:'row',
         marginHorizontal:35
     },
-    reservationResult: {
+
+    box_reservation: {
         marginTop:10,
-        justifyContent:'center',
+        justifyContent:'space-around',
+        alignItems: 'center',
         flexDirection:'row',
         flexWrap:'wrap',
         alignItems:'center'
     },
-    reservationDetail:{
-        alignItems:'center',
-        marginTop:20,
-        marginHorizontal:20
+    box_reservation_detail:{
+        width: 380,
+        height: 40,
+        alignSelf:'center',
+        justifyContent:'flex-start',
+        flexDirection:'row',
+        backgroundColor:'#FAE5EA',
+        borderRadius: 5
+    },
+
+    box_text:{
+        fontSize:18,
+        fontWeight:'bold',
+        color: '#F875AA',
     }
 });
   

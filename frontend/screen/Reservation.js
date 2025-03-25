@@ -6,7 +6,8 @@ import Dropdown from '../components/Dropdown';
 import NextButton from '../components/NextButton';
 import ReservationList from '../components/ToDoList';
 import Datepicker from '../components/DatePicker';
-import {ModalInfo, ModalSuccess} from '../components/ModalInfo';
+import ImageList from '../components/ImageSelect';
+import {ModalInfo, ModalLoading, ModalSuccess} from '../components/ModalInfo';
 import styles from '../styles/ReservationStyles';
 import { FlatList } from 'react-native-gesture-handler';
 
@@ -25,10 +26,11 @@ const ReservationScreen = () => {
   const [payment, setPayment]= useState(null);
   const [modalVisibleFirst, setModalVisibleFirst] = useState(false);
   const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
+  const [modalVisibleThird, setModalVisibleThird] = useState(false);
   const [memory, setMemory]= useState(null);
 
   const [allInfo, setAllInfo] = useState(
-    {pet_id:null,service_name:null,pet_taxi:null,date:null,time:null});
+    {pet_id:null, service_name:null, pet_taxi:null, date:null, time:null, payment:null});
 
   const serviceList =[
     {key:1, name: 'อาบน้ำ', price:27, status:'อาบน้ำ' },
@@ -69,11 +71,14 @@ const ReservationScreen = () => {
   ];
 
   const paymentType = [
-    { key: 1, name: 'เงินสด' },
-    { key: 2, name: 'Promtpay' },
-    { key: 3, name: 'Credit card' },
-  ]
-
+    { key: 1, name: 'Cash', image: require('../assets/Cash.png') },
+    { key: 2, name: 'Promtpay', image: require('../assets/Promtpay.png') },
+    { key: 3, name: 'Paypal', image: require('../assets/Paypal.png') },
+    { key: 4, name: 'SCB', image: require('../assets/SCB.png') },
+    { key: 5, name: 'KTB', image: require('../assets/KTB.png') },
+    { key: 6, name: 'Kplus', image: require('../assets/Kplus.png') },
+  ];
+  
   const getFilteredServiceTime = () => {
     if (size === 'XS' || size === 'S') return serviceTime.slice(0, 8);
     if (size === 'M' || size === 'L') return serviceTime.slice(8, 14);
@@ -108,15 +113,35 @@ const ReservationScreen = () => {
           time: reservationInfo.time
         }));
       }
-      else if (reservationInfo.payment === 'Promtpay'){
-        setModalVisibleFirst(true);
-        setTimeout(() => {
-          insertReservationInfo();
-          setModalVisibleFirst(false);
+      else if (reservationInfo.payment){
+        console.log("Pass 4")
+        if (reservationInfo.payment === 'Promtpay'){
+          setModalVisibleFirst(true);
           setTimeout(() => {
-            setModalVisibleSecond(true);
-          }, 500); // รอให้ ModalInfo ปิดสนิทก่อน
-        }, 2000);
+            insertReservationInfo();
+            setModalVisibleFirst(false);
+            setTimeout(() => {
+              setModalVisibleSecond(true);
+            }, 1000); // รอให้ ModalInfo ปิดสนิทก่อน
+          }, 2000);
+        }
+        else if (reservationInfo.payment === 'Cash'){
+          setModalVisibleSecond(true);
+        }
+        else{
+          setModalVisibleThird(true);
+          setTimeout(() => {
+            insertReservationInfo();
+            setModalVisibleThird(false);
+            setTimeout(() => {
+              setModalVisibleSecond(true);
+            }, 1000); // รอให้ ModalInfo ปิดสนิทก่อน
+          }, 2000);
+        }
+        setAllInfo((prevInfo) => ({
+          ...prevInfo,
+          payment: reservationInfo.payment,
+        }));
       }
     }
     setMemory(null);
@@ -200,12 +225,20 @@ const ReservationScreen = () => {
 
     {step === 1 && (
       <View style={styles.box}>
-        <Text style={styles.box_header}>ข้อมูลสัตว์เลี้ยง</Text>
 
-        <PetContext.Provider value={{pet, setSelectedPet}}>
-          <Dropdown/>
-        </PetContext.Provider>
-        
+        <Text style={styles.box_header}>ข้อมูลสัตว์เลี้ยง :</Text>
+        <View style={styles.box_info}>
+          <PetContext.Provider value={{pet, setSelectedPet}}>
+            <Dropdown/>
+          </PetContext.Provider>
+        </View>
+        <View style={styles.button_box}>
+          <PetContext.Provider value={{pet, setSelectedPet}}>
+          <NextButton memory={memory} step={step} setStep={setStep} title="เพิ่มสัตว์เลี้ยง" insertReservationInfo={insertReservationInfo}/>
+          </PetContext.Provider>
+        </View>
+
+        {/*
         <View style={styles.size_box}>
           {pet && (
             <>
@@ -213,26 +246,31 @@ const ReservationScreen = () => {
             </>
           )}
         </View>
+        */}
       </View>
     )}
 
     {step === 2 && (
-        <View style={[styles.box, { height: 320 }]}>
-          <Text style={styles.box_header}>เลือกบริการที่ต้องการ</Text>
-          <FlatList
-            data={serviceList}
-            renderItem={({item})=>(
-              <ReservationList 
-              item={item}
-              selectedService={service}
-              setService={setService}
-              isTaxiService={false}
-              isTimeService={false}
-              />)}
-            keyExtractor={(item) => item.key.toString()}
-            />
+        <View style={styles.box}>
+
+          <Text style={styles.box_header}>เลือกบริการที่ต้องการ :</Text>
+          <View style={[styles.box_info, {marginBottom:20}]}>
+            <FlatList
+              data={serviceList}
+              renderItem={({item})=>(
+                <ReservationList 
+                item={item}
+                selectedService={service}
+                setService={setService}
+                isTaxiService={false}
+                isTimeService={false}
+                />)}
+              keyExtractor={(item) => item.key.toString()}
+              />
+          </View>
+
           <Text style={styles.box_header}>เลือกบริการ TAXI: </Text>
-          <View>
+          <View style={styles.box_info}>
             <FlatList
               data={serviceListTaxi} 
               renderItem={({ item }) => (
@@ -246,17 +284,23 @@ const ReservationScreen = () => {
               keyExtractor={(item) => item.key.toString()}
             />
           </View>
+
         </View>
 
     )}
 
       {step === 3 && (
-        <View style={[styles.box, {height:320}]}>
-          <Text style={styles.box_header}>เลือกวันที่</Text>
-          <PetContext.Provider value={{date, setDate}}>
-            <Datepicker/>
-          </PetContext.Provider>
-          <Text style={[styles.box_header, {marginTop:80}]}>เลือกช่วงเวลา: </Text>
+        <View style={styles.box}>
+
+          <Text style={styles.box_header}>เลือกวันที่ :</Text>
+          <View style={[styles.box_info, {marginBottom:20}]}>
+            <PetContext.Provider value={{date, setDate}}>
+              <Datepicker/>
+            </PetContext.Provider>
+          </View>
+
+          <Text style={[styles.box_header, {marginTop:80}]}>เลือกช่วงเวลา :</Text>
+          <View style={[styles.box_info, {marginBottom:20}]}>
             <FlatList
               data={getFilteredServiceTime()}
               renderItem={({item})=>(
@@ -268,73 +312,102 @@ const ReservationScreen = () => {
                 isTimeService={true}
                 />)}
               keyExtractor={(item) => item.key.toString()}
-              contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap' }} 
+              contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }} 
               />
+          </View>
             
         </View>
     
       )}
       {step === 4 && (
-        <View style={[styles.box, {height:320}]}>
-          <Text style={styles.box_header}>ยืนยันข้อมูลการจอง</Text>
-          <View style={[styles.reservationDetail,{marginTop:10}]}>
-            <Text style={[styles.size_info, {fontSize:16}]}>บริการ: {allInfo.service_name}</Text>
+        <View style={styles.box}>
+
+          <Text style={styles.box_header}>ยืนยันข้อมูลการจอง :</Text>
+          <View style={[styles.box_info, {marginBottom:20}]}>
+            <View style={[styles.box_reservation_detail,{borderStartEndRadius:0,borderEndEndRadius:0}]}>
+              <Text style={[styles.box_header, {marginLeft: 48}]}>บริการ : <Text style={styles.box_text}>{allInfo.service_name}</Text>
+              </Text>
+            </View>
+            <View style={[styles.box_reservation_detail,{borderStartStartRadius:0,borderEndStartRadius:0,backgroundColor: '#DFECFF'}]}>
+            <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.taxiService === true ? "รับ" : "ไม่รับ"}</Text>
+              </Text>
+            </View>
           </View>
-            <View style={[styles.reservationDetail,{marginTop:0}]}>
-              <Text style={[styles.size_info, {fontSize:16}]}>บริการ Taxi:
-                {allInfo.taxiService === true ? "รับ" : "ไม่รับ"}
-            </Text>
-          </View>
-          <View style={styles.reservationResult}>
-            <View style={styles.reservationDetail}>
-              <Image 
+
+          <View style={styles.box_reservation}>
+            <View style={[{alignItems:'center'}]}>
+            <Image style={[{width:60, height:60}]} 
                 source={require('./../assets/solar_calendar-bold.png')} 
               />
-              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.date}</Text>
+              <Text style={[styles.box_header,{fontSize:16}]}>{allInfo.date}</Text>
             </View>
-            <View style={styles.reservationDetail}>
-              <Image 
+
+            <View style={[{alignItems:'center'}]}>
+            <Image style={[{width:60, height:60}]}
                 source={require('./../assets/tabler_clock-filled.png')} 
               />
-              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.time}</Text>
+              <Text style={[styles.box_header,{alignSelf:'center',fontSize:16}]}>{allInfo.time}</Text>
             </View>
-          </View>
-          <View style={styles.reservationDetail}>
-              <Image 
+
+            <View style={[{alignItems:'center'}]}>
+              <Image style={[{width:60, height:60}]}
                 source={require('./../assets/symbols_pets.png')} 
               />
-              <Text style={[styles.size_info, {fontSize:16}]}>{allInfo.pet_id}</Text>
+              <Text style={[styles.box_header,{alignSelf:'center',fontSize:16}]}>{allInfo.pet_id}</Text>
             </View>
+          </View>
+
         </View>
+
+  
     
       )}
       {step >= 5 && (
-        <View style={[styles.box, {height:400}]}>
-          <Text style={styles.box_header}>รายละเอียดค่าใช้จ่าย</Text>
-          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ: {allInfo.service_name} {price.service} บาท</Text>
-          <Text style={[styles.size_info, {fontSize:16}, {margin:10}, {marginBottom:0}]}>บริการ Taxi:{allInfo.pet_taxi ? `รับ: ${price.taxi} บาท` : "ไม่รับ"}</Text>
-          <Text style={styles.box_header}>เลือกประเภทการจ่ายเงิน</Text>
-          <FlatList
-            data={paymentType}
-            renderItem={({item})=>(
-              <ReservationList 
-              item={item}
-              selectedService={payment}
-              setService={setPayment}
-              isTaxiService={false}
-              isTimeService={false}
-              />)}
-            keyExtractor={(item) => item.key.toString()}
-            />
-            <Text style={[styles.box_header, { fontSize: 20, alignSelf: 'center', marginBottom: 20 }]}>ยอดรวม: {`${price.service + price.taxi} บาท`}</Text>
+        <View style={styles.box}>
+          <Text style={styles.box_header}>รายละเอียดค่าใช้จ่าย :</Text>
+          <View style={[styles.box_info, {marginBottom:20}]}>
+
+            <View style={[styles.box_reservation_detail,{borderStartEndRadius:0,borderEndEndRadius:0, borderBottomColor:'white', borderBottomWidth: 2}]}>
+              <Text style={[styles.box_header, {marginLeft: 48}]}>บริการ : <Text style={styles.box_text}>{allInfo.service_name} {price.service} บาท</Text>
+              </Text>
+            </View>
+
+            <View style={[styles.box_reservation_detail,{borderRadius: 0, borderBottomColor:'white', borderBottomWidth: 2}]}>
+              <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.pet_taxi ? `รับ: ${price.taxi} บาท` : "ไม่รับ"}</Text>
+              </Text>
+            </View>
+
+            <View style={[styles.box_reservation_detail,{borderStartStartRadius:0,borderEndStartRadius:0, justifyContent:'center', backgroundColor: '#DFECFF'}]}>
+              <Text style={[styles.box_header]}>ยอดรวม: {`${price.service + price.taxi} บาท`}</Text>
+            </View>
+
+          </View>
+
+          <Text style={styles.box_header}>เลือกประเภทการจ่ายเงิน :</Text>
+          <View style={styles.box_info}>
+            <FlatList
+              data={paymentType}
+              renderItem={({item})=>(
+                <ImageList
+                item={item}
+                selectedService={payment}
+                setService={setPayment}
+                isTaxiService={false}
+                isTimeService={false}
+                />)}
+              keyExtractor={(item) => item.key.toString()}
+              contentContainerStyle={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }} 
+              />
+            </View>
         </View>
       )}
       <View style={[styles.button_container, { justifyContent: step === 1 ? 'flex-end' : 'space-between' } ]}>
           <PetContext.Provider value={{reservationInfo, setInfo}}>
           {step !== 1 && (<NextButton memory={memory} step={step} setStep={setStep} title="ย้อนกลับ" />)}
-            <NextButton memory={memory} step={step} setStep={setStep} title="ถัดไป" insertReservationInfo={insertReservationInfo}/>
+            <NextButton memory={memory} step={step} setStep={setStep} title={step === 5 ? "ยืนยัน" : "ถัดไป"} insertReservationInfo={insertReservationInfo}/>
           </PetContext.Provider>
       </View>
+
       <ModalInfo
         visible={modalVisibleFirst} 
         onClose={() => setModalVisibleFirst(false)} 
@@ -346,7 +419,21 @@ const ReservationScreen = () => {
 
       <ModalSuccess
         visible={modalVisibleSecond} 
+        onClose={() => setModalVisibleSecond(false)} 
+        onConfirm={() => {
+          insertReservationInfo();
+          setModalVisibleSecond(false);
+        }} 
       />
+
+      <ModalLoading
+        visible={modalVisibleThird} 
+        onClose={() => setModalVisiblemodalVisibleThird(false)} 
+        onConfirm={() => {
+          insertReservationInfo();
+          setModalVisiblemodalVisibleThird(false);
+        }} 
+      /> 
 
     </View>
   );

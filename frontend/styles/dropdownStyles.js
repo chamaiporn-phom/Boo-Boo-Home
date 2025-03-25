@@ -7,7 +7,7 @@ const styles = StyleSheet.create({
     height: 10,
     marginTop:10,
     alignSelf: 'center',
-    backgroundColor: "#E9F1FF",
+    backgroundColor: "#FAE5EA",
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.25,
@@ -19,8 +19,8 @@ const styles = StyleSheet.create({
 
   textStyle: {
     fontSize: 15,
-    fontWeight: 'bold',
-    color: "#F875AA"
+    fontWeight: 'medium',
+    color: "#005792"
   },
 
   arrowIconStyle: {
@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: 230,
     height:150,
-    backgroundColor: "#E9F1FF", // สีเดียวกับกล่องข้อความ
+    backgroundColor: "#FAE5EA", // สีเดียวกับกล่องข้อความ
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.25,

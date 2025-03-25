@@ -8,7 +8,7 @@ const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => {
     const {reservationInfo, setInfo} = useContext(PetContext);
     const [nextBt, setNextBt] = useState(true); 
     const handleButtonPress = () => {
-        if(title == "ถัดไป" && memory){
+        if(title == "ถัดไป" || title == "ยืนยัน"  && memory){
             setStep(step+1)
             setInfo(memory)
             insertReservationInfo(memory)

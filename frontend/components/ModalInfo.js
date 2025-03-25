@@ -5,9 +5,6 @@ import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/modalinfoStyles';
 
 const ModalInfo = ({visible, onClose}) => {
-
-    
-
     return(
     <Modal visible={visible} transparent animationType="slide">
       <View style={styles.modalBackground}>
@@ -27,6 +24,23 @@ const ModalInfo = ({visible, onClose}) => {
       </View>
     </Modal>
     );
+};
+
+const ModalLoading = ({visible, onClose}) => {
+  return(
+  <Modal visible={visible} transparent animationType="slide">
+    <View style={styles.modalBackground}>
+      <View style={[styles.modalContainer]}>
+        <Text style={styles.modalTitle}>กรุณารอการดำเนินการซักครู่..</Text>
+        <View style={styles.buttonRow}>
+          <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
+            <Text style={styles.buttonText}>ยกเลิก</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
+  </Modal>
+  );
 };
 
 const ModalSuccess = ({ visible, onClose }) => {
@@ -53,4 +67,4 @@ const ModalSuccess = ({ visible, onClose }) => {
     );
 };
 
-export {ModalInfo, ModalSuccess};
+export {ModalInfo, ModalSuccess, ModalLoading};

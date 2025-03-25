@@ -3,13 +3,13 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
 
     listcontainer: {
-        width: 295,
-        height: 25,
+        width: 380,
+        height: 40,
         alignSelf:'center',
         justifyContent:'center',
         marginTop: 10,
-        backgroundColor:'#E9F1FF',
-        borderRadius:'5'
+        backgroundColor:'#FAE5EA',
+        borderRadius:5
     },
 
     list_text: {
@@ -20,12 +20,13 @@ const styles = StyleSheet.create({
     },
 
     selected_box: {
-        backgroundColor:'#005792',
-        borderRadius:'5'
+        backgroundColor:'#B8DFF8',
+        borderRadius:5
     },
 
     selected_text: {
-        color: '#E9F1FF'
+        fontWeight:'bold',
+        color: '#005792'
     },
 
     taxi_box: {
