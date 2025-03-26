@@ -4,7 +4,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import Header from '../components/Header';
 import StepIndicator from '../components/Reservation_Steps';
 import Dropdown from '../components/Dropdown';
-import NextButton from '../components/NextButton';
+import {NextButton, AddPetButton} from '../components/NextButton';
 import ReservationList from '../components/ToDoList';
 import Datepicker from '../components/DatePicker';
 import ImageList from '../components/ImageSelect';
@@ -76,7 +76,8 @@ const ReservationScreen = () => {
     //ฝากเลี้ยง
     {key: 18, name: "1 วัน"},
     {key: 19, name: "2 วัน"},
-    {key: 20, name: "3 วัน"}
+    {key: 20, name: "3 วัน"},
+    {key: 20, name: "4 วัน"}
   ];
 
   const paymentType = [
@@ -249,7 +250,7 @@ const ReservationScreen = () => {
         </View>
         <View style={styles.button_box}>
           <PetContext.Provider value={{pet, setSelectedPet}}>
-          <NextButton memory={memory} step={step} setStep={setStep} title="เพิ่มสัตว์เลี้ยง" insertReservationInfo={insertReservationInfo}/>
+          <AddPetButton title="เพิ่มสัตว์เลี้ยง"/>
           </PetContext.Provider>
         </View>
       </View>

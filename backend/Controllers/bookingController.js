@@ -30,6 +30,7 @@ const createBooking = async (req, res) => {
             if (service_name === 'ฝากเลี้ยง'){
                 
                 const days = parseInt(time.match(/\d+/), 10) || 0;
+                console.log("Days:",days)
 
                 if (days > 0) {
                     totalPrice += service_info.price * days;
