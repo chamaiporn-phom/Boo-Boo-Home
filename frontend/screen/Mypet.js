@@ -15,12 +15,11 @@ const Mypet = () => {
   useEffect(() => {
     fetchPets();
 
-    // รีเฟรชหน้าเมื่อกลับมาที่หน้า Mypet
     const unsubscribe = navigation.addListener('focus', () => {
-      fetchPets(); // เมื่อหน้า Mypet โฟกัส จะทำการดึงข้อมูลสัตว์เลี้ยงใหม่
+      fetchPets();
     });
 
-    return unsubscribe; // ลบการฟังเมื่อออกจากหน้า
+    return unsubscribe;
   }, [navigation]);
 
   const fetchPets = async () => {
@@ -28,7 +27,7 @@ const Mypet = () => {
     try {
       const response = await fetch('http://10.0.2.2:3000/api/getPetOfUser');
       const data = await response.json();
-      setPets(data.petProfiles); // ตั้งค่า pets ใหม่
+      setPets(data.petProfiles);
       setLoading(false);
     } catch (error) {
 
@@ -50,7 +49,7 @@ const Mypet = () => {
           style={styles.petImage} 
         />
         <View style={styles.petDetails}>
-          <Text style={styles.petName}>{item.name}</Text>
+          <Text style={styles.petName}>&#129460; {item.name}</Text>
           <Text>Sex: {item.sex}</Text>
           <Text>Age: {item.age}</Text>
           <Text>Weight: {item.weight} kg</Text>
@@ -110,12 +109,13 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     borderRadius: 10,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
+    shadowOffset: { width: 4, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 5,
     elevation: 3,
     position: 'relative',
     zIndex:1,
+    backgroundColor: '#FFF6F6',
   },
   flatListContent: {
     paddingTop: 150,
@@ -129,19 +129,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  imageContainer: {
+    width: 115,
+    height: 115,
+    borderRadius: 54,
+    borderWidth: 3,
+    borderColor: '#FF69B4',
+    backgroundColor: '#fff',
+    padding: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   petImage: {
     width: 100,
     height: 100,
-    borderRadius: 10,
-    marginRight: 10,
+    borderRadius: 50,
   },
   petDetails: {
     flex: 1,
+    paddingLeft: 20,
+    color: '#A7989E',
   },
   petName: {
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 5,
+    color: '#98B9ED',
   },
   editIcon: {
     position: 'absolute',

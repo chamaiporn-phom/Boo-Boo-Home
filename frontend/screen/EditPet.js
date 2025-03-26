@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, Text, TouchableOpacity, Image } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import axios from 'axios'; // นำเข้า axios
+import axios from 'axios';
 import SaveButton from '../components/SaveButton';
-import PetInfoBox from '../components/PetInfoBox';  // Import PetInfoBox
+import PetInfoBox from '../components/PetInfoBox';
 import { Ionicons } from '@expo/vector-icons';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
 
 const EditPet = ({ route }) => {
   const navigation = useNavigation();
-  const { pet_id } = route.params; // รับ pet_id จาก navigation params
+  const { pet_id } = route.params;
 
   const [petData, setPetData] = useState({
     name: "",
@@ -49,11 +49,10 @@ const EditPet = ({ route }) => {
     console.log("Updated petData:", { ...petData, [field]: value });
   };
 
-  // ฟังก์ชันสำหรับบันทึกข้อมูล
   const handleSave = async () => {
     const formattedPetData = {
       ...petData,
-      sex: petData.gender, // เปลี่ยน gender -> sex
+      sex: petData.gender,
     };
   
     console.log("Data before update:", formattedPetData);
@@ -62,6 +61,7 @@ const EditPet = ({ route }) => {
       const response = await axios.put(`http://10.0.2.2:3000/api/updatePetInfo/${pet_id}`, formattedPetData);
       console.log("Pet data updated successfully:", response.data);
       alert("ข้อมูลสัตว์เลี้ยงได้รับการอัพเดตแล้ว");
+      navigation.goBack();
     } catch (error) {
       alert("เกิดข้อผิดพลาดในการอัพเดตข้อมูลสัตว์เลี้ยง");
     }
@@ -71,30 +71,14 @@ const EditPet = ({ route }) => {
     <View style={styles.container}>
       <Header />
 
-      <View>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
-        </TouchableOpacity>
-      </View>
-
-      {/* แสดงภาพสัตว์เลี้ยง */}
-      {petData.pet_img ? (
-        <Image
-            source={{ uri: petData.pet_img }} // ใช้ petData.pet_img เป็น URL ของภาพ
-            style={styles.petImage}
-        />
-      ) : (
-        <Image
-            source={require('../assets/Taohu.png')} // ใช้ภาพ Taohu.png เมื่อไม่มี URL
-            style={styles.petImage}
-        />
-      )}
-
-      {/* ใช้ PetInfoBox */}
-      <PetInfoBox petData={petData} handleInputChange={handleInputChange} />
-
-      {/* ปุ่มบันทึกข้อมูล */}
-      <SaveButton onPress={handleSave} />
+      <PetInfoBox 
+        petData={petData} 
+        handleInputChange={handleInputChange} 
+        textStyle={styles.petInfoText}
+        containerStyle={styles.petInfoBoxContainer}
+        petImage={petData.pet_img}
+      />
+      <SaveButton onPress={handleSave} style={styles.saveButton} />
 
       <Navbar />
     </View>
@@ -105,25 +89,37 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: '#F8F9FA',
   },
-  backButton: {
-    position: 'absolute',
-    left: 20,
-    bottom: 15,
+  petInfoBoxContainer: {
+    width: '90%',
+    backgroundColor: '#FFF6F6',
+    borderRadius: 15,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 5,
+    elevation: 3,
+    alignItems: 'center',
   },
-  petImage: {
-    width: 100, // กำหนดขนาดของภาพ
-    height: 100, // กำหนดขนาดของภาพ
-    borderRadius: 10, // ทำมุมภาพให้โค้ง
-    top:170,
-    zIndex: 1,
-    marginBottom:-80,
+  petInfoText: {
+    color: '#333',
+    fontSize: 16,
+    fontWeight: '500',
   },
-  headerText: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    fontWeight: 'bold',
+  saveButton: {
+    marginTop: 20,
+    marginBottom: 80,
+    backgroundColor: '#FF69B4',
+    borderRadius: 25,
+    paddingVertical: 15,
+    paddingHorizontal: 40,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 5,
   },
 });
 
