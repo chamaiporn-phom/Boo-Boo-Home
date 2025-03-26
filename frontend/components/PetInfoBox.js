@@ -63,7 +63,7 @@ const PetInfoBox = ({ petData, handleInputChange, containerStyle, petImage }) =>
 
 const styles = StyleSheet.create({
   card: {
-    top: 70,
+    top: 140,
     width: 360,
     height: 470,
     padding: 20,

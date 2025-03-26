@@ -76,7 +76,7 @@ const EditPet = ({ route }) => {
         handleInputChange={handleInputChange} 
         textStyle={styles.petInfoText}
         containerStyle={styles.petInfoBoxContainer}
-        petImage={petData.pet_img} // ส่ง pet_img ไปยัง PetInfoBox
+        petImage={petData.pet_img}
       />
       <SaveButton onPress={handleSave} style={styles.saveButton} />
 
@@ -101,7 +101,6 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 5,
     elevation: 3,
-    marginTop: 100,
     alignItems: 'center',
   },
   petInfoText: {

@@ -16,19 +16,18 @@ const Savedetail = () => {
     gender: "",
     age: "",
     weight: "",
-    pet_img: null, // รองรับการอัปโหลดรูปภาพ
+    pet_img: null,
   });
 
   const handleInputChange = (field, value) => {
     setPetData({ ...petData, [field]: value });
   };
 
-  // ฟังก์ชันเปิด Image Picker
   const pickImage = async () => {
     let result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
-      aspect: [1, 1], // รูปเป็นสี่เหลี่ยมจัตุรัส
+      aspect: [1, 1],
       quality: 1,
     });
 
@@ -83,18 +82,19 @@ const Savedetail = () => {
         </TouchableOpacity>
       </View>
 
-      {/* ปุ่มอัปโหลดรูปภาพ */}
       <View style={styles.imageUploadContainer}>
-        <TouchableOpacity onPress={pickImage} style={styles.imagePickerButton}>
+        <View style={styles.imageWrapper}>
           {petData.pet_img ? (
             <Image source={{ uri: petData.pet_img.uri }} style={styles.petImage} />
           ) : (
-            <Ionicons name="add-circle" size={30} color="#007AFF" />
+            <View style={styles.placeholderImage} />
           )}
-        </TouchableOpacity>
+          <TouchableOpacity onPress={pickImage} style={styles.imagePickerButton}>
+            <Ionicons name="add-circle" size={30} color="#007AFF" />
+          </TouchableOpacity>
+        </View>
       </View>
 
-      {/* ใช้ PetInfoBox */}
       <PetInfoBox petData={petData} handleInputChange={handleInputChange} />
 
       <SaveButton onPress={handleSave} />
@@ -115,26 +115,23 @@ const styles = StyleSheet.create({
     bottom: 15,
   },
   imageUploadContainer: {
-    alignItems: 'center',
-    marginTop: -50, // ดันขึ้นให้ไปอยู่ตรงกลางด้านบนของกรอบชื่อ
-    top:240,
-    zIndex: 1
+    marginTop: -50,
+    top: 310,
+    width: '100%',
+    alignItems: 'flex-end',
+    paddingRight: 140,
+    zIndex: 1,
   },
-  imagePickerButton: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#FFF",
+  imageWrapper: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 5,
-    borderWidth: 2,
-    borderColor: "#FF4081",
   },
   petImage: {
     width: 76,
     height: 76,
     borderRadius: 38,
+    borderWidth: 2,
+    borderColor: "#FF4081",
   },
 });
 
