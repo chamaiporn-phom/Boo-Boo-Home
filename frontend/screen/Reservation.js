@@ -21,7 +21,8 @@ const ReservationScreen = () => {
   const [reservationInfo, setInfo] = useState();
   const [pet, setSelectedPet] = useState(null);
   const [size, setSize] = useState(null);
-  const [price, setPrice] = useState({service: null,taxi: null});
+  const [isFirstService, setFirstService] = useState(true);
+  const [isFirstDate, setFirstDate] = useState(true);
   const [service,setService] =useState(null);
   const [taxiService,setTaxiService] =useState(null);
   const [date,setDate]= useState(null);
@@ -196,24 +197,44 @@ const ReservationScreen = () => {
     setMemory(pet);
   }, [pet]);
 
+
   useEffect(() => {
-    if (service && taxiService) {
-      {
-        if (taxiService === 'เรียกรถมารับ'){
-          setMemory({service: service, taxi:true})
+    if (service && taxiService){
+        if (isFirstService){
+          if (taxiService === 'เรียกรถมารับ'){
+            setMemory({service: service, taxi:true})
+          }
+          else {
+            setMemory({service: service, taxi:false})
+          }
+          setFirstService(false);
         }
-        else {
-          setMemory({service: service, taxi:false})
+        else{
+          if (taxiService === 'เรียกรถมารับ') {
+            setMemory({ service: service, taxi: true });
+          } else {
+            setMemory({ service: service, taxi: false });
+          }
         }
       } 
-    }
-  }, [service && taxiService]);
+  }, [service, taxiService]);
+
+  // useEffect(() => {
+  //   if (time && date) {
+  //     setMemory({time: time, date:date})
+  //   }
+  // }, [time && date]);
 
   useEffect(() => {
     if (time && date) {
-      setMemory({time: time, date:date})
+      if (isFirstDate) {
+        setMemory({ time: time, date: date });
+        setFirstDate(false);
+      } else {
+        setMemory({ time: time, date: date });
+      }
     }
-  }, [time && date]);
+  }, [time, date]);
 
   useEffect(() => {
     if (payment) {

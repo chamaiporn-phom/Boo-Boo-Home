@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     },
 
     selected_box: {
-        backgroundColor:'#B8DFF8',
+        backgroundColor:'#DFECFF',
         borderRadius:5
     },
 

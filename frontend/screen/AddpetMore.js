@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text, TouchableOpacity, Alert } from 'react-native';
+import { View, StyleSheet, Text, TouchableOpacity, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import * as ImagePicker from 'expo-image-picker';
 import SaveButton from '../components/SaveButton';
-import PetInfoBox from '../components/PetInfoBox';  
+import PetInfoBox from '../components/PetInfoBox';
 import { Ionicons } from '@expo/vector-icons';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
@@ -15,11 +16,24 @@ const Savedetail = () => {
     gender: "",
     age: "",
     weight: "",
-    pet_img: null, // รองรับการอัปโหลดรูปภาพ
+    pet_img: null,
   });
 
   const handleInputChange = (field, value) => {
     setPetData({ ...petData, [field]: value });
+  };
+
+  const pickImage = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1,
+    });
+
+    if (!result.canceled) {
+      setPetData({ ...petData, pet_img: result.assets[0] });
+    }
   };
 
   const handleSave = async () => {
@@ -53,9 +67,7 @@ const Savedetail = () => {
 
       const result = await response.json();
       Alert.alert("บันทึกข้อมูลสำเร็จ!");
-      console.log("API Response:", result);
     } catch (error) {
-      console.error("Error:", error);
       Alert.alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
     }
   };
@@ -70,10 +82,22 @@ const Savedetail = () => {
         </TouchableOpacity>
       </View>
 
-      {/* ใช้ PetInfoBox */}
+      <View style={styles.imageUploadContainer}>
+        <View style={styles.imageWrapper}>
+          {petData.pet_img ? (
+            <Image source={{ uri: petData.pet_img.uri }} style={styles.petImage} />
+          ) : (
+            <View style={styles.placeholderImage} />
+          )}
+          <TouchableOpacity onPress={pickImage} style={styles.imagePickerButton}>
+            <Ionicons name="add-circle" size={30} color="#007AFF" />
+          </TouchableOpacity>
+        </View>
+      </View>
+
       <PetInfoBox petData={petData} handleInputChange={handleInputChange} />
 
-      <SaveButton onPress={handleSave} />  
+      <SaveButton onPress={handleSave} />
       <Navbar />
     </View>
   );
@@ -89,6 +113,25 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 20,
     bottom: 15,
+  },
+  imageUploadContainer: {
+    marginTop: -50,
+    top: 310,
+    width: '100%',
+    alignItems: 'flex-end',
+    paddingRight: 140,
+    zIndex: 1,
+  },
+  imageWrapper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  petImage: {
+    width: 76,
+    height: 76,
+    borderRadius: 38,
+    borderWidth: 2,
+    borderColor: "#FF4081",
   },
 });
 

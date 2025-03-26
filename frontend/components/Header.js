@@ -35,6 +35,7 @@ export default function Header() {
     EditProfile: 'แก้ไขข้อมูล',
     LogoutScreen : 'โปรไฟล์ของฉัน',
     Addpet:'เพิ่มข้อมูลสัตว์เลี้ยง',
+    AddpetMore:'เพิ่มข้อมูลสัตว์เลี้ยง',
     Notification : 'การแจ้งเตือน',
     Post : 'สร้างโพสต์',
     History : 'ประวัติการจอง',
@@ -43,6 +44,9 @@ export default function Header() {
     EditPet : 'แก้ไขข้อมูลสัตว์เลี้ยง'
   };
 
+
+
+  console.log(route.name);
   return (
     <View style={styles.headerContainer}>
       <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconContainer}>
