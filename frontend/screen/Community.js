@@ -6,6 +6,7 @@ import styles from '../styles/commuStyles';
 import Header from '../components/Header';
 import Blogcommu from '../components/BlogCommu';
 import Navbar from '../components/Navbar';
+import { Alert } from 'react-native';
 
 const CommunityScreen = () => {
   const navigation = useNavigation();
@@ -74,15 +75,19 @@ const CommunityScreen = () => {
       <TouchableOpacity
         style={[styles.postInputContainer, { zIndex: 1 }]}
         onPress={() => {
-          navigation.navigate('Post');
+          if (!user) {
+            Alert.alert("กรุณาเข้าสู่ระบบ", "กรุณา Login ก่อนที่จะโพสต์");
+          } else {
+            navigation.navigate('Post');
+          }
         }}
       >
         <Image 
-            style={styles.profileImage} 
-            source={user?.user_img
-              ? { uri: user.user_img }
-              : require('../assets/Admin profile.png')}
-          />
+          style={styles.profileImage} 
+          source={user?.user_img
+            ? { uri: user.user_img }
+            : require('../assets/Admin profile.png')}
+        />
         <View style={styles.textInputWrapper}>
           <Text style={styles.placeholderText}>แบ่งปันเรื่องราวของสัตว์เลี้ยงคุณได้ที่นี่..</Text>
         </View>
