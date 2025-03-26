@@ -19,6 +19,7 @@ import Postscreen from './screen/Post';
 import NotificationScreen from './screen/Notification';
 import HomeScreen from './screen/Home';
 import CommentScreen from './screen/comment';
+import EditPet from './screen/EditPet';
 
 const Stack = createStackNavigator();
 
@@ -109,6 +110,10 @@ const App = () => {
 
         <Stack.Screen name="Comment" 
         component={CommentScreen} 
+        options={{ headerShown: false }} />
+
+        <Stack.Screen name="EditPet" 
+        component={EditPet} 
         options={{ headerShown: false }} />
 
       </Stack.Navigator>

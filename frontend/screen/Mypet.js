@@ -31,7 +31,7 @@ const Mypet = () => {
       setPets(data.petProfiles); // ตั้งค่า pets ใหม่
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching pets:', error);
+
       setLoading(false);
     }
   };
@@ -59,7 +59,7 @@ const Mypet = () => {
       </View>
       <TouchableOpacity 
         style={styles.editIcon}
-        onPress={() => navigation.navigate('Addpet')}
+        onPress={() => navigation.navigate('EditPet', { pet_id: item.pet_id })}
       >
         <Icon name="edit" size={20} color="#000" />
       </TouchableOpacity>
@@ -68,7 +68,7 @@ const Mypet = () => {
 
   return (
     <View style={styles.container}>
-      <Header />
+      <Header style={styles.Header1} />
       
       {loading ? (
         <Text>Loading...</Text>
@@ -95,6 +95,9 @@ const Mypet = () => {
 };
 
 const styles = StyleSheet.create({
+  Header1:{
+    zIndex:2,
+  },
   container: {
     backgroundColor: '#f5f5f5',
     flex: 1,
@@ -112,13 +115,14 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     elevation: 3,
     position: 'relative',
+    zIndex:1,
   },
   flatListContent: {
     paddingTop: 150,
     paddingBottom: 20,
   },
   addPetButtonContainer: {
-    marginBottom: 50,
+    marginBottom: 100,
     alignItems: 'center',
   },
   petInfo: {

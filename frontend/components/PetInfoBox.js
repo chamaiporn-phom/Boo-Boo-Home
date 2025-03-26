@@ -27,13 +27,12 @@ const PetInfoBox = ({ petData, handleInputChange }) => {
       </View>
 
       <View style={styles.inputContainer}>
-        <Text style={styles.label}>อายุ:</Text>
-        <TextInput
-          style={styles.input}
-          value={petData.age}
-          keyboardType="numeric"
-          onChangeText={(text) => handleInputChange("age", text)}
-        />
+      <Text style={styles.label}>อายุ: </Text>
+      <TextInput
+        style={styles.input}
+        value={petData.age.toString()} // ตรวจสอบให้แน่ใจว่าแปลงเป็น string ถ้าจำเป็น
+        onChangeText={(value) => handleInputChange('age', value)}
+      />
       </View>
 
       <View style={styles.inputContainer}>
