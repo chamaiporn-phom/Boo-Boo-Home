@@ -13,7 +13,6 @@ const ProfileScreen = () => {
   const navigation = useNavigation();
   const route = useRoute();
 
-  // เก็บข้อมูลผู้ใช้
   const [userData, setUserData] = useState({
     user_id: 0,
     username: "",
@@ -24,13 +23,11 @@ const ProfileScreen = () => {
 
   const [loading, setLoading] = useState(true);
 
-  // ฟังก์ชันดึงข้อมูลผู้ใช้จาก API
   const fetchData = async () => {
     try {
       const response = await axios.get('http://10.0.2.2:3000/api/getCurrentUser');
       console.log('Response Data:', response.data);
 
-     
       setUserData({
         user_id: response.data.user_id,
         username: response.data.username,
@@ -38,11 +35,8 @@ const ProfileScreen = () => {
         sex: response.data.sex,
         user_img: response.data.user_img,
       });
-
-      setLoading(false);
     } catch (error) {
-      console.error('Error fetching user data:', error);
-      Alert.alert('Error', 'Failed to load user data.');
+    } finally {
       setLoading(false);
     }
   };
@@ -51,6 +45,15 @@ const ProfileScreen = () => {
     console.log('Fetching data...');
     fetchData();
   }, []);
+
+  useEffect(() => {
+    if (!loading && (!userData.user_id || userData.user_id === 0)) {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'LogoutScreen' }],
+      });
+    }
+  }, [loading, userData.user_id]);
 
   useEffect(() => {
     if (route.params?.updatedData) {
@@ -98,7 +101,6 @@ const ProfileScreen = () => {
           </TouchableOpacity>
 
           <ProfileImage imageUri={userData.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png'} />
-
 
           <View style={styles.ProfileText}>
             <ProfileText label="ชื่อผู้ใช้ " value={userData.username} />
