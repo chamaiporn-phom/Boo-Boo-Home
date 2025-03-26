@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, TouchableOpacity, ActivityIndicator, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/historyStyles';
 import Header from '../components/Header';
@@ -16,7 +16,9 @@ const HistoryScreen = () => {
       try {
         const response = await fetch('http://10.0.2.2:3000/api/getBookingHistory');
         const data = await response.json();
-        
+
+        console.log("API Response:", data);
+
         const formattedData = data.map((item, index) => ({
           name: item.pet_name,
           date: item.date,
@@ -25,7 +27,8 @@ const HistoryScreen = () => {
           service: item.service_name,
           taxi: item.pettaxi_name,
           price: item.total_price,
-          index: index % 2 
+          booking_id: item.booking_id,
+          index: index % 2
         }));
 
         setHistoryData(formattedData);
@@ -40,6 +43,7 @@ const HistoryScreen = () => {
   }, []);
 
   const handleNavigate = (item) => {
+    console.log("Navigating with item:", item);
     navigation.navigate('DetailHistory', item);
   };
 
@@ -50,7 +54,7 @@ const HistoryScreen = () => {
 
       {loading ? (
         <ActivityIndicator size="large" color="#0000ff" />
-      ) : (
+      ) : historyData.length > 0 ? (
         historyData.map((item, index) => (
           <TouchableOpacity key={index} onPress={() => handleNavigate(item)}>
             <BoxMassageHistory 
@@ -62,6 +66,8 @@ const HistoryScreen = () => {
             />
           </TouchableOpacity>
         ))
+      ) : (
+        <Text style={{ textAlign: 'center', marginTop: 20 }}>ไม่มีประวัติการจอง</Text>
       )}
     </View>
   );

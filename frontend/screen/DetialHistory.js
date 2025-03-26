@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';  // เพิ่มการใช้งาน AsyncStorage
 import styles from '../styles/historyStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
@@ -9,7 +10,28 @@ const DetailHistoryScreen = ({ route }) => {
   const [isCancelled, setIsCancelled] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // ใช้ useEffect เพื่อโหลดข้อมูลจาก AsyncStorage
+  useEffect(() => {
+    const checkCancellationStatus = async () => {
+      try {
+        const cancelledStatus = await AsyncStorage.getItem(`cancelled_${booking_id}`);
+        if (cancelledStatus === 'true') {
+          setIsCancelled(true); // ตั้งค่าเป็น true หากเคยยกเลิก
+        }
+      } catch (error) {
+        console.log("Error loading cancellation status:", error);
+      }
+    };
+
+    checkCancellationStatus();
+  }, [booking_id]);
+
   const handleCancel = async () => {
+    if (!booking_id) {
+      Alert.alert("ผิดพลาด", "ไม่พบหมายเลขการจอง");
+      return;
+    }
+
     Alert.alert("ยกเลิกบริการ", "คุณต้องการยกเลิกบริการหรือไม่?", [
       { text: "ไม่", style: "cancel" },
       { 
@@ -17,7 +39,7 @@ const DetailHistoryScreen = ({ route }) => {
         onPress: async () => {
           setLoading(true);
           try {
-            const response = await fetch('http://10.0.2.2:3000/api/cancelBooking', {
+            const response = await fetch(`http://10.0.2.2:3000/api/cancelBooking/${booking_id}`, {
               method: 'POST',
               headers: {
                 'Accept': 'application/json',
@@ -27,13 +49,17 @@ const DetailHistoryScreen = ({ route }) => {
             });
 
             const result = await response.json();
+            console.log("API Response:", result);
+
             if (response.ok) {
-              setIsCancelled(true);
+              setIsCancelled(true); // ตั้งสถานะการยกเลิก
+              await AsyncStorage.setItem(`cancelled_${booking_id}`, 'true'); // เก็บสถานะการยกเลิก
               Alert.alert("สำเร็จ", "บริการถูกยกเลิกแล้ว");
             } else {
               Alert.alert("ผิดพลาด", result.message || "ไม่สามารถยกเลิกบริการได้");
             }
           } catch (error) {
+            console.log("Error:", error);
             Alert.alert("ผิดพลาด", "เกิดข้อผิดพลาดในการเชื่อมต่อ");
           } finally {
             setLoading(false);
