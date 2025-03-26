@@ -85,13 +85,7 @@ const Savedetail = () => {
 
       {/* ปุ่มอัปโหลดรูปภาพ */}
       <View style={styles.imageUploadContainer}>
-        <TouchableOpacity onPress={pickImage} style={styles.imagePickerButton}>
-          {petData.pet_img ? (
-            <Image source={{ uri: petData.pet_img.uri }} style={styles.petImage} />
-          ) : (
-            <Ionicons name="add-circle" size={30} color="#007AFF" />
-          )}
-        </TouchableOpacity>
+        
       </View>
 
       {/* ใช้ PetInfoBox */}
@@ -116,7 +110,7 @@ const styles = StyleSheet.create({
   },
   imageUploadContainer: {
     alignItems: 'center',
-    marginTop: -50, // ดันขึ้นให้ไปอยู่ตรงกลางด้านบนของกรอบชื่อ
+    marginTop: 100, // ดันขึ้นให้ไปอยู่ตรงกลางด้านบนของกรอบชื่อ
     top:240,
     zIndex: 1
   },

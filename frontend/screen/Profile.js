@@ -95,7 +95,7 @@ const ProfileScreen = () => {
             />
           </TouchableOpacity>
 
-          <ProfileImage imageUri={userData.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png'} />
+          <ProfileImage imageUri={userData.user_img || 'https://img5.pic.in.th/file/secure-sv1/businessman-character-avatar-isolated_24877-60111.jpg'} />
 
           <View style={styles.ProfileText}>
             <ProfileText label="ชื่อผู้ใช้ " value={userData.username} />
