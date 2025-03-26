@@ -36,6 +36,7 @@ const ProfileScreen = () => {
         user_img: response.data.user_img,
       });
     } catch (error) {
+      console.error('Fetch error:', error);
     } finally {
       setLoading(false);
     }
@@ -44,7 +45,7 @@ const ProfileScreen = () => {
   useEffect(() => {
     console.log('Fetching data...');
     fetchData();
-  }, []);
+  }, [route.params?.updatedData]);  // Trigger fetch every time the route parameters change.
 
   useEffect(() => {
     if (!loading && (!userData.user_id || userData.user_id === 0)) {
@@ -55,18 +56,12 @@ const ProfileScreen = () => {
     }
   }, [loading, userData.user_id]);
 
-  useEffect(() => {
-    if (route.params?.updatedData) {
-      setUserData(route.params.updatedData);
-    }
-  }, [route.params?.updatedData]);
-
   const handleLogoutPress = async () => {
     try {
       const response = await axios.post('http://10.0.2.2:3000/api/logout');
 
       if (response.status === 200 && response.data.message === "Logout Successful!") {
-        Alert.alert('✅ Success', response.data.message);
+        Alert.alert('Success', response.data.message);
 
         setTimeout(() => {
           navigation.reset({
@@ -75,7 +70,7 @@ const ProfileScreen = () => {
           });
         }, 1000);
       } else {
-        Alert.alert('❌ Failed', response.data.error || "Logout failed. Please try again.");
+        Alert.alert('Failed', response.data.error || "Logout failed. Please try again.");
       }
     } catch (error) {
       Alert.alert('Error', error.response?.data?.error || "Failed to connect to server");

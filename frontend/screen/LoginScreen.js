@@ -15,7 +15,7 @@ const LoginScreen = ({ navigation }) => {
       const response = await axios.post('http://10.0.2.2:3000/api/login', { username, password });
 
       if (response.status === 200 && response.data.message === "Login Successful!") {
-        Alert.alert('✅ Success', response.data.message);
+        Alert.alert('Success', response.data.message);
 
         // หน่วงเวลา 1 วินาทีก่อนเปลี่ยนหน้า
         setTimeout(() => {
@@ -23,7 +23,7 @@ const LoginScreen = ({ navigation }) => {
         }, 1000);
 
       } else {
-        Alert.alert('❌ Failed', response.data.error || "Login failed. Please try again.");
+        Alert.alert('Failed', response.data.error || "Login failed. Please try again.");
       }
     } catch (error) {
       if (error.response) {

@@ -25,6 +25,7 @@ const styles = StyleSheet.create({
   messageContainer: {
     flexDirection: 'row', 
     alignItems: 'center',
+    paddingRight: 20,
   },
   profileImage: {
     width: 48.04,  
