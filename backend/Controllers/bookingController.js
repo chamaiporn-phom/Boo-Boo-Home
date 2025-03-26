@@ -7,7 +7,7 @@ const notificationModel = require("../Models/notificationModel");
 const createBooking = async (req, res) => {
     const { pet_id, service_name, pet_taxi, date, time } = req.body;
     const user_id = req.session.userID;
-    // console.log(req.body)
+     //console.log(req.body)
 
     if (!user_id || !pet_id || !service_name || !date || !time) {
         return res.status(400).json({ error: "Missing required fields!" });

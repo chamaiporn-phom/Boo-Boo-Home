@@ -9,21 +9,24 @@ const NextButton = ({step, memory, title, setStep, insertReservationInfo}) => {
     const [nextBt, setNextBt] = useState(true); 
     const handleButtonPress = () => {
         if(title == "ถัดไป" || title == "ยืนยัน"  && memory){
-            setStep(step+1)
-            setInfo(memory)
-            insertReservationInfo(memory)
+            if(step == 4){
+                setStep(step+1)
+                insertReservationInfo("Create")
+            }
+            else{
+                setStep(step+1)
+                setInfo(memory)
+                insertReservationInfo(memory)
+            }
         }
         else if(title == "ย้อนกลับ" && step != 1){
-            console.log(step)
+            //console.log(step)
             setStep(step-1)
-        }
-        else if(title == "ถัดไป" && step == 4){
-            setStep(step+1)
         }
         }
 
     return (
-        <View style={[styles.button_container, !memory && step !==4 && styles.disabledButton, title==='ย้อนกลับ' && styles.button_container]}>
+        <View style={[styles.button_container,!memory && step !== 4 && styles.disabledButton, title==='ย้อนกลับ' && styles.button_container]}>
             <TouchableOpacity onPress={handleButtonPress} >
                 <Text style={styles.button_text}>{title}</Text>
             </TouchableOpacity>
