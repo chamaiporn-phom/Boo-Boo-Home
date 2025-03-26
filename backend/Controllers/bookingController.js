@@ -26,7 +26,16 @@ const createBooking = async (req, res) => {
         } else {
             service_info = await bookingModel.calculateServicePrice(service_name, pet_size);
             // console.log(service_info);
-            if (service_info !== 0) {
+
+            if (service_name === 'ฝากเลี้ยง'){
+                
+                const days = parseInt(time.match(/\d+/), 10) || 0;
+
+                if (days > 0) {
+                    totalPrice += service_info.price * days;
+                }
+
+            } else if (service_info !== 0) {
                 totalPrice += service_info.price;
             }
         }
