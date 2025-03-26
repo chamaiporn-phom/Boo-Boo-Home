@@ -10,7 +10,7 @@ import CommentCom from '../components/commentcom';
 const CommentScreen = () => {
   const route = useRoute();
   const { post_id, username } = route.params || {}; 
-  console.log('Received post_id:', post_id, 'username:', username);
+  // console.log('Received post_id:', post_id, 'username:', username);
 
   const [post, setPost] = useState(null); 
   const [loadingPost, setLoadingPost] = useState(true); 
@@ -29,9 +29,9 @@ const CommentScreen = () => {
       const response = await axios.get(`http://10.0.2.2:3000/api/getPostDetails/${post_id}`);
       
       if (response.status === 200) {
-        console.log('Post Response:', response.data);
+        // console.log('Post Response:', response.data);
         setPost(response.data);
-        console.log('Updated post state:', response.data);
+        // console.log('Updated post state:', response.data);
         setLoadingPost(false); 
       } else {
         console.error('Error: Response status not OK');
@@ -53,7 +53,6 @@ const CommentScreen = () => {
       const response = await axios.post(`http://10.0.2.2:3000/api/createComments/${post_id}`, newCommentData);
   
       if (response.status === 200) {
-        console.log('Comment created successfully:', response.data);
         handleGetAllComments();
         setCommentText('');
       } else {
@@ -74,7 +73,7 @@ const CommentScreen = () => {
       console.log('Fetching comments for post_id:', post_id);
       const response = await axios.get(`http://10.0.2.2:3000/api/getCommentOfPost/${post_id}`);
       if (response.status === 200) {
-        console.log('Comment Response:', response.data);
+        // console.log('Comment Response:', response.data);
         const allComments = response.data.allComments;
         setComments(allComments.map(comment => ({
           username: comment.username_owner,
@@ -99,7 +98,7 @@ const CommentScreen = () => {
   }, [post_id]);
   
   useEffect(() => {
-    console.log('Updated post state:', post);
+    // console.log('Updated post state:', post);
   }, [post]);
 
   useEffect(() => {
@@ -124,8 +123,8 @@ const CommentScreen = () => {
         <ActivityIndicator size="large" color="#0000ff" />
       ) : post?.post?.content ? (
         <View>
-          {console.log('Post data in Blog:', post)}
-          {console.log('POST USERNAME OWNER:', post?.post?.username_owner)}
+          {/* {console.log('Post data in Blog:', post)}
+          {console.log('POST USERNAME OWNER:', post?.post?.username_owner)} */}
           <Blogcommu
             username={post?.post?.username_owner}
             profileImage={post?.post?.user_img_owner ? { uri: `http://10.0.2.2:3000${post?.post?.user_img_owner}` } : require('../assets/Admin profile.png')}

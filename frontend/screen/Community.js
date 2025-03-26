@@ -12,6 +12,7 @@ const CommunityScreen = () => {
   const route = useRoute();
   const [getallposts, setGetAllPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
 
   const handleGetAllPosts = async () => {
     try {
@@ -52,6 +53,20 @@ const CommunityScreen = () => {
     );
   };
 
+  useEffect(() => {
+    const fetchUserData = async () => {
+      try {
+        const response = await axios.get('http://10.0.2.2:3000/api/getCurrentUser');
+        setUser(response.data);
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+        console.log(error.response ? error.response.data : 'No response data');
+      }
+    };
+
+    fetchUserData();
+  }, []);
+
   return (
     <View style={styles.container}>
       <Header title={"ชุมชนคนรักสัตว์"} />
@@ -62,7 +77,12 @@ const CommunityScreen = () => {
           navigation.navigate('Post');
         }}
       >
-        <Image source={require('../assets/Admin profile.png')} style={styles.profileImage} />
+        <Image 
+            style={styles.profileImage} 
+            source={user?.user_img
+              ? { uri: user.user_img }
+              : require('../assets/Admin profile.png')}
+          />
         <View style={styles.textInputWrapper}>
           <Text style={styles.placeholderText}>แบ่งปันเรื่องราวของสัตว์เลี้ยงคุณได้ที่นี่..</Text>
         </View>
