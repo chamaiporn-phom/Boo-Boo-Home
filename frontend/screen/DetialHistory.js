@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';  // เพิ่มการใช้งาน AsyncStorage
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../styles/historyStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
@@ -10,13 +10,12 @@ const DetailHistoryScreen = ({ route }) => {
   const [isCancelled, setIsCancelled] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // ใช้ useEffect เพื่อโหลดข้อมูลจาก AsyncStorage
   useEffect(() => {
     const checkCancellationStatus = async () => {
       try {
         const cancelledStatus = await AsyncStorage.getItem(`cancelled_${booking_id}`);
         if (cancelledStatus === 'true') {
-          setIsCancelled(true); // ตั้งค่าเป็น true หากเคยยกเลิก
+          setIsCancelled(true); 
         }
       } catch (error) {
         console.log("Error loading cancellation status:", error);
@@ -52,8 +51,8 @@ const DetailHistoryScreen = ({ route }) => {
             console.log("API Response:", result);
 
             if (response.ok) {
-              setIsCancelled(true); // ตั้งสถานะการยกเลิก
-              await AsyncStorage.setItem(`cancelled_${booking_id}`, 'true'); // เก็บสถานะการยกเลิก
+              setIsCancelled(true); 
+              await AsyncStorage.setItem(`cancelled_${booking_id}`, 'true'); 
               Alert.alert("สำเร็จ", "บริการถูกยกเลิกแล้ว");
             } else {
               Alert.alert("ผิดพลาด", result.message || "ไม่สามารถยกเลิกบริการได้");
