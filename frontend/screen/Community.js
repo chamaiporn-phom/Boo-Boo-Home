@@ -42,8 +42,7 @@ const CommunityScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      {/* Fixed Section: Header and TextInputWrapper */}
-      <View style={[styles.container, { height: 200, position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 }]}>
+      <View style={[styles.container, { height: '200', position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1 }]}>
         <Header title={"ชุมชนคนรักสัตว์"} />
         <View style={[styles.postInputContainer, { marginBottom: 10 }]}>
           <TouchableOpacity
@@ -89,8 +88,7 @@ const CommunityScreen = () => {
         )}
       </ScrollView>
 
-      {/* Fixed Navbar at the bottom */}
-      <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
+      <View>
         <Navbar navigation={navigation} />
       </View>
       <ModalNopost
