@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#A7989E',
     marginBottom: 2,
-    top : 130,
   }
 });
 

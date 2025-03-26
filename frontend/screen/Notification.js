@@ -57,6 +57,7 @@ const NotificationScreen = () => {
           data={notifications}
           renderItem={renderItem}
           keyExtractor={(item) => item.notification_id.toString()}
+          contentContainerStyle={{ paddingTop: 130 }}
         />
       )}
 
