@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native';
 import axios from 'axios';
 import styles from '../styles/commuStyles';
 
-const Blogcommu = ({ post_id, username, profileImage, postText, postImage, comments, likes }) => {
+const Blogcommu = ({ post_id, username, profileImage, postText, postImage, comments, likes, time }) => {
   const navigation = useNavigation();
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(likes);
@@ -77,22 +77,24 @@ const Blogcommu = ({ post_id, username, profileImage, postText, postImage, comme
       <View style={styles.backgroundBox} />
       <View style={styles.profileContainer}>
         <Image source={profileImage} style={styles.profileImage} />
-        <Text style={styles.username}>{username}</Text>
+        <Text style={styles.username}>
+          {username} • <Text style={{ fontSize: 16 }}>{time}</Text>
+        </Text>
       </View>
-      
-      <Text style={styles.postText}>{postText}</Text>
+
+      <Text style={styles.postText }>{postText}</Text>
 
       {postImage && <Image source={postImage} style={styles.postImage} />}
 
       <View style={styles.reactionContainer}>
         <TouchableOpacity style={styles.reactionButton} onPress={handleLikePress} disabled={loading}>
-          <Image 
-            source={liked ? require('../assets/heart_red.png') : require('../assets/heart.png')} 
-            style={styles.reactionIcon} 
+          <Image
+            source={liked ? require('../assets/heart_red.png') : require('../assets/heart.png')}
+            style={styles.reactionIcon}
           />
           <Text style={styles.reactionText}>({likeCount})</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity style={styles.reactionButton} onPress={handleCommentPress}>
           <Image source={require('../assets/comment.png')} style={styles.reactionIcon} />
           <Text style={styles.reactionText}>({comments})</Text>

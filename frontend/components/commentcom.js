@@ -7,7 +7,6 @@ const CommentCom = ({ username, profileImage, postText, createdAt }) => {
     <View style={styles.blogContainer}>
       <View style={styles.profileContainer}>
         <Image source={profileImage} style={styles.profileImage} />
-        {/* แสดงชื่อ • เวลา */}
         <Text style={styles.username}>
           {username} <Text style={styles.dotSeparator}>•</Text> <Text style={styles.timeText}>{createdAt}</Text>
         </Text>
