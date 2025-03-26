@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Text, TouchableOpacity, Image } from 'react-native';
+import { View, StyleSheet, Text, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import SaveButton from '../components/SaveButton';
-import PetInfoBox from '../components/PetInfoBox';
+import PetInfoBox from '../components/PetInfoBox';  
 import { Ionicons } from '@expo/vector-icons';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
-import * as ImagePicker from 'expo-image-picker';
 
 const Savedetail = () => {
   const navigation = useNavigation();
@@ -16,71 +15,65 @@ const Savedetail = () => {
     gender: "",
     age: "",
     weight: "",
-    pet_img: null,
+    pet_img: null, // รองรับการอัปโหลดรูปภาพ
   });
 
   const handleInputChange = (field, value) => {
     setPetData({ ...petData, [field]: value });
   };
 
-  const handleImagePick = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== 'granted') {
-      alert('Sorry, we need camera roll permissions to make this work!');
+  const handleSave = async () => {
+    if (!petData.name || !petData.gender || !petData.age || !petData.weight) {
+      Alert.alert("กรุณากรอกข้อมูลให้ครบถ้วน!");
       return;
     }
 
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 1,
-    });
+    const formData = new FormData();
+    formData.append("name", petData.name);
+    formData.append("sex", petData.gender);
+    formData.append("age", petData.age);
+    formData.append("weight", petData.weight);
 
-    if (!result.canceled) {
-      setPetData({ ...petData, pet_img: result.assets[0].uri });
+    if (petData.pet_img) {
+      formData.append("pet_img", {
+        uri: petData.pet_img.uri,
+        name: "pet_image.jpg",
+        type: "image/jpeg",
+      });
     }
-  };
 
-  const handleSave = async () => {
     try {
-      const response = await fetch('http://10.0.2.2:3000/api/createPetProfile', {
-        method: 'POST',
+      const response = await fetch("http://10.0.2.2:3000/api/createPetProfile", {
+        method: "POST",
+        body: formData,
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "multipart/form-data",
         },
-        body: JSON.stringify(petData),
       });
 
       const result = await response.json();
-      if (response.ok) {
-        console.log('Pet profile saved:', result);
-      } else {
-        console.log('Error saving pet profile:', result);
-      }
+      Alert.alert("บันทึกข้อมูลสำเร็จ!");
+      console.log("API Response:", result);
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
+      Alert.alert("เกิดข้อผิดพลาดในการบันทึกข้อมูล");
     }
   };
 
   return (
     <View style={styles.container}>
       <Header />
+
       <View>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
           <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
       </View>
 
+      {/* ใช้ PetInfoBox */}
       <PetInfoBox petData={petData} handleInputChange={handleInputChange} />
 
-      <TouchableOpacity onPress={handleImagePick} style={styles.imageButton}>
-        <Text style={styles.imageButtonText}>Pick Image</Text>
-      </TouchableOpacity>
-
-      {petData.pet_img && <Image source={{ uri: petData.pet_img }} style={styles.imagePreview} />}
-
-      <SaveButton onPress={handleSave} />
+      <SaveButton onPress={handleSave} />  
       <Navbar />
     </View>
   );
@@ -96,22 +89,6 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 20,
     bottom: 15,
-  },
-  imageButton: {
-    backgroundColor: '#4CAF50',
-    padding: 10,
-    borderRadius: 8,
-    top:-170,
-  },
-  imageButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-  },
-  imagePreview: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    marginTop: 20,
   },
 });
 
