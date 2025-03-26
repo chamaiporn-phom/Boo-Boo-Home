@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
   profileImage: {
     width: 48.04,  
     height: 48.04,
-    borderRadius: 15, 
+    borderRadius: 100, 
     marginRight: 10, 
   },
   username: {
