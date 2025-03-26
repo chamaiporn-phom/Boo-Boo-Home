@@ -44,7 +44,7 @@ const AddPetButton = ({pet,title}) =>{
         }
 
     return (
-        <View style={styles.button_container}>
+        <View style={[styles.button_container,{backgroundColor: '#F875AA'}]}>
             <TouchableOpacity onPress={handleButtonPress} >
                 <Text style={styles.button_text}>{title}</Text>
             </TouchableOpacity>

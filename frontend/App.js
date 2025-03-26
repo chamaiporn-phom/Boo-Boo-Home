@@ -13,6 +13,7 @@ import LogoutScreen from './screen/LogoutScreen';
 import LoginScreen from './screen/LoginScreen';
 import RegisterScreen from './screen/RegisterScreen';
 import Addpet from './screen/Addpet';
+import AddpetMore from './screen/AddpetMore';
 import Mypet from './screen/Mypet'
 import DetialHistoryScreen from './screen/DetialHistory';
 import Postscreen from './screen/Post';
@@ -81,6 +82,11 @@ const App = () => {
 
         <Stack.Screen name="Addpet" 
         component={Addpet}
+        options={{ headerShown: false }}
+        />
+
+        <Stack.Screen name="AddpetMore" 
+        component={AddpetMore}
         options={{ headerShown: false }}
         />
 

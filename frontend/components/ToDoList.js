@@ -24,7 +24,7 @@ const ReservationList = ({ item, selectedService, setService, isTaxiService, isT
     <View>
       <TouchableOpacity onPress={handleSelectService}>
         <View style={[styles.list_box, selectedService === itemType(item) && styles.selected_box, isTimeService && styles.time_box]}>
-            <View style={[styles.checkboxStyle, selectedService === itemType(item) && styles.selected_Checkbox]}></View>
+            <View style={[styles.checkboxStyle, selectedService === itemType(item) && styles.selected_Checkbox, isTimeService && {marginLeft: 0}]}></View>
             <Text  style={[styles.list_text, selectedService === itemType(item) && styles.selected_text]}>{itemType(item)}</Text>
         </View>
     </TouchableOpacity>

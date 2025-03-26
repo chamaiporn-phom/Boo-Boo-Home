@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
         width: 170,
         height: 40,
         alignSelf:'center',
+        alignItems:'center',
         justifyContent:'center',
         marginTop: 10,
         marginHorizontal:10,
@@ -31,7 +32,7 @@ const styles = StyleSheet.create({
     },
 
     selected_box: {
-        backgroundColor:'#B8DFF8',
+        backgroundColor:'#DFECFF',
         borderRadius: 5
     },
 
@@ -49,7 +50,6 @@ const styles = StyleSheet.create({
         height: 20,
         marginLeft: 15,
         alignSelf:'center',
-        justifyContent:'center',
         backgroundColor: "white",
         borderRadius: 3,
     },

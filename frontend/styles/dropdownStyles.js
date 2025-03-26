@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: 230,
     height:150,
-    backgroundColor: "#FAE5EA", // สีเดียวกับกล่องข้อความ
+    backgroundColor: "#DFECFF", // สีเดียวกับกล่องข้อความ
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.25,
