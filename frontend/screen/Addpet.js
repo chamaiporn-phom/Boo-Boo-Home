@@ -83,16 +83,7 @@ const Savedetail = () => {
       </View>
 
       <View style={styles.imageUploadContainer}>
-        <View style={styles.imageWrapper}>
-          {petData.pet_img ? (
-            <Image source={{ uri: petData.pet_img.uri }} style={styles.petImage} />
-          ) : (
-            <View style={styles.placeholderImage} />
-          )}
-          <TouchableOpacity onPress={pickImage} style={styles.imagePickerButton}>
-            <Ionicons name="add-circle" size={30} color="#007AFF" />
-          </TouchableOpacity>
-        </View>
+
       </View>
 
       <PetInfoBox petData={petData} handleInputChange={handleInputChange} />
@@ -115,12 +106,7 @@ const styles = StyleSheet.create({
     bottom: 15,
   },
   imageUploadContainer: {
-    marginTop: -50,
-    top: 310,
-    width: '100%',
-    alignItems: 'flex-end',
-    paddingRight: 140,
-    zIndex: 1,
+
   },
   imageWrapper: {
     flexDirection: 'row',

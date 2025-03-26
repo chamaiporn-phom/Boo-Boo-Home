@@ -14,7 +14,7 @@ const PetInfoBox = ({ petData, handleInputChange, containerStyle, petImage }) =>
       ) : (
         <View style={styles.imageContainer}>
           <Image
-            source={require('../assets/Taohu.png')}
+            source={require('../assets/default_pet.jpg')}
             style={styles.petImage}
           />
         </View>

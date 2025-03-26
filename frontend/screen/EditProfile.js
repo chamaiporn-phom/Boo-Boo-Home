@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
+import { View, Text, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
 import axios from 'axios';
 import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/EditprofileStyles';
@@ -85,21 +85,20 @@ const EditProfileScreen = () => {
     }
   };
 
-  // ฟังก์ชันตรวจสอบว่ามีการเปลี่ยนแปลงข้อมูลจากช่องไหน
   const handleSave = async () => {
     const updatedData = {};
-
+  
     // ตรวจสอบว่าเปลี่ยนชื่อหรือไม่
     if (editUsername !== userData?.username) {
       updatedData.username = editUsername; // ถ้าเปลี่ยนชื่อจะส่งไป
     }
-
+  
     // ตรวจสอบว่าเปลี่ยนเพศหรือเบอร์โทรศัพท์หรือไม่
     if (editGender !== userData?.sex || editPhone !== userData?.phone_number) {
       updatedData.phone_number = editPhone;
       updatedData.sex = editGender; // ถ้าเปลี่ยนเพศหรือเบอร์โทรศัพท์จะส่งไป
     }
-
+  
     if (Object.keys(updatedData).length > 0) {
       try {
         const response = await axios.put('http://10.0.2.2:3000/api/updateUserInfo', updatedData, {
@@ -108,7 +107,20 @@ const EditProfileScreen = () => {
           },
         });
         console.log('User data updated successfully:', response.data);
-        alert('ข้อมูลโปรไฟล์ได้รับการอัพเดตแล้ว');
+  
+        // แสดง Alert และหลังจากนั้น 1 วินาที จะไปที่หน้า Profile โดยไม่ต้องกด OK
+        Alert.alert('ข้อมูลโปรไฟล์ได้รับการอัพเดตแล้ว', '', [
+          {
+            text: 'OK', // ปุ่ม OK ใช้เป็นแค่รูปแบบเพื่อแสดง Alert เท่านั้น
+            onPress: () => {}, // ไม่มีการทำอะไรเมื่อกด OK
+          },
+        ]);
+  
+        // หน่วงเวลา 1 วินาที แล้วไปที่หน้า Profile
+        setTimeout(() => {
+          navigation.navigate('Profile'); // นำทางไปที่หน้า Profile
+        }, 1000); // หน่วงเวลา 1 วินาที
+  
       } catch (error) {
         console.error('Error updating user data:', error.response ? error.response.data : error.message);
         alert('เกิดข้อผิดพลาดในการอัพเดตข้อมูล');
@@ -159,7 +171,9 @@ const EditProfileScreen = () => {
       <View style={styles.buttonContainer}>
         <TouchableOpacity 
           style={[styles.button, styles.primaryButton]} 
-          onPress={handleSave} // ตรวจสอบและอัพเดตข้อมูลที่เปลี่ยนแปลง
+          onPress={async () => {
+            await handleSave(); // อัพเดตข้อมูล
+          }}
         >
           <Text style={styles.primaryButtonText}>บันทึก</Text>
         </TouchableOpacity>

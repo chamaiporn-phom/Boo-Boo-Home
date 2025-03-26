@@ -17,7 +17,6 @@ const LoginScreen = ({ navigation }) => {
       if (response.status === 200 && response.data.message === "Login Successful!") {
         Alert.alert('Success', response.data.message);
 
-        // หน่วงเวลา 1 วินาทีก่อนเปลี่ยนหน้า
         setTimeout(() => {
           navigation.navigate('Main');
         }, 1000);
@@ -50,6 +49,8 @@ const LoginScreen = ({ navigation }) => {
           placeholderTextColor="#C0C0C0"
           value={username}
           onChangeText={setUsername}
+          onFocus={() => setIsPasswordFocused(true)}
+          onBlur={() => setIsPasswordFocused(false)}
         />
       </View>
 

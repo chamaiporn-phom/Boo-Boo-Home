@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal, Alert } from 'react-native'; // เพิ่มการนำเข้า Alert
 import Icon from 'react-native-vector-icons/FontAwesome';
 import LogoSection from '../components/LogoSection';
 import Button from '../components/Button';
@@ -31,20 +31,44 @@ const ResisterScreen = ({ navigation }) => {
       setModalVisible(true);
       return;
     }
-    const response = await fetch("http://10.0.2.2:3000/api/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        username: username,
-        password: password,
-        confirm_password: confirm,
-        phone_number: telephone,
-      })
-    });
-    const data = await response.json();
-    console.log(data);
+
+    try {
+      const response = await fetch("http://10.0.2.2:3000/api/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+          confirm_password: confirm,
+          phone_number: telephone,
+        })
+      });
+
+      const data = await response.json();
+      console.log(data);
+
+      if (data.message === "Registration Successful!") {
+        // แสดงแจ้งเตือนเมื่อสมัครสำเร็จ
+        Alert.alert(
+          'Success',
+          'Registration successful!',
+        );
+
+        // ใช้ setTimeout เพื่อทำการนำทางไปหน้า Login หลังจากแสดง Alert เสร็จ
+        setTimeout(() => {
+          navigation.navigate('LoginScreen');
+        }, 1000);  // 2000ms = 2 วินาที
+      } else {
+        setModalMessage(data.error || "Registration failed. Please try again.");
+        setModalVisible(true);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      setModalMessage("เกิดข้อผิดพลาดในการเชื่อมต่อ");
+      setModalVisible(true);
+    }
   };
 
   return (
@@ -61,6 +85,8 @@ const ResisterScreen = ({ navigation }) => {
           placeholder="USERNAME"
           placeholderTextColor="#C0C0C0"
           onChangeText={setUsername}
+          onFocus={() => setShowLogo(false)}
+          onBlur={() => setShowLogo(true)}
         />
       </View>
       <View style={styles.inputContainer}>
@@ -70,6 +96,8 @@ const ResisterScreen = ({ navigation }) => {
           placeholder="PASSWORD"
           placeholderTextColor="#C0C0C0"
           onChangeText={setPassword}
+          onFocus={() => setShowLogo(false)}
+          onBlur={() => setShowLogo(true)}
         />
       </View>
       <View style={styles.inputContainer}>
@@ -79,6 +107,8 @@ const ResisterScreen = ({ navigation }) => {
           placeholder="CONFIRM PASSWORD"
           placeholderTextColor="#C0C0C0"
           onChangeText={setConfirm}
+          onFocus={() => setShowLogo(false)}
+          onBlur={() => setShowLogo(true)}
         />
       </View>
 
@@ -89,6 +119,8 @@ const ResisterScreen = ({ navigation }) => {
           placeholder="TELEPHONE"
           placeholderTextColor="#C0C0C0"
           onChangeText={setTelephone}
+          onFocus={() => setShowLogo(false)}
+          onBlur={() => setShowLogo(true)}
         />
       </View>
       <View style={styles.donthaveaccount1}>
