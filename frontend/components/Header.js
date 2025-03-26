@@ -4,6 +4,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import styles from '../styles/headerStyles';
 import Postscreen from '../screen/Post';
 import DetailHistoryScreen from '../screen/DetialHistory';
+import Home from '../screen/Home';
 
 export default function Header() {
   const navigation = useNavigation();
@@ -43,7 +44,7 @@ export default function Header() {
 
   return (
     <View style={styles.headerContainer}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.iconContainer}>
+      <TouchableOpacity onPress={() => navigation.Home()} style={styles.iconContainer}>
         <Image
           style={styles.iconImage}
           source={require('./../assets/back.png')}
