@@ -8,10 +8,11 @@ const styles = StyleSheet.create({
   blogContainer: {
     width: '100%',
     height: 110,
-    backgroundColor: 'rgba(245, 171, 201, 0.15)',
+    backgroundColor: 'rgba(182, 201, 240, 0.15)',
     borderBottomWidth: 1,
     borderBottomColor: '#A7989E',
     top: 120,
+    marginBottom: 1,
   },
   profileContainer: {
     flexDirection: 'row',
@@ -31,6 +32,15 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     marginLeft: 15,
     top: -15,
+  },
+  dotSeparator: {
+    fontSize: 20,
+    color: '#807477', 
+    marginHorizontal: 5, 
+  },
+  timeText: {
+    fontSize: 16,
+    color: '#807477',
   },
   postText: {
     marginLeft: 95,

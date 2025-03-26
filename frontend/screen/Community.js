@@ -6,12 +6,14 @@ import styles from '../styles/commuStyles';
 import Header from '../components/Header';
 import Blogcommu from '../components/BlogCommu';
 import Navbar from '../components/Navbar';
+import { ModalNopost } from '../components/ModalInfo';
 
 const CommunityScreen = () => {
   const navigation = useNavigation();
   const [getallposts, setGetAllPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
+  const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
 
   useEffect(() => {
     handleGetAllPosts();
@@ -48,7 +50,8 @@ const CommunityScreen = () => {
             style={{ flexDirection: 'row', alignItems: 'center' }}
             onPress={() => {
               if (!user) {
-                Alert.alert("กรุณาเข้าสู่ระบบ", "กรุณา Login ก่อนที่จะโพสต์");
+                // Alert.alert("กรุณาเข้าสู่ระบบ", "กรุณา Login ก่อนที่จะโพสต์");
+                setModalVisibleSecond(true);
               } else {
                 navigation.navigate('Post');
               }
@@ -95,6 +98,14 @@ const CommunityScreen = () => {
       <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0 }}>
         <Navbar navigation={navigation} />
       </View>
+      <ModalNopost
+              visible={modalVisibleSecond} 
+              onClose={() => setModalVisibleSecond(false)} 
+              onConfirm={() => {
+                insertReservationInfo();
+                setModalVisibleSecond(false);
+              }} 
+            />
     </View>
   );
 };

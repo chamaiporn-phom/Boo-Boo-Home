@@ -38,6 +38,8 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     paddingHorizontal: 16,
     left : 1,
+    paddingTop: 3,
+    paddingBottom: 3,
   },
   sendImage :{
     width: 25,

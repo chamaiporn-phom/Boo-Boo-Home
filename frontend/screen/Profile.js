@@ -45,7 +45,7 @@ const ProfileScreen = () => {
   useEffect(() => {
     console.log('Fetching data...');
     fetchData();
-  }, [route.params?.updatedData]);  // Trigger fetch every time the route parameters change.
+  }, [route.params?.updatedData]);  
 
   useEffect(() => {
     if (!loading && (!userData.user_id || userData.user_id === 0)) {

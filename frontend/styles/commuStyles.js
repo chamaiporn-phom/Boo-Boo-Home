@@ -111,7 +111,16 @@ const styles = StyleSheet.create({
     color: '#7D7276',
     fontSize: 14,
     fontFamily: 'Unica One',
+  },
+  dotSeparator: {
+    fontSize: 20,
+    color: '#807477', 
+    marginHorizontal: 5,
   }, 
+  timeText: {
+    fontSize: 16,
+    color: '#807477',
+  },
 });
 
 export default styles;

@@ -46,7 +46,7 @@ const Mypet = () => {
     <View style={styles.petCard}>
       <View style={styles.petInfo}>
         <Image 
-          source={item.pet_img ? { uri: item.pet_img } : require('../assets/Taohu.png')} 
+          source={item.pet_img ? { uri: item.pet_img } : require('../assets/default_pet.jpg')} 
           style={styles.petImage} 
         />
         <View style={styles.petDetails}>
