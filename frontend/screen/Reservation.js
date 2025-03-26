@@ -1,5 +1,6 @@
 import React, { useState, useEffect, createContext} from 'react';
 import { View, Text, Image } from "react-native";
+import { FlatList } from 'react-native-gesture-handler';
 import Header from '../components/Header';
 import StepIndicator from '../components/Reservation_Steps';
 import Dropdown from '../components/Dropdown';
@@ -8,8 +9,10 @@ import ReservationList from '../components/ToDoList';
 import Datepicker from '../components/DatePicker';
 import ImageList from '../components/ImageSelect';
 import {ModalInfo, ModalLoading, ModalSuccess} from '../components/ModalInfo';
+import axios from 'axios';
 import styles from '../styles/ReservationStyles';
-import { FlatList } from 'react-native-gesture-handler';
+
+
 
 export const PetContext = createContext();
 
@@ -24,6 +27,8 @@ const ReservationScreen = () => {
   const [date,setDate]= useState(null);
   const [time,setTime]= useState(null);
   const [payment, setPayment]= useState(null);
+  const [bookingID, setBookingID]= useState(null);
+  const [booking, setBooking]= useState(null);
   const [modalVisibleFirst, setModalVisibleFirst] = useState(false);
   const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
   const [modalVisibleThird, setModalVisibleThird] = useState(false);
@@ -33,16 +38,15 @@ const ReservationScreen = () => {
     {pet_id:null, service_name:null, pet_taxi:null, date:null, time:null, payment:null});
 
   const serviceList =[
-    {key:1, name: 'อาบน้ำ', price:27, status:'อาบน้ำ' },
-    {key:2, name: 'ตัดขน', price:27, status:'ตัดขน' },
-    {key:3, name: 'ฝากเลี้ยง', price:27, status:'ฝากเลี้ยง' },
-    {key:4, name: 'ฝึกสุนัข', price:27, status:'ฝึกสุนัข' },
-    {key:5, name: 'ว่ายน้ำ', price:27, status:'ว่ายน้ำ' }
+    {key:1, name: 'อาบน้ำ'},
+    {key:2, name: 'ตัดขน'},
+    {key:3, name: 'ฝากเลี้ยง'},
+    {key:4, name: 'ฝึกสุนัข'},
   ];
 
   const serviceListTaxi = [
-    {key: 1, name: 'เรียกรถมารับ', price: 200, status: true },
-    {key: 2, name: 'ไปส่งเอง', price: 0, status: false }
+    {key: 1, name: 'เรียกรถมารับ', status: true },
+    {key: 2, name: 'ไปส่งเอง',status: false }
   ];
 
   const serviceTime = [
@@ -67,7 +71,12 @@ const ReservationScreen = () => {
     //XL-XXL (3 ชั่วโมง)
     { key: 15, name: '09:00-12:00' },
     { key: 16, name: '13:00-16:00' },
-    { key: 17, name: '15:00-18:00' }
+    { key: 17, name: '15:00-18:00' },
+
+    //ฝากเลี้ยง
+    {key: 18, name: "1 วัน"},
+    {key: 19, name: "2 วัน"},
+    {key: 20, name: "3 วัน"}
   ];
 
   const paymentType = [
@@ -80,21 +89,23 @@ const ReservationScreen = () => {
   ];
   
   const getFilteredServiceTime = () => {
+    if (service === 'ฝากเลี้ยง') return serviceTime.slice(17);
     if (size === 'XS' || size === 'S') return serviceTime.slice(0, 8);
     if (size === 'M' || size === 'L') return serviceTime.slice(8, 14);
-    if (size === 'XL' || size === '2XL') return serviceTime.slice(14);
+    if (size === 'XL' || size === '2XL') return serviceTime.slice(14,17);
+    
     return serviceTime; // ถ้าไม่มีเงื่อนไข ให้แสดงทั้งหมด
   };
 
   const insertReservationInfo = (reservationInfo) => {
+    console.log("ReservationInfo:", reservationInfo);
     if (reservationInfo) {
-      console.log("ReservationInfo:", reservationInfo);
- 
-      if (reservationInfo.key) {
+      
+      if (reservationInfo.pet_id) {
         console.log("Pass1")
         setAllInfo((prevInfo) => ({
           ...prevInfo,
-          pet_id: reservationInfo.key,
+          pet_id: reservationInfo.pet_id,
         }));
       }
       else if (reservationInfo.service){
@@ -115,14 +126,21 @@ const ReservationScreen = () => {
       }
       else if (reservationInfo.payment){
         console.log("Pass 4")
+        axios.post('http://10.0.2.2:3000/api/confirm', {
+          booking_id: bookingID,
+        })
+        .then(response => {
+          console.log(response.data);
+        })
+        .catch(error => {
+          console.error(error);
+        });
+
         if (reservationInfo.payment === 'Promtpay'){
           setModalVisibleFirst(true);
           setTimeout(() => {
             insertReservationInfo();
             setModalVisibleFirst(false);
-            setTimeout(() => {
-              setModalVisibleSecond(true);
-            }, 1000); // รอให้ ModalInfo ปิดสนิทก่อน
           }, 2000);
         }
         else if (reservationInfo.payment === 'Cash'){
@@ -133,35 +151,40 @@ const ReservationScreen = () => {
           setTimeout(() => {
             insertReservationInfo();
             setModalVisibleThird(false);
-            setTimeout(() => {
-              setModalVisibleSecond(true);
-            }, 1000); // รอให้ ModalInfo ปิดสนิทก่อน
           }, 2000);
         }
         setAllInfo((prevInfo) => ({
           ...prevInfo,
           payment: reservationInfo.payment,
         }));
+        setTimeout(() => {
+          setModalVisibleSecond(true);
+        }, 2000);
+      }
+      else if(reservationInfo === "Create"){
+        axios.post('http://10.0.2.2:3000/api/createBooking', {
+          pet_id: allInfo.pet_id,
+          service_name: allInfo.service_name,
+          pet_taxi: allInfo.pet_taxi,
+          date: allInfo.date,
+          time: allInfo.time,
+          payment: allInfo.payment,
+        })
+        .then(response => {
+          console.log(response.data);
+          setBookingID(response.data.booking);
+        })
+        .catch(error => {
+          console.error(error);
+        });
       }
     }
     setMemory(null);
   };
 
   useEffect(() => {
-    if (pet && pet.weight) {
-      if (pet.weight < 5) {
-        setSize("XS");
-      } else if (pet.weight >= 5.5 && pet.weight <= 12) {
-        setSize("S");
-      } else if (pet.weight >= 12 && pet.weight <= 18) {
-        setSize("M");
-      } else if (pet.weight > 18 && pet.weight <= 25) {
-        setSize("L");
-      } else if (pet.weight > 25 && pet.weight <= 41) {
-        setSize("XL");
-      } else {
-        setSize("2XL");
-      }
+    if (pet) {
+      setSize(pet.size);
     }
     setMemory(pet);
   }, [pet]);
@@ -191,34 +214,26 @@ const ReservationScreen = () => {
     }
   }, [payment]);
 
-  useEffect(() => {
-    let priceService = 0;
-    let priceTaxi = allInfo.pet_taxi ? 500 : 0;
-  
-    const servicePrices = {
-      'อาบน้ำ': { XS: 300, S: 500, M: 700, L: 850, XL: 1000, '2XL': 1350 },
-      'ตัดขน': { XS: 300, S: 450, M: 600, L: 750, XL: 900, '2XL': 1050 },
-      'ฝากเลี้ยง': { XS: 300, S: 350, M: 400, L: 450, XL: 500, '2XL': 550 },
-      'ฝึกสุนัข': { XS: 1200, S: 1200, M: 1200, L: 1200, XL: 1200, '2XL': 1200 },
-      'ว่ายน้ำ': { XS: 400, S: 450, M: 550, L: 650, XL: 700, '2XL': 850 },
-    };
-  
-    if (allInfo.service_name && size) {
-      priceService = servicePrices[allInfo.service_name]?.[size] || 0;
+  useEffect(() =>{
+    if (bookingID) {
+      console.log("ID Pass", bookingID);
+      axios.get(`http://10.0.2.2:3000/api/getBooking/${bookingID}`)
+        .then(response => {
+          //console.log("Booking data:", response.data);
+          setBooking(response.data);
+          console.log("Booking data:", booking);
+        })
+        .catch(error => {
+          console.error("Error fetching booking:", error);
+        });
     }
-  
-    setPrice({ service: priceService, taxi: priceTaxi });
-  
-  }, [allInfo.service_name, size, allInfo.pet_taxi]);
 
-    
+  },[bookingID]);
 
   console.log("AllInfo:",allInfo)
   console.log("Memory:",memory)
-  console.log(price)
-  
 
-  return (
+    return (
     <View style={styles.container}>
     <Header title={"จองบริการ"} />
     <StepIndicator currentStep={step} />
@@ -237,16 +252,6 @@ const ReservationScreen = () => {
           <NextButton memory={memory} step={step} setStep={setStep} title="เพิ่มสัตว์เลี้ยง" insertReservationInfo={insertReservationInfo}/>
           </PetContext.Provider>
         </View>
-
-        {/*
-        <View style={styles.size_box}>
-          {pet && (
-            <>
-              {size && <Text style={styles.size_info}>ขนาดของน้อง: {size}</Text>}
-            </>
-          )}
-        </View>
-        */}
       </View>
     )}
 
@@ -329,7 +334,7 @@ const ReservationScreen = () => {
               </Text>
             </View>
             <View style={[styles.box_reservation_detail,{borderStartStartRadius:0,borderEndStartRadius:0,backgroundColor: '#DFECFF'}]}>
-            <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.taxiService === true ? "รับ" : "ไม่รับ"}</Text>
+            <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.pet_taxi === true ? "รับ" : "ไม่รับ"}</Text>
               </Text>
             </View>
           </View>
@@ -353,7 +358,7 @@ const ReservationScreen = () => {
               <Image style={[{width:60, height:60}]}
                 source={require('./../assets/symbols_pets.png')} 
               />
-              <Text style={[styles.box_header,{alignSelf:'center',fontSize:16}]}>{allInfo.pet_id}</Text>
+              <Text style={[styles.box_header, { alignSelf: 'center', fontSize: 16 }]}>{pet ? pet.name : 'ไม่มีชื่อสัตว์เลี้ยง'}</Text>
             </View>
           </View>
 
@@ -368,17 +373,17 @@ const ReservationScreen = () => {
           <View style={[styles.box_info, {marginBottom:20}]}>
 
             <View style={[styles.box_reservation_detail,{borderStartEndRadius:0,borderEndEndRadius:0, borderBottomColor:'white', borderBottomWidth: 2}]}>
-              <Text style={[styles.box_header, {marginLeft: 48}]}>บริการ : <Text style={styles.box_text}>{allInfo.service_name} {price.service} บาท</Text>
+            <Text style={[styles.box_header, {marginLeft: 48}]}>บริการ : <Text style={styles.box_text}>{allInfo.service_name}</Text>
               </Text>
             </View>
 
             <View style={[styles.box_reservation_detail,{borderRadius: 0, borderBottomColor:'white', borderBottomWidth: 2}]}>
-              <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.pet_taxi ? `รับ: ${price.taxi} บาท` : "ไม่รับ"}</Text>
+              <Text style={styles.box_header}>บริการ Taxi : <Text style={styles.box_text}>{allInfo.pet_taxi ? "รับ" : "ไม่รับ"}</Text>
               </Text>
             </View>
 
             <View style={[styles.box_reservation_detail,{borderStartStartRadius:0,borderEndStartRadius:0, justifyContent:'center', backgroundColor: '#DFECFF'}]}>
-              <Text style={[styles.box_header]}>ยอดรวม: {`${price.service + price.taxi} บาท`}</Text>
+              <Text style={[styles.box_header]}>ยอดรวม: {`${booking?.total_price ?? 0} บาท`}</Text>
             </View>
 
           </View>

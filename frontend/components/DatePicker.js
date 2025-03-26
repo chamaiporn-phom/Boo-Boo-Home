@@ -45,7 +45,7 @@ const Datepicker = ({}) => {
                         current={date}
                         selected={date}
                         onDateChange={handleChange}
-                        minimumDate={new Date().toISOString().split("T")[0]}
+                        minimumDate={new Date(new Date().setDate(new Date().getDate() + 1)).toISOString().split("T")[0]}
                         maximumDate={new Date(new Date().setDate(new Date().getDate() + 14)).toISOString().split("T")[0]}
                         />
                     </View>
