@@ -45,6 +45,7 @@ const PetInfoBox = ({ petData, handleInputChange, containerStyle, petImage }) =>
           value={petData.age.toString()}
           onChangeText={(value) => handleInputChange('age', value)}
         />
+        <Text style={styles.unit}>ขวบ</Text>
       </View>
 
       <View style={styles.inputContainer}>
