@@ -561,7 +561,7 @@ paths:
         500:
           description: Internal server error
 
-  /api/cancelBooking:
+  /api/cancelBooking/{booking_id}:
     post:
       summary: Cancelled booking
       tags:
@@ -575,6 +575,12 @@ paths:
               properties:
                 booking_id:
                   type: integer
+      parameters:
+        - name: booking_id
+          in: path
+          required: true
+          schema:
+            type: integer
       responses:
         200:
           description: Cancelled booking!
