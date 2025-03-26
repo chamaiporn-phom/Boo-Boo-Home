@@ -7,17 +7,17 @@ const styles = StyleSheet.create({
   },
   blogContainer: {
     width: '100%',
-    height: 102,
+    height: 115,
     backgroundColor: 'rgba(245, 171, 201, 0.15)',
     borderBottomWidth: 1,
     borderBottomColor: '#A7989E',
-    marginTop: 10,
-    top: 130,
+    top: 120,
   },
   profileContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 10,
+    paddingLeft: 10,
+    paddingTop: 10,
   },
   profileImage: {
     width: 50,
@@ -26,18 +26,16 @@ const styles = StyleSheet.create({
   },
   username: {
     color: '#807477',
-    fontSize: 20,
+    fontSize: 22,
     fontFamily: 'Unica One',
     fontWeight: '400',
     marginLeft: 16,
   },
   postText: {
     marginLeft: 94,
-    marginTop: 5,
     color: '#807477',
-    fontSize: 12,
+    fontSize: 16,
     fontFamily: 'Unica One',
-    fontWeight: '400',
   },
 });
 

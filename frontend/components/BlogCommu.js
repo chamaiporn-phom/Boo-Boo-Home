@@ -38,7 +38,6 @@ const Blogcommu = ({ post_id, username, profileImage, postText, postImage, comme
           setLiked(false);
         }
       } catch (error) {
-        console.error('Error Liked checking like status:', error);
       } finally {
         setLoading(false);
       }
