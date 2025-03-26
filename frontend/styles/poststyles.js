@@ -30,10 +30,11 @@ const styles = StyleSheet.create({
   username: {
     textAlign: 'left', 
     color: '#807477',
-    fontSize: 20,
+    fontSize: 21,
     fontFamily: 'Unica One',
     fontWeight: '400',
     wordWrap: 'break-word',
+    top : -10,
   },
   button: {
     width: 72,
@@ -48,6 +49,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     display: 'flex',
     right:40,
+    top : -5,
   },
   buttonText: {
     color: 'white',

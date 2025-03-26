@@ -48,9 +48,9 @@ const styles = StyleSheet.create({
   postText: {
     position: 'absolute',
     left: 94,
-    top: 42,
+    top: 38,
     color: '#807477',
-    fontSize: 12,
+    fontSize: 16,
     fontFamily: 'Unica One',
     fontWeight: '400',
   },
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
   },
   placeholderText: {
     color: '#7D7276',
-    fontSize: 12,
+    fontSize: 14,
     fontFamily: 'Unica One',
   }, 
 });
