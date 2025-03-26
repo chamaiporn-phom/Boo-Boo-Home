@@ -219,12 +219,6 @@ const ReservationScreen = () => {
       } 
   }, [service, taxiService]);
 
-  // useEffect(() => {
-  //   if (time && date) {
-  //     setMemory({time: time, date:date})
-  //   }
-  // }, [time && date]);
-
   useEffect(() => {
     if (time && date) {
       if (isFirstDate) {
@@ -461,10 +455,10 @@ const ReservationScreen = () => {
 
       <ModalLoading
         visible={modalVisibleThird} 
-        onClose={() => setModalVisiblemodalVisibleThird(false)} 
+        onClose={() => setModalVisibleThird(false)} 
         onConfirm={() => {
           insertReservationInfo();
-          setModalVisiblemodalVisibleThird(false);
+          setModalVisibleThird(false);
         }} 
       /> 
 

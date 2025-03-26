@@ -17,9 +17,9 @@ const ModalInfo = ({visible, onClose}) => {
           <Text style={styles.modalText}>เหลือเวลาทำการ</Text>
           <Text style={styles.modalText}>05:00</Text>
           <View style={styles.buttonRow}>
-            <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
+            {/* <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
               <Text style={styles.buttonText}>ยกเลิก</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </View>
       </View>
@@ -34,9 +34,9 @@ const ModalLoading = ({visible, onClose}) => {
       <View style={[styles.modalContainer]}>
         <Text style={styles.modalTitle}>กรุณารอการดำเนินการซักครู่..</Text>
         <View style={styles.buttonRow}>
-          <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
+          {/* <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
             <Text style={styles.buttonText}>ยกเลิก</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </View>
     </View>
