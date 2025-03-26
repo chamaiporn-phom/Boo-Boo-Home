@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   dropDownContainer: {
     alignSelf: 'center',
     width: 230,
-    height:150,
+    maxHeight:150,
     backgroundColor: "#DFECFF", // สีเดียวกับกล่องข้อความ
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },

@@ -116,4 +116,28 @@ const ModalNotCancelReserv = ({ visible, onClose }) => {
   );
 };
 
-export {ModalInfo, ModalSuccess, ModalLoading, ModalCancelReserv, ModalNotCancelReserv};
+const ModalNoLogin = ({ visible, onClose }) => {
+  const navigation = useNavigation();
+  return (
+    <Modal visible={visible} transparent animationType="slide">
+      <View style={styles.modalBackground}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>กรุณาเข้าสู่ระบบ</Text>
+          <Text style={styles.modalText}>คุณจำเป็นที่จะต้องเข้าสู่ระบบก่อนถึงจะใช้งานเมนูนี้ได้</Text>
+
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
+              onPress={() => {
+                navigation.navigate('Home');
+                onClose();
+              }}>
+              <Text style={styles.buttonText}>ยืนยัน</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export {ModalInfo, ModalSuccess, ModalLoading, ModalCancelReserv, ModalNotCancelReserv, ModalNoLogin};

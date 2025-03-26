@@ -109,6 +109,7 @@ const ReservationScreen = () => {
           pet_id: reservationInfo.pet_id,
         }));
       }
+
       else if (reservationInfo.service){
         console.log("Pass2")
         setAllInfo((prevInfo) => ({
@@ -117,6 +118,7 @@ const ReservationScreen = () => {
           pet_taxi: reservationInfo.taxi
         }));
       }
+
       else if (reservationInfo.time){
         console.log("Pass3")
         setAllInfo((prevInfo) => ({
@@ -125,6 +127,7 @@ const ReservationScreen = () => {
           time: reservationInfo.time
         }));
       }
+
       else if (reservationInfo.payment){
         console.log("Pass 4")
         axios.post('http://10.0.2.2:3000/api/confirm', {
@@ -144,9 +147,11 @@ const ReservationScreen = () => {
             setModalVisibleFirst(false);
           }, 2000);
         }
+
         else if (reservationInfo.payment === 'Cash'){
           setModalVisibleSecond(true);
         }
+
         else{
           setModalVisibleThird(true);
           setTimeout(() => {
@@ -162,6 +167,7 @@ const ReservationScreen = () => {
           setModalVisibleSecond(true);
         }, 2000);
       }
+      
       else if(reservationInfo === "Create"){
         axios.post('http://10.0.2.2:3000/api/createBooking', {
           pet_id: allInfo.pet_id,

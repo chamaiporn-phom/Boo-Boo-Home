@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import Swiper from 'react-native-swiper';
 import { useNavigation } from '@react-navigation/native';
@@ -6,6 +6,11 @@ import Svg, { Defs, LinearGradient, Stop, Rect } from 'react-native-svg';
 import styles from '../styles/homeStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
+import { ModalNoLogin } from '../components/ModalInfo';
+import axios from 'axios';
+// import { response } from 'express';
+
+
 
 const banners = [
   require('../assets/banner.png'),
@@ -35,6 +40,29 @@ const image = [
 const HomeScreen = () => {
 
   const navigation = useNavigation();
+    const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
+
+  const handleButtonPress = (screen) => {
+    if(screen === "Reservation"){
+      console.log("Pass");
+      axios.get('http://10.0.2.2:3000/api/getCurrentUser')
+      .then(response => {
+        //console.log("User data", response.data);
+        navigation.navigate(screen)
+      })
+      .catch(error => {
+        console.error("Error User data", error);
+        setModalVisibleSecond(true);
+      });
+
+
+
+    }
+    else{
+      navigation.navigate(screen)
+    }
+  }
+
 
   return (
     <View style={styles.container}>
@@ -74,7 +102,10 @@ const HomeScreen = () => {
           <View key={index} style={styles.buttonWrapper}>
             <TouchableOpacity
               style={[styles.reservation, { backgroundColor: btn.color }]}
-              onPress={() => navigation.navigate(btn.screen)}
+              //  onPress={() => navigation.navigate(btn.screen)}
+              onPress={() => handleButtonPress(btn.screen)}
+
+              
             >
               <Image source={btn.icon} style={styles.buttonIcon} />
             </TouchableOpacity>
@@ -112,6 +143,16 @@ const HomeScreen = () => {
           ))}
         </View>
       </View>
+
+      <ModalNoLogin
+        visible={modalVisibleSecond} 
+        onClose={() => setModalVisibleSecond(false)} 
+        onConfirm={() => {
+          insertReservationInfo();
+          setModalVisibleSecond(false);
+        }} 
+      />
+      
 
     </View>
   );
