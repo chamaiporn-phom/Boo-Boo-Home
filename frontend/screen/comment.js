@@ -117,9 +117,9 @@ const CommentScreen = () => {
       <Header />
 
       {loadingPost ? (
-        <ActivityIndicator size="large" color="#0000ff" />
+        <ActivityIndicator size="large" color="#0000ff"/>
       ) : post?.post?.content ? (
-        <View>
+        <View style={{ marginTop: 30 }}>
           <Blogcommu
             username={post?.post?.username_owner}
             profileImage={post?.post?.user_img_owner ? { uri: `http://10.0.2.2:3000${post?.post?.user_img_owner}` } : require('../assets/Admin profile.png')}
@@ -137,7 +137,7 @@ const CommentScreen = () => {
         data={comments}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }) => (
-          <CommentCom 
+          <CommentCom style={{ marginTop: 30 }}
             username={item.username} 
             profileImage={item.profileImage}
             postText={item.postText}

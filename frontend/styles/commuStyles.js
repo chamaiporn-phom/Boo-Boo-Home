@@ -43,11 +43,12 @@ const styles = StyleSheet.create({
     fontFamily: 'Unica One',
     fontWeight: '400',
     marginLeft: 16,
+    top: -15,
   },
   postText: {
     position: 'absolute',
     left: 94,
-    top: 47,
+    top: 42,
     color: '#807477',
     fontSize: 12,
     fontFamily: 'Unica One',
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     position: 'absolute',
     left: 94,
-    top: 73,
+    top: 70,
   },
   reactionButton: {
     flexDirection: 'row',

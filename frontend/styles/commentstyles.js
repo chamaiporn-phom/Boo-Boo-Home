@@ -52,8 +52,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingLeft: 10,
     backgroundColor: '#fff',
-    top: 130,
-    bottom : 10,
+    top: 120,
+    bottom : 20,
   }
 });
 
