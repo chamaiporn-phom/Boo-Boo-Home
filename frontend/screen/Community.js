@@ -66,7 +66,7 @@ const CommunityScreen = () => {
         </View>
       </View>
 
-      <ScrollView style={{ marginTop: 90, marginBottom: 70 }} keyboardShouldPersistTaps="handled">
+      <ScrollView style={{ marginTop: 90, marginBottom: 30 }} keyboardShouldPersistTaps="handled">
         {loading ? (
           <ActivityIndicator size="large" color="#0000ff" />
         ) : (
