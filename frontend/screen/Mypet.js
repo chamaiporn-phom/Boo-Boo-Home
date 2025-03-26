@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   imageContainer: {
     width: 115,
     height: 115,
-    borderRadius: 54,
+    borderRadius: 100,
     borderWidth: 3,
     borderColor: '#FF69B4',
     backgroundColor: '#fff',
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
   petImage: {
     width: 100,
     height: 100,
-    borderRadius: 50,
+    borderRadius: 100,
   },
   petDetails: {
     flex: 1,
