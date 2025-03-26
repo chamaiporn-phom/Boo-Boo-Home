@@ -1,50 +1,169 @@
-import React, { useState } from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, ActivityIndicator, TouchableOpacity } from 'react-native';
+import axios from 'axios';
+import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/EditprofileStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
 import ProfileInput from '../components/ProfileInput';
-import ProfileeditImage from '../components/ProfileEdit';
+import ProfileImage from '../components/ProfileImage'; // นำเข้า ProfileImage
 
 const EditProfileScreen = () => {
   const navigation = useNavigation();
-  const route = useRoute();
+  
+  const [userData, setUserData] = useState(null); // เริ่มต้นเป็น null
+  const [editUsername, setEditUsername] = useState('');
+  const [editGender, setEditGender] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [loading, setLoading] = useState(true); // สำหรับแสดง loading ระหว่างดึงข้อมูล
 
-  const { userData } = route.params || {};
+  // ฟังก์ชันดึงข้อมูลโปรไฟล์
+  const fetchUserData = async () => {
+    try {
+      const response = await fetch('http://10.0.2.2:3000/api/getCurrentUser', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      const data = await response.json();
+      setUserData(data); // ตั้งค่าข้อมูลผู้ใช้
+      setEditUsername(data.username);
+      setEditGender(data.sex);
+      setEditPhone(data.phone_number);
+      setLoading(false); // ข้อมูลโหลดเสร็จแล้ว
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      setLoading(false);
+    }
+  };
 
-  const [editUsername, setEditUsername] = useState(userData?.username || "John Doe");
-  const [editGender, setEditGender] = useState(userData?.gender || "Male");
-  const [editPhone, setEditPhone] = useState(userData?.phone || "1234567890");
+  useEffect(() => {
+    fetchUserData(); // ดึงข้อมูลเมื่อคอมโพเนนต์เริ่มต้น
+  }, []);
+
+  // ฟังก์ชันเพื่ออัพเดตข้อมูลผู้ใช้ (เปลี่ยนชื่อ)
+  const handleChangeUsername = async () => {
+    const updatedData = {
+      username: editUsername, // เปลี่ยนแค่ชื่อผู้ใช้
+      phone_number: editPhone,
+      sex: editGender,
+    };
+
+    try {
+      const response = await axios.put('http://10.0.2.2:3000/api/updateUserInfo', updatedData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      console.log('User data updated successfully:', response.data);
+      alert('ข้อมูลโปรไฟล์ได้รับการอัพเดตแล้ว');
+    } catch (error) {
+      console.error('Error updating user data:', error.response ? error.response.data : error.message);
+      alert('เกิดข้อผิดพลาดในการอัพเดตข้อมูล');
+    }
+  };
+
+  // ฟังก์ชันเพื่ออัพเดตข้อมูลผู้ใช้ (เปลี่ยนเพศและเบอร์โทรศัพท์)
+  const handleChangeGenderAndPhone = async () => {
+    const updatedData = {
+      phone_number: editPhone, // เปลี่ยนแค่เบอร์โทรศัพท์
+      sex: editGender, // เปลี่ยนแค่เพศ
+    };
+
+    try {
+      const response = await axios.put('http://10.0.2.2:3000/api/updateUserInfo', updatedData, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      console.log('User data updated successfully:', response.data);
+      alert('ข้อมูลโปรไฟล์ได้รับการอัพเดตแล้ว');
+    } catch (error) {
+      console.error('Error updating user data:', error.response ? error.response.data : error.message);
+      alert('เกิดข้อผิดพลาดในการอัพเดตข้อมูล');
+    }
+  };
+
+  // ฟังก์ชันตรวจสอบว่ามีการเปลี่ยนแปลงข้อมูลจากช่องไหน
+  const handleSave = async () => {
+    const updatedData = {};
+
+    // ตรวจสอบว่าเปลี่ยนชื่อหรือไม่
+    if (editUsername !== userData?.username) {
+      updatedData.username = editUsername; // ถ้าเปลี่ยนชื่อจะส่งไป
+    }
+
+    // ตรวจสอบว่าเปลี่ยนเพศหรือเบอร์โทรศัพท์หรือไม่
+    if (editGender !== userData?.sex || editPhone !== userData?.phone_number) {
+      updatedData.phone_number = editPhone;
+      updatedData.sex = editGender; // ถ้าเปลี่ยนเพศหรือเบอร์โทรศัพท์จะส่งไป
+    }
+
+    if (Object.keys(updatedData).length > 0) {
+      try {
+        const response = await axios.put('http://10.0.2.2:3000/api/updateUserInfo', updatedData, {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+        console.log('User data updated successfully:', response.data);
+        alert('ข้อมูลโปรไฟล์ได้รับการอัพเดตแล้ว');
+      } catch (error) {
+        console.error('Error updating user data:', error.response ? error.response.data : error.message);
+        alert('เกิดข้อผิดพลาดในการอัพเดตข้อมูล');
+      }
+    } else {
+      alert('ไม่พบการเปลี่ยนแปลงข้อมูล');
+    }
+  };
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <Header />
+        <Navbar />
+        <ActivityIndicator size="large" color="#0000ff" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
       <Header />
       <Navbar />
-
       <View style={styles.box}>
-        <ProfileeditImage />
-        <ProfileInput label="ชื่อ" value={editUsername} onChangeText={setEditUsername} inputStyle={{ width: 301 }} />
-        <ProfileInput label="เพศ" value={editGender} onChangeText={setEditGender} inputStyle={{ width: 60 }} />
-        <ProfileInput label="เบอร์โทรศัพท์" value={editPhone} onChangeText={setEditPhone} keyboardType="phone-pad" inputStyle={{ width: 230 }} />
+        {/* ใช้ ProfileImage เพื่อแสดงภาพผู้ใช้ */}
+        <ProfileImage imageUri={userData?.user_img} />
+        <ProfileInput 
+          label="ชื่อ" 
+          value={editUsername} 
+          onChangeText={setEditUsername} 
+          inputStyle={{ width: 301 }} 
+        />
+        <ProfileInput 
+          label="เพศ" 
+          value={editGender} 
+          onChangeText={setEditGender} 
+          inputStyle={{ width: 60 }} 
+        />
+        <ProfileInput 
+          label="เบอร์โทรศัพท์" 
+          value={editPhone} 
+          onChangeText={setEditPhone} 
+          keyboardType="phone-pad" 
+          inputStyle={{ width: 220 }} 
+        />
       </View>
 
       <View style={styles.buttonContainer}>
         <TouchableOpacity 
           style={[styles.button, styles.primaryButton]} 
-          onPress={() => {
-            navigation.replace('Profile', {
-              updatedData: {
-                username: editUsername,
-                gender: editGender,
-                phone: editPhone
-              }
-            });
-          }}
+          onPress={handleSave} // ตรวจสอบและอัพเดตข้อมูลที่เปลี่ยนแปลง
         >
           <Text style={styles.primaryButtonText}>บันทึก</Text>
         </TouchableOpacity>
-        
+
         <TouchableOpacity 
           style={[styles.button, styles.secondaryButton]} 
           onPress={() => {

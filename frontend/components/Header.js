@@ -4,6 +4,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import styles from '../styles/headerStyles';
 import Postscreen from '../screen/Post';
 import DetailHistoryScreen from '../screen/DetialHistory';
+import EditPet from '../screen/EditPet';
 
 export default function Header() {
   const navigation = useNavigation();
@@ -39,6 +40,7 @@ export default function Header() {
     History : 'ประวัติการจอง',
     DetailHistory : 'ประวัติการจอง',
     Comment : 'โพสต์ของ',
+    EditPet : 'แก้ไขข้อมูลสัตว์เลี้ยง'
   };
 
   return (
