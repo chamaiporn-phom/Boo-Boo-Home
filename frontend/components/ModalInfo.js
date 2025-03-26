@@ -17,9 +17,9 @@ const ModalInfo = ({visible, onClose}) => {
           <Text style={styles.modalText}>เหลือเวลาทำการ</Text>
           <Text style={styles.modalText}>05:00</Text>
           <View style={styles.buttonRow}>
-            <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
+            {/* <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
               <Text style={styles.buttonText}>ยกเลิก</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </View>
       </View>
@@ -34,9 +34,9 @@ const ModalLoading = ({visible, onClose}) => {
       <View style={[styles.modalContainer]}>
         <Text style={styles.modalTitle}>กรุณารอการดำเนินการซักครู่..</Text>
         <View style={styles.buttonRow}>
-          <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
+          {/* <TouchableOpacity style={[styles.modalButton, styles.cancelButton]} onPress={onClose}>
             <Text style={styles.buttonText}>ยกเลิก</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </View>
     </View>
@@ -139,5 +139,50 @@ const ModalNoLogin = ({ visible, onClose }) => {
     </Modal>
   );
 };
+const ModalNopost = ({ visible, onClose }) => {
+  const navigation = useNavigation();
+  return (
+    <Modal visible={visible} transparent animationType="slide">
+      <View style={styles.modalBackground}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>กรุณาเข้าสู่ระบบ</Text>
+          <Text style={styles.modalText}>คุณจำเป็นที่จะต้องเข้าสู่ระบบก่อนถึงจะใช้งานเมนูนี้ได้</Text>
 
-export {ModalInfo, ModalSuccess, ModalLoading, ModalCancelReserv, ModalNotCancelReserv, ModalNoLogin};
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
+              onPress={() => {
+                navigation.navigate('Community');
+                onClose();
+              }}>
+              <Text style={styles.buttonText}>ยืนยัน</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+const ModalNocomment = ({ visible, onClose }) => {
+  const navigation = useNavigation();
+  return (
+    <Modal visible={visible} transparent animationType="slide">
+      <View style={styles.modalBackground}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>กรุณาเข้าสู่ระบบ</Text>
+          <Text style={styles.modalText}>คุณจำเป็นที่จะต้องเข้าสู่ระบบก่อนถึงจะใช้งานเมนูนี้ได้</Text>
+
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
+              onPress={() => {
+                navigation.navigate('Comment');
+                onClose();
+              }}>
+              <Text style={styles.buttonText}>ยืนยัน</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+export {ModalInfo, ModalSuccess, ModalLoading, ModalCancelReserv, ModalNotCancelReserv, ModalNoLogin,ModalNopost,ModalNocomment};

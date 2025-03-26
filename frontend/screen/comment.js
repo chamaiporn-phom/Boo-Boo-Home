@@ -6,6 +6,7 @@ import styles from '../styles/commentstyles';
 import Header from '../components/Header';
 import Blogcommu from '../components/BlogCommu';
 import CommentCom from '../components/commentcom';
+import { ModalNocomment } from '../components/ModalInfo';
 
 const CommentScreen = () => {
   const route = useRoute();
@@ -16,6 +17,7 @@ const CommentScreen = () => {
   const [commentText, setCommentText] = useState('');
   const [comments, setComments] = useState([]);
   const [user, setUser] = useState(null);
+  const [modalVisibleSecond, setModalVisibleSecond] = useState(false);
 
   const fetchPostDetails = async () => {
     if (!post_id) {
@@ -40,7 +42,7 @@ const CommentScreen = () => {
 
   const handleSendPress = async () => {
     if (!user) {
-      return; 
+      setModalVisibleSecond(true);
     }
 
     if (commentText.trim() === '') {
@@ -80,7 +82,8 @@ const CommentScreen = () => {
         setComments(allComments.map(comment => ({
           username: comment.username_owner,
           profileImage: comment.user_img_owner ? { uri: comment.user_img_owner } : require('../assets/Admin profile.png'),
-          postText: comment.content
+          postText: comment.content,
+          createdAt: comment.created_at
         })));
       } else {
         console.error('Error: Response status not OK');
@@ -137,10 +140,12 @@ const CommentScreen = () => {
         data={comments}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }) => (
-          <CommentCom style={{ marginTop: 30 }}
+          <CommentCom 
+            style={{ marginTop: 30 }}
             username={item.username} 
             profileImage={item.profileImage}
             postText={item.postText}
+            createdAt={item.createdAt} 
           />
         )}
         keyboardShouldPersistTaps="handled"
@@ -158,14 +163,22 @@ const CommentScreen = () => {
               ? { uri: user.user_img }
               : require('../assets/Admin profile.png')}
           />
-          <TextInput 
-            style={styles.textInputWrapper}
-            placeholder="พิมพ์คอมเมนต์..."
-            placeholderTextColor="#7D7276"
-            value={commentText}
-            onChangeText={setCommentText}
-            secureTextEntry
-          />
+          <TouchableOpacity 
+            style={{ flex: 1 }} 
+            activeOpacity={1} 
+            onPress={() => {
+              if (!user) setModalVisibleSecond(true);
+            }}
+          >
+            <TextInput 
+              style={styles.textInputWrapper}
+              placeholder="พิมพ์คอมเมนต์..."
+              placeholderTextColor="#7D7276"
+              value={commentText}
+              onChangeText={setCommentText}
+              editable={!!user}
+            />
+          </TouchableOpacity>
           <TouchableOpacity 
             onPress={handleSendPress}
             disabled={commentText.trim() === '' || !user} 
@@ -177,6 +190,15 @@ const CommentScreen = () => {
           </TouchableOpacity>
         </View>
       </View>
+
+      <ModalNocomment
+        visible={modalVisibleSecond} 
+        onClose={() => setModalVisibleSecond(false)} 
+        onConfirm={() => {
+          insertReservationInfo();
+          setModalVisibleSecond(false);
+        }} 
+      />
     </View>
   );
 };
