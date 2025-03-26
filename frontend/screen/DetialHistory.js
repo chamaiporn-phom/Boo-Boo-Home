@@ -1,21 +1,32 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, Alert, ActivityIndicator } from 'react-native';
+import { View, Text, Image, TouchableOpacity, ActivityIndicator } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../styles/historyStyles';
 import Header from '../components/Header';
 import Navbar from '../components/Navbar';
+import { ModalCancelReserv, ModalNotCancelReserv } from '../components/ModalInfo';
 
 const DetailHistoryScreen = ({ route }) => {
-  const { name, imageSource, date, time, service, taxi, price, booking_id } = route.params;
   const [isCancelled, setIsCancelled] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [showCancelModal, setShowCancelModal] = useState(false);
+  const [showNotCancelModal, setShowNotCancelModal] = useState(false);
+  const [name, setName] = useState(route.params?.name);
+  const [imageSource, setImageSource] = useState(route.params?.imageSource);
+  const [date, setDate] = useState(route.params?.date);
+  const [time, setTime] = useState(route.params?.time);
+  const [service, setService] = useState(route.params?.service);
+  const [taxi, setTaxi] = useState(route.params?.taxi);
+  const [price, setPrice] = useState(route.params?.price);
+  const [booking_id, setBookingId] = useState(route.params?.booking_id);
+
 
   useEffect(() => {
     const checkCancellationStatus = async () => {
       try {
         const cancelledStatus = await AsyncStorage.getItem(`cancelled_${booking_id}`);
         if (cancelledStatus === 'true') {
-          setIsCancelled(true); 
+          setIsCancelled(true);
         }
       } catch (error) {
         console.log("Error loading cancellation status:", error);
@@ -27,51 +38,43 @@ const DetailHistoryScreen = ({ route }) => {
 
   const handleCancel = async () => {
     if (!booking_id) {
-      Alert.alert("ผิดพลาด", "ไม่พบหมายเลขการจอง");
+      setShowNotCancelModal(true);
       return;
     }
 
-    Alert.alert("ยกเลิกบริการ", "คุณต้องการยกเลิกบริการหรือไม่?", [
-      { text: "ไม่", style: "cancel" },
-      { 
-        text: "ใช่", 
-        onPress: async () => {
-          setLoading(true);
-          try {
-            const response = await fetch(`http://10.0.2.2:3000/api/cancelBooking/${booking_id}`, {
-              method: 'POST',
-              headers: {
-                'Accept': 'application/json',
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({ booking_id })
-            });
+    setLoading(true);
+    try {
+      const response = await fetch(`http://10.0.2.2:3000/api/cancelBooking/${booking_id}`, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ booking_id })
+      });
 
-            const result = await response.json();
-            console.log("API Response:", result);
+      const result = await response.json();
+      console.log("API Response:", result);
 
-            if (response.ok) {
-              setIsCancelled(true); 
-              await AsyncStorage.setItem(`cancelled_${booking_id}`, 'true'); 
-              Alert.alert("สำเร็จ", "บริการถูกยกเลิกแล้ว");
-            } else {
-              Alert.alert("ผิดพลาด", result.message || "ไม่สามารถยกเลิกบริการได้");
-            }
-          } catch (error) {
-            console.log("Error:", error);
-            Alert.alert("ผิดพลาด", "เกิดข้อผิดพลาดในการเชื่อมต่อ");
-          } finally {
-            setLoading(false);
-          }
-        }
+      if (response.ok) {
+        setIsCancelled(true);
+        await AsyncStorage.setItem(`cancelled_${booking_id}`, 'true');
+        setShowCancelModal(true);
+      } else {
+        setShowNotCancelModal(true);
       }
-    ]);
+    } catch (error) {
+      console.log("Error:", error);
+      setShowNotCancelModal(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <View style={styles.container}>
       <Header />
-      <Navbar /> 
+      <Navbar />
 
       <View style={styles.cardContainer}>
         <TouchableOpacity
@@ -84,12 +87,10 @@ const DetailHistoryScreen = ({ route }) => {
           ) : (
             <Text style={styles.cancelButtonText}>{isCancelled ? "ถูกยกเลิกแล้ว" : "ยกเลิก"}</Text>
           )}
-        </TouchableOpacity>        
+        </TouchableOpacity>
 
         <Text style={styles.cardTitle}>ประวัติการจอง :</Text>
-
         <Image source={imageSource} style={styles.cardImage} />
-
         <Text style={styles.cardName}>{name}</Text>
         <Text style={styles.cardType}>ประเภท : {service}</Text>
         <Text style={styles.cardTaxi}>pettaxi : {taxi}</Text>
@@ -119,6 +120,9 @@ const DetailHistoryScreen = ({ route }) => {
           <Image source={require('../assets/fluent-mdl2_completed-solid.png')} style={styles.paymentIcon} />
         </View>
       </View>
+
+      <ModalCancelReserv visible={showCancelModal} onClose={() => setShowCancelModal(false)} />
+      <ModalNotCancelReserv visible={showNotCancelModal} onClose={() => setShowNotCancelModal(false)} />
     </View>
   );
 };

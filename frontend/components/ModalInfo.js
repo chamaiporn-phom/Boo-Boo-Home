@@ -1,6 +1,7 @@
 import React, { useState, useContext} from 'react';
 import {View, Text, TouchableOpacity, Modal, Image} from "react-native";
 import { PetContext } from '../screen/Reservation';
+import { DetailHistory } from '../screen/DetialHistory'
 import { useNavigation } from '@react-navigation/native';
 import styles from '../styles/modalinfoStyles';
 
@@ -56,7 +57,7 @@ const ModalSuccess = ({ visible, onClose }) => {
               <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
                 onPress={() => {
                   navigation.navigate('Home');
-                  onClose();  // ปิด Modal
+                  onClose();
                 }}>
                 <Text style={styles.buttonText}>ยืนยัน</Text>
               </TouchableOpacity>
@@ -67,4 +68,52 @@ const ModalSuccess = ({ visible, onClose }) => {
     );
 };
 
-export {ModalInfo, ModalSuccess, ModalLoading};
+const ModalCancelReserv = ({ visible, onClose }) => {
+  const navigation = useNavigation();
+  return (
+    <Modal visible={visible} transparent animationType="slide">
+      <View style={styles.modalBackground}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>การยกเลิกการจองบริการ</Text>
+          <Text style={styles.modalText}>บริการของคุณถูกยกเลิกสำเร็จ !!</Text>
+
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
+              onPress={() => {
+                navigation.navigate('DetailHistory');
+                onClose();
+              }}>
+              <Text style={styles.buttonText}>ยืนยัน</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+const ModalNotCancelReserv = ({ visible, onClose }) => {
+  const navigation = useNavigation();
+  return (
+    <Modal visible={visible} transparent animationType="slide">
+      <View style={styles.modalBackground}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>การยกเลิกการจองบริการ</Text>
+          <Text style={styles.modalText}>ขออภัย ไม่สามารถยกเลิกบริการได้"</Text>
+
+          <View style={styles.buttonRow}>
+            <TouchableOpacity style={[styles.modalButton, styles.confirmButton]} 
+              onPress={() => {
+                navigation.navigate('DetailHistory');
+                onClose();
+              }}>
+              <Text style={styles.buttonText}>ยืนยัน</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export {ModalInfo, ModalSuccess, ModalLoading, ModalCancelReserv, ModalNotCancelReserv};
