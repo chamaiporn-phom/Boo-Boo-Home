@@ -84,6 +84,7 @@ const Postscreen = () => {
         onChangeText={setStatus}
         multiline={true}
         placeholder="คุณกำลังคิดอะไรอยู่......"
+        secureTextEntry
       />
 
       <View style={styles.addPostContainer}>

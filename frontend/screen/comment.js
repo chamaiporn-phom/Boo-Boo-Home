@@ -105,7 +105,7 @@ const CommentScreen = () => {
   useEffect(() => {
     const fetchUserData = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/getCurrentUser');
+        const response = await axios.get('http://10.0.2.2:3000/api/getCurrentUser');
         setUser(response.data);
       } catch (error) {
         console.error('Error fetching user data:', error);
@@ -170,6 +170,7 @@ const CommentScreen = () => {
             placeholderTextColor="#7D7276"
             value={commentText}
             onChangeText={setCommentText}
+            secureTextEntry
           />
           <TouchableOpacity onPress={handleSendPress}>
             <Image style={styles.sendImage} source={require('../assets/Vector.png')} />

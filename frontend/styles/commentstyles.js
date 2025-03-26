@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 100,
+    left : -3,
   },
   textInputWrapper: {
     flex: 1,
@@ -36,10 +37,12 @@ const styles = StyleSheet.create({
     backgroundColor: '#D9D9D9',
     borderRadius: 20,
     paddingHorizontal: 16,
+    left : 1,
   },
   sendImage :{
-    width: 28,
-    height: 28,
+    width: 25,
+    height: 25,
+    left : 3,
   },
   textcom: {
     color: '#005792',

@@ -29,8 +29,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     position: 'absolute',
-    left: 28,
-    top: 4,
+    left: 15,
+    top: 10,
   },
   profileImage: {
     width: 50,
@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   reactionIcon: {
-    width: 24,   // ขนาดไอคอน
+    width: 24,  
     height: 24,
-    marginRight: 5,  // เว้นระยะระหว่างไอคอนกับตัวเลข
+    marginRight: 5,  
   },  
   reactionIcon: {
     width: 20,   
