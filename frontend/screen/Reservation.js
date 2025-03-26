@@ -96,7 +96,7 @@ const ReservationScreen = () => {
     if (size === 'M' || size === 'L') return serviceTime.slice(8, 14);
     if (size === 'XL' || size === '2XL') return serviceTime.slice(14,17);
     
-    return serviceTime; // ถ้าไม่มีเงื่อนไข ให้แสดงทั้งหมด
+    return serviceTime;
   };
 
   const insertReservationInfo = (reservationInfo) => {

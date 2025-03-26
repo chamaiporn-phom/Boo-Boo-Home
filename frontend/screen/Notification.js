@@ -37,7 +37,7 @@ const NotificationScreen = () => {
     >
       <View style={styles.messageContainer}>
         <Image
-          source={{ uri: item.user_img || 'https://img5.pic.in.th/file/secure-sv1/flowbite_edit-solid.png' }}
+          source={{ uri: item.user_img || 'https://img5.pic.in.th/file/secure-sv1/businessman-character-avatar-isolated_24877-60111.jpg?fbclid=IwY2xjawJRT-FleHRuA2FlbQIxMAABHZlH0vFDmiG0FpFt18if3kwpB-JD516Fn92KOjyZw4MAqqSOPcTXz6eh0w_aem_zSR1BFGPZaZXI6cEEqPJOQ' }}
           style={styles.profileImage}
         />
         <Text style={styles.username}>{item.message}</Text>
