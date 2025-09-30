@@ -1,0 +1,13 @@
+// CardDetailHis.js
+import React from 'react';
+import { View, Text } from 'react-native';
+import styles from '../styles/historyStyles'; 
+
+const CardDetailHis = () => {
+  return (
+    <View style={styles.cardContainer}>
+    </View>
+  );
+};
+
+export default CardDetailHis;

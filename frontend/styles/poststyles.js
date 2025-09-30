@@ -1,0 +1,102 @@
+import { StyleSheet } from 'react-native';
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'column',
+    justifyContent: 'flex-start',
+    alignItems: 'flex-end',
+    display: 'inline-flex',
+  },
+  header: {
+    top: 130,
+    left: 20,
+    alignSelf: 'stretch',
+    height: 98.59,
+    flexDirection: 'row',  
+    justifyContent: 'space-between',  
+    alignItems: 'center',  
+    gap: 20,
+    display: 'flex',
+  },
+  avatar: {
+    width: 57.59,
+    height: 57.59,
+    borderRadius: 200,
+  },
+  headerText: {
+    flex: 1,  
+    marginRight: 10, 
+  },
+  username: {
+    textAlign: 'left', 
+    color: '#807477',
+    fontSize: 21,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+    wordWrap: 'break-word',
+    top : -10,
+  },
+  button: {
+    width: 72,
+    height: 33,
+    paddingLeft: 19,
+    paddingRight: 19,
+    paddingTop: 6,
+    paddingBottom: 6,
+    backgroundColor: '#005792',
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    display: 'flex',
+    right:40,
+    top : -5,
+  },
+  buttonText: {
+    color: 'white',
+    fontSize: 15,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+    wordWrap: 'break-word',
+  },
+  status: {
+    left: 10,
+    alignSelf: 'stretch',
+    color: '#A7989E',
+    fontSize: 16,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+    wordWrap: 'break-word',
+    top: 130,
+    marginHorizontal: 10, 
+    paddingVertical: 10,
+  },
+  addPostContainer: {
+    alignItems: 'center',
+    display: 'flex',
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    right:15,
+    top: 780,
+  },
+  addPostText: {
+    textAlign: 'center',
+    color: '#807477',
+    fontSize: 16,
+    fontFamily: 'Unica One',
+    fontWeight: '400',
+    wordWrap: 'break-word',
+    marginRight: 10, 
+  },
+  icon: {
+    width: 40, 
+    height: 41, 
+  },
+  selectedImage: {
+    width: 200,
+    height: 200,
+    marginTop: 10,
+  },
+  
+});
+
+export default styles;
