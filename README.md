@@ -8,7 +8,7 @@
 
 ---------------------------------------------------------------------------
 
-1) ติดตั้งครั้งแรก front-end
+1) ติดตั้งครั้งแรก front-end.
 1. เข้า C:\Users\Documents\GitHub\Boo-Boo-Home\frontend
 2. npm install
 3. npm install @react-navigation/bottom-tabs
